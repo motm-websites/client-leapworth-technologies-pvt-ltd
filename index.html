@@ -1,0 +1,2400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<style>img,svg,video{max-width:100%;height:auto;display:block}</style>
+<meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Leapworth Technologies — Application-Led Packaging Engineering</title>
+  <meta name="description" content="Leapworth Technologies is an application-led packaging engineering partner for manufacturers. VFFS packaging, filling integration, multiline systems and automation — defined by your product and production requirement, not by a machine catalogue.">
+  <meta property="og:title" content="Leapworth Technologies — Application-Led Packaging Engineering">
+  <meta property="og:description" content="Application-led packaging engineering partner for manufacturers. VFFS packaging, filling integration, multiline systems and automation.">
+  <meta property="og:image" content="assets/hero-packaging-engineering.jpg">
+  <!-- DEPLOY STEP: replace og:url below with the live absolute URL -->
+  <meta property="og:url" content="https://example.com/">
+  <meta name="theme-color" content="#e67817">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    /* ── TOKENS ───────────────────────────────────────────────── */
+    :root {
+      --brand-bg: #ffffff;
+      --brand-fg: #111111;
+      --brand-accent: #e67817;
+      --brand-accent-2: #0093dd;
+      --brand-accent-hover: #c96210;
+      --brand-accent-muted: rgba(230,120,23,0.12);
+      --brand-fg-muted: #555555;
+      --brand-fg-light: #888888;
+      --brand-border: #e2e2e2;
+      --brand-surface: #f7f7f5;
+      --brand-surface-2: #f0ede8;
+      --canvas-tint: #faf9f7;
+
+      --font-display: 'Manrope', system-ui, sans-serif;
+      --font-body: 'Inter', system-ui, sans-serif;
+
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.45, 0, 0.55, 1);
+
+      --radius-sm: 6px;
+      --radius-md: 12px;
+      --radius-lg: 20px;
+
+      --shadow-sm: 0 1px 3px rgba(0,0,0,0.07), 0 1px 2px rgba(0,0,0,0.05);
+      --shadow-md: 0 4px 16px rgba(0,0,0,0.09), 0 2px 6px rgba(0,0,0,0.06);
+      --shadow-lg: 0 12px 40px rgba(0,0,0,0.10), 0 4px 12px rgba(0,0,0,0.06);
+    }
+
+    /* ── RESET & BASE ─────────────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      overflow-x: hidden;
+    }
+    html { overflow-x: clip; }
+    body {
+      overflow-x: clip;
+      background: var(--brand-bg);
+      color: var(--brand-fg);
+      font-family: var(--font-body);
+      font-size: 16px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    img, svg, video { max-width: 100%; height: auto; display: block; }
+    a { color: inherit; text-decoration: none; }
+    ul { list-style: none; }
+    button { border: none; background: none; cursor: pointer; font: inherit; }
+
+    /* ── SCROLLBAR ────────────────────────────────────────────── */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: var(--brand-surface); }
+    ::-webkit-scrollbar-thumb { background: var(--brand-accent); border-radius: 3px; }
+
+    /* ── SKIP LINK ────────────────────────────────────────────── */
+    .skip-link {
+      position: absolute;
+      top: -100%;
+      left: 1rem;
+      background: var(--brand-accent);
+      color: #fff;
+      padding: 0.5rem 1rem;
+      border-radius: var(--radius-sm);
+      font-weight: 600;
+      z-index: 9999;
+      transition: top 0.2s;
+    }
+    .skip-link:focus { top: 1rem; }
+
+    /* ── TYPOGRAPHY SCALE ─────────────────────────────────────── */
+    h1, h2, h3, h4, h5 { font-family: var(--font-display); font-weight: 700; line-height: 1.15; }
+    h1 { font-size: clamp(2rem, 4.5vw, 3.5rem); letter-spacing: -0.02em; }
+    h2 { font-size: clamp(1.6rem, 3vw, 2.4rem); letter-spacing: -0.015em; }
+    h3 { font-size: clamp(1.1rem, 2vw, 1.4rem); font-weight: 600; }
+    h4 { font-size: 1rem; font-weight: 600; }
+    p { font-family: var(--font-body); line-height: 1.7; color: var(--brand-fg-muted); }
+
+    .kicker {
+      display: inline-block;
+      font-family: var(--font-body);
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--brand-accent);
+      margin-bottom: 0.75rem;
+    }
+
+    /* ── BUTTONS ──────────────────────────────────────────────── */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      padding: 0.875rem 2rem;
+      border-radius: var(--radius-sm);
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: 0.9rem;
+      letter-spacing: 0.01em;
+      transition: background 0.22s var(--ease-out), color 0.22s var(--ease-out), box-shadow 0.22s var(--ease-out), transform 0.18s var(--ease-out);
+      text-shadow: none;
+      text-decoration: none;
+    }
+    .btn:hover { transform: translateY(-1px); }
+    .btn:active { transform: translateY(0); }
+    @media (pointer: coarse) { .btn { min-height: 44px; } }
+
+    .btn-primary {
+      background: var(--brand-accent);
+      color: #fff;
+      box-shadow: 0 4px 16px rgba(230,120,23,0.25);
+    }
+    .btn-primary:hover {
+      background: var(--brand-accent-hover);
+      box-shadow: 0 6px 24px rgba(230,120,23,0.35);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--brand-fg);
+      border: 1.5px solid var(--brand-border);
+    }
+    .btn-outline:hover {
+      border-color: var(--brand-accent);
+      color: var(--brand-accent);
+    }
+
+    .btn-ghost {
+      background: rgba(255,255,255,0.12);
+      color: #fff;
+      border: 1.5px solid rgba(255,255,255,0.3);
+      backdrop-filter: blur(8px);
+    }
+    .btn-ghost:hover {
+      background: rgba(255,255,255,0.22);
+      border-color: rgba(255,255,255,0.5);
+    }
+
+    /* ── LAYOUT HELPERS ───────────────────────────────────────── */
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+    }
+    .container-wide {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+    }
+
+    section { position: relative; }
+
+    /* ── SCROLL REVEAL ────────────────────────────────────────── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.65s var(--ease-out), transform 0.65s var(--ease-out);
+    }
+    .reveal.in {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .reveal-delay-1 { transition-delay: 0.1s; }
+    .reveal-delay-2 { transition-delay: 0.2s; }
+    .reveal-delay-3 { transition-delay: 0.3s; }
+    .reveal-delay-4 { transition-delay: 0.4s; }
+    .reveal-delay-5 { transition-delay: 0.5s; }
+    .reveal-delay-6 { transition-delay: 0.6s; }
+
+    /* ── MARQUEE ──────────────────────────────────────────────── */
+    .marquee-section {
+      background: var(--brand-surface);
+      border-top: 1px solid var(--brand-border);
+      border-bottom: 1px solid var(--brand-border);
+      padding: 0;
+      overflow: hidden;
+    }
+    .marquee-track {
+      display: flex;
+      gap: 0;
+      animation: marquee-scroll 32s linear infinite;
+      width: max-content;
+    }
+    .marquee-inner { display: flex; gap: 0; }
+    .marquee-item {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 0.9rem 2.5rem;
+      font-family: var(--font-body);
+      font-size: 0.82rem;
+      font-weight: 600;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: var(--brand-fg-muted);
+      white-space: nowrap;
+      border-right: 1px solid var(--brand-border);
+    }
+    .marquee-item .dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--brand-accent);
+      flex-shrink: 0;
+    }
+    @keyframes marquee-scroll {
+      from { transform: translateX(0); }
+      to { transform: translateX(-50%); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .marquee-track { animation: none; }
+    }
+
+    /* ── HERO ─────────────────────────────────────────────────── */
+    .page-hero {
+      position: relative;
+      min-height: 92vh;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+      padding-top: 100px;
+    }
+    .page-hero-bg {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+    }
+    .page-hero-bg img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+    }
+    .page-hero-scrim {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      background: linear-gradient(
+        105deg,
+        rgba(10,8,5,0.82) 0%,
+        rgba(10,8,5,0.65) 45%,
+        rgba(10,8,5,0.30) 100%
+      );
+    }
+    .page-hero-content {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      display: flex;
+      align-items: center;
+    }
+    .page-hero-inner {
+      max-width: 680px;
+      padding: 4rem 0;
+    }
+    .page-hero-kicker {
+      display: inline-block;
+      font-family: var(--font-body);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--brand-accent);
+      background: rgba(230,120,23,0.15);
+      border: 1px solid rgba(230,120,23,0.3);
+      padding: 0.3rem 0.75rem;
+      border-radius: 99px;
+      margin-bottom: 1.25rem;
+    }
+    .page-hero-inner h1 {
+      color: #ffffff;
+      margin-bottom: 1.5rem;
+      text-shadow: 0 2px 24px rgba(0,0,0,0.4);
+    }
+    .page-hero-inner h1 em {
+      font-style: normal;
+      color: var(--brand-accent);
+    }
+    .page-hero-body {
+      color: rgba(255,255,255,0.78);
+      font-size: 1.05rem;
+      line-height: 1.75;
+      max-width: 60ch;
+      margin-bottom: 2.25rem;
+    }
+    .page-hero-body p + p { margin-top: 0.75rem; }
+    .page-hero-actions { display: flex; gap: 1rem; flex-wrap: wrap; }
+
+    /* hero ambient grain */
+    .page-hero::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
+      background-size: 200px 200px;
+      pointer-events: none;
+    }
+
+    /* ── STATEMENT BAND ───────────────────────────────────────── */
+    .statement-band {
+      background: var(--canvas-tint);
+      padding: 6rem 0;
+      border-bottom: 1px solid var(--brand-border);
+    }
+    .statement-band-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+      align-items: center;
+    }
+    .statement-band-text h2 { margin-bottom: 1.25rem; }
+    .statement-band-text p + p { margin-top: 0.9rem; }
+    .statement-band-text .accent-rule {
+      width: 48px;
+      height: 3px;
+      background: var(--brand-accent);
+      border-radius: 2px;
+      margin-bottom: 1.5rem;
+    }
+    .statement-band-image {
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow-lg);
+    }
+    .statement-band-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    @media (max-width: 860px) {
+      .statement-band-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+    }
+
+    /* ── SPLIT BAND (mandatory skeleton) ─────────────────────── */
+    .split-band {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: stretch;
+    }
+    .split-image-col {
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow-md);
+      min-height: 360px;
+    }
+    .split-image-col img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .split-content-col { display: flex; flex-direction: column; justify-content: center; }
+    @media (max-width: 860px) {
+      .split-band { grid-template-columns: 1fr; gap: 2rem; }
+      .split-image-col { min-height: 260px; }
+    }
+
+    /* ── PROBLEM STATEMENT ────────────────────────────────────── */
+    .problem-section {
+      padding: 6rem 0;
+      background: var(--brand-surface);
+    }
+    .problem-section .section-header {
+      max-width: 700px;
+      margin: 0 auto 3.5rem;
+      text-align: center;
+    }
+    .problem-section .section-header p { max-width: 58ch; margin: 0.75rem auto 0; }
+    .problem-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+    }
+    .problem-card {
+      background: var(--brand-bg);
+      border: 1px solid var(--brand-border);
+      border-radius: var(--radius-md);
+      padding: 1.75rem;
+      transition: box-shadow 0.25s var(--ease-out), border-color 0.25s;
+    }
+    .problem-card:hover {
+      box-shadow: var(--shadow-md);
+      border-color: var(--brand-accent);
+    }
+    .problem-card-icon {
+      width: 44px;
+      height: 44px;
+      background: var(--brand-accent-muted);
+      border-radius: var(--radius-sm);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 1rem;
+    }
+    .problem-card-icon svg { color: var(--brand-accent); }
+    .problem-card h3 {
+      font-size: 0.95rem;
+      margin-bottom: 0.5rem;
+      color: var(--brand-fg);
+    }
+    .problem-card p { font-size: 0.875rem; line-height: 1.65; }
+    @media (max-width: 960px) {
+      .problem-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 600px) {
+      .problem-grid { grid-template-columns: 1fr; }
+    }
+
+    /* ── PROCESS EXPLAINER ────────────────────────────────────── */
+    .process-section {
+      padding: 6rem 0;
+      background: var(--brand-bg);
+    }
+    .process-section .section-header {
+      max-width: 700px;
+      margin: 0 auto 4rem;
+      text-align: center;
+    }
+    .process-section .section-header p { max-width: 58ch; margin: 0.75rem auto 0; }
+    .process-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2rem;
+    }
+    .process-step {
+      position: relative;
+      padding: 2rem 1.75rem;
+      background: var(--canvas-tint);
+      border: 1px solid var(--brand-border);
+      border-radius: var(--radius-md);
+      transition: box-shadow 0.25s var(--ease-out);
+    }
+    .process-step:hover { box-shadow: var(--shadow-md); }
+    .process-step-number {
+      font-family: var(--font-display);
+      font-size: 2.5rem;
+      font-weight: 700;
+      color: var(--brand-accent-muted);
+      line-height: 1;
+      margin-bottom: 0.75rem;
+      letter-spacing: -0.03em;
+    }
+    .process-step h3 { font-size: 0.95rem; margin-bottom: 0.6rem; color: var(--brand-fg); }
+    .process-step p { font-size: 0.875rem; line-height: 1.65; }
+    .process-step::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 1.75rem;
+      width: 32px;
+      height: 3px;
+      background: var(--brand-accent);
+      border-radius: 0 0 2px 2px;
+    }
+    .process-image-row {
+      margin-top: 3.5rem;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow-lg);
+      max-height: 420px;
+    }
+    .process-image-row img { width: 100%; height: 420px; object-fit: cover; }
+    @media (max-width: 960px) {
+      .process-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 600px) {
+      .process-grid { grid-template-columns: 1fr; }
+    }
+
+    /* ── SERVICES GRID ────────────────────────────────────────── */
+    .services-section {
+      padding: 6rem 0;
+      background: var(--brand-surface);
+    }
+    .services-section .section-header {
+      max-width: 720px;
+      margin: 0 auto 3.5rem;
+      text-align: center;
+    }
+    .services-section .section-header p { max-width: 60ch; margin: 0.75rem auto 0; }
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1.25rem;
+      margin-bottom: 3rem;
+    }
+    .service-card {
+      background: var(--brand-bg);
+      border: 1px solid var(--brand-border);
+      border-radius: var(--radius-md);
+      padding: 1.5rem;
+      transition: box-shadow 0.25s var(--ease-out), border-color 0.25s, transform 0.25s var(--ease-out);
+    }
+    .service-card:hover {
+      box-shadow: var(--shadow-md);
+      border-color: var(--brand-accent);
+      transform: translateY(-3px);
+    }
+    .service-card-dot {
+      width: 8px;
+      height: 8px;
+      background: var(--brand-accent);
+      border-radius: 50%;
+      margin-bottom: 1rem;
+    }
+    .service-card h3 { font-size: 0.9rem; margin-bottom: 0.5rem; color: var(--brand-fg); }
+    .service-card p { font-size: 0.82rem; line-height: 1.6; }
+    .services-cta { text-align: center; }
+    @media (max-width: 1100px) {
+      .services-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 520px) {
+      .services-grid { grid-template-columns: 1fr; }
+    }
+
+    /* ── SOLUTION DETAIL ──────────────────────────────────────── */
+    .solution-section {
+      padding: 6rem 0;
+    }
+    .solution-section:nth-of-type(even) { background: var(--canvas-tint); }
+    .solution-section:nth-of-type(odd) { background: var(--brand-bg); }
+
+    /* override alternation for explicit backgrounds */
+    .solution-section.bg-light { background: var(--brand-bg); }
+    .solution-section.bg-tint { background: var(--canvas-tint); }
+
+    .solution-header { margin-bottom: 2.5rem; }
+    .solution-header h2 { margin-bottom: 0.75rem; }
+    .solution-intro { max-width: 70ch; margin-bottom: 2.5rem; }
+    .solution-intro p + p { margin-top: 0.75rem; }
+    .solution-items { display: flex; flex-direction: column; gap: 1.25rem; }
+    .solution-item {
+      border-left: 3px solid var(--brand-accent);
+      padding: 1.25rem 1.5rem;
+      background: var(--brand-surface);
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+    }
+    .solution-item h3 { font-size: 0.95rem; margin-bottom: 0.4rem; color: var(--brand-fg); }
+    .solution-item p { font-size: 0.875rem; line-height: 1.65; }
+
+    /* ── INDUSTRIES ───────────────────────────────────────────── */
+    .industries-section {
+      padding: 6rem 0;
+      background: var(--brand-fg);
+    }
+    .industries-section .section-header {
+      max-width: 700px;
+      margin: 0 auto 3.5rem;
+      text-align: center;
+    }
+    .industries-section .section-header .kicker { color: var(--brand-accent); }
+    .industries-section .section-header h2 { color: #fff; }
+    .industries-section .section-header p { color: rgba(255,255,255,0.65); max-width: 58ch; margin: 0.75rem auto 0; }
+    .industries-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1.25rem;
+      margin-bottom: 3.5rem;
+    }
+    .industry-tile {
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: var(--radius-md);
+      padding: 1.5rem;
+      transition: background 0.25s, border-color 0.25s;
+    }
+    .industry-tile:hover {
+      background: rgba(230,120,23,0.12);
+      border-color: rgba(230,120,23,0.35);
+    }
+    .industry-tile h3 { font-size: 0.9rem; color: #fff; margin-bottom: 0.4rem; }
+    .industry-tile p { font-size: 0.82rem; color: rgba(255,255,255,0.55); line-height: 1.6; }
+    .industries-image {
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow-lg);
+      max-height: 380px;
+    }
+    .industries-image img { width: 100%; height: 380px; object-fit: cover; }
+    @media (max-width: 1100px) {
+      .industries-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 520px) {
+      .industries-grid { grid-template-columns: 1fr; }
+    }
+
+    /* ── DIFFERENTIATORS ──────────────────────────────────────── */
+    .why-section {
+      padding: 6rem 0;
+      background: var(--brand-bg);
+    }
+    .why-section .section-header {
+      max-width: 700px;
+      margin: 0 auto 3.5rem;
+      text-align: center;
+    }
+    .why-section .section-header p { max-width: 58ch; margin: 0.75rem auto 0; }
+    .why-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: start;
+    }
+    .why-items { display: flex; flex-direction: column; gap: 1.25rem; }
+    .why-item {
+      display: flex;
+      gap: 1rem;
+      align-items: flex-start;
+      padding: 1.25rem;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--brand-border);
+      transition: box-shadow 0.22s, border-color 0.22s;
+    }
+    .why-item:hover { box-shadow: var(--shadow-sm); border-color: var(--brand-accent); }
+    .why-item-icon {
+      width: 36px;
+      height: 36px;
+      background: var(--brand-accent-muted);
+      border-radius: var(--radius-sm);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .why-item-icon svg { color: var(--brand-accent); }
+    .why-item-text h4 { font-size: 0.9rem; margin-bottom: 0.3rem; }
+    .why-item-text p { font-size: 0.825rem; line-height: 1.6; }
+    .why-image-col {
+      position: sticky;
+      top: 120px;
+    }
+    .why-image-col img {
+      width: 100%;
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-lg);
+    }
+    @media (max-width: 860px) {
+      .why-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+      .why-image-col { position: static; }
+    }
+
+    /* ── AUDIENCE AFFIRMATION ─────────────────────────────────── */
+    .audience-section {
+      padding: 6rem 0;
+      background: var(--canvas-tint);
+    }
+    .audience-section .section-header {
+      max-width: 680px;
+      margin: 0 auto 3rem;
+      text-align: center;
+    }
+    .audience-section .section-header p { max-width: 56ch; margin: 0.75rem auto 0; }
+    .audience-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.25rem;
+      margin-bottom: 3rem;
+    }
+    .audience-card {
+      background: var(--brand-bg);
+      border: 1px solid var(--brand-border);
+      border-radius: var(--radius-md);
+      padding: 1.75rem;
+      transition: box-shadow 0.22s, border-color 0.22s;
+    }
+    .audience-card:hover { box-shadow: var(--shadow-md); border-color: var(--brand-accent); }
+    .audience-card h3 { font-size: 0.92rem; margin-bottom: 0.5rem; color: var(--brand-fg); }
+    .audience-card p { font-size: 0.84rem; line-height: 1.65; }
+    .audience-cta { text-align: center; }
+    @media (max-width: 860px) {
+      .audience-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 520px) {
+      .audience-grid { grid-template-columns: 1fr; }
+    }
+
+    /* ── SUPPORT OVERVIEW ─────────────────────────────────────── */
+    .support-section {
+      padding: 6rem 0;
+      background: var(--brand-bg);
+    }
+    .support-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: center;
+    }
+    .support-text h2 { margin-bottom: 1rem; }
+    .support-text .intro-body { margin-bottom: 2rem; }
+    .support-text .intro-body p + p { margin-top: 0.75rem; }
+    .support-items { display: flex; flex-direction: column; gap: 1rem; }
+    .support-item {
+      padding: 1.25rem 1.5rem;
+      background: var(--brand-surface);
+      border-radius: var(--radius-md);
+      border: 1px solid var(--brand-border);
+      transition: box-shadow 0.22s;
+    }
+    .support-item:hover { box-shadow: var(--shadow-sm); }
+    .support-item h4 { margin-bottom: 0.35rem; color: var(--brand-fg); }
+    .support-item p { font-size: 0.875rem; line-height: 1.65; }
+    .support-image {
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow-lg);
+    }
+    .support-image img { width: 100%; height: 100%; object-fit: cover; }
+    @media (max-width: 860px) {
+      .support-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+    }
+
+    /* ── CTA BAND ─────────────────────────────────────────────── */
+    .cta-band-section {
+      position: relative;
+      padding: 6rem 0;
+      overflow: hidden;
+      text-align: center;
+    }
+    .cta-band-bg {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+    }
+    .cta-band-bg img { width: 100%; height: 100%; object-fit: cover; }
+    .cta-band-scrim {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      background: linear-gradient(135deg, rgba(8,6,3,0.88) 0%, rgba(20,14,4,0.82) 100%);
+    }
+    .cta-band-content {
+      position: relative;
+      z-index: 2;
+    }
+    .cta-band-content .kicker { color: var(--brand-accent); }
+    .cta-band-content h2 { color: #fff; margin-bottom: 1rem; max-width: 560px; margin-left: auto; margin-right: auto; }
+    .cta-band-content p { color: rgba(255,255,255,0.72); max-width: 56ch; margin: 0 auto 2.25rem; }
+    .cta-band-actions { display: flex; justify-content: center; gap: 1rem; flex-wrap: wrap; }
+
+    /* ── CONTACT FORM ─────────────────────────────────────────── */
+    .contact-section {
+      padding: 6rem 0;
+      background: var(--canvas-tint);
+    }
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+      align-items: start;
+    }
+    .contact-info h2 { margin-bottom: 1rem; }
+    .contact-info .intro-body { margin-bottom: 2rem; }
+    .contact-info .intro-body p + p { margin-top: 0.75rem; }
+    .contact-detail-row {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 0.75rem;
+    }
+    .contact-detail-row svg { color: var(--brand-accent); flex-shrink: 0; }
+    .contact-detail-row a { color: var(--brand-fg); font-size: 0.9rem; }
+    .contact-detail-row a:hover { color: var(--brand-accent); }
+    .contact-img-wrap {
+      margin-top: 2rem;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow-md);
+    }
+    .contact-img-wrap img { width: 100%; height: 260px; object-fit: cover; }
+
+    /* FORM */
+    #contact-form {
+      background: var(--brand-bg);
+      border: 1px solid var(--brand-border);
+      border-radius: var(--radius-lg);
+      padding: 2.5rem;
+      box-shadow: var(--shadow-md);
+    }
+    #contact-form .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+    .form-group { display: flex; flex-direction: column; gap: 0.4rem; margin-bottom: 1rem; }
+    .form-group label {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--brand-fg);
+      letter-spacing: 0.02em;
+    }
+    .form-group input,
+    .form-group textarea {
+      width: 100%;
+      padding: 0.75rem 1rem;
+      border: 1.5px solid var(--brand-border);
+      border-radius: var(--radius-sm);
+      font-family: var(--font-body);
+      font-size: 0.9rem;
+      color: var(--brand-fg);
+      background: var(--brand-bg);
+      transition: border-color 0.2s, box-shadow 0.2s;
+      outline: none;
+    }
+    .form-group input:focus,
+    .form-group textarea:focus {
+      border-color: var(--brand-accent);
+      box-shadow: 0 0 0 3px rgba(230,120,23,0.15);
+    }
+    .form-group textarea { resize: vertical; min-height: 120px; }
+    .form-submit-btn {
+      width: 100%;
+      padding: 1rem;
+      font-size: 1rem;
+    }
+    .form-message {
+      display: none;
+      margin-top: 1rem;
+      padding: 0.85rem 1.1rem;
+      border-radius: var(--radius-sm);
+      font-size: 0.875rem;
+      font-weight: 500;
+    }
+    .form-message.success {
+      display: block;
+      background: rgba(34,150,60,0.1);
+      color: #1e7e34;
+      border: 1px solid rgba(34,150,60,0.2);
+    }
+    .form-message.error {
+      display: block;
+      background: rgba(220,50,50,0.08);
+      color: #c0392b;
+      border: 1px solid rgba(220,50,50,0.2);
+    }
+    @media (max-width: 860px) {
+      .contact-grid { grid-template-columns: 1fr; gap: 3rem; }
+      #contact-form .form-row { grid-template-columns: 1fr; }
+    }
+
+    /* ── SECTION SEPARATOR ────────────────────────────────────── */
+    .section-sep {
+      width: 100%;
+      height: 1px;
+      background: var(--brand-border);
+    }
+
+    /* ── GENERAL SECTION PADDING ──────────────────────────────── */
+    .section-pad { padding: 6rem 0; }
+
+    /* ── REDUCED MOTION ───────────────────────────────────────── */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        animation-delay: 0ms !important;
+        transition-delay: 0ms !important;
+      }
+      .reveal { opacity: 1; transform: none; }
+    }
+
+    /* ── FOCUS ────────────────────────────────────────────────── */
+    :focus-visible {
+      outline: 2px solid var(--brand-accent);
+      outline-offset: 3px;
+      border-radius: 3px;
+    }
+
+    /* ── LIVE BACKGROUND ENV ──────────────────────────────────── */
+    .env-grain {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1000;
+      opacity: 0.022;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
+      background-size: 256px 256px;
+    }
+
+    /* ── MOBILE TWEAKS ────────────────────────────────────────── */
+    @media (max-width: 600px) {
+      .page-hero { padding-top: 80px; min-height: 85vh; }
+      .page-hero-inner { padding: 2.5rem 0; }
+      .page-hero-actions { flex-direction: column; align-items: flex-start; }
+      .solution-section { padding: 4rem 0; }
+      .problem-section, .process-section, .services-section, .industries-section,
+      .why-section, .audience-section, .support-section, .contact-section,
+      .statement-band, .cta-band-section { padding: 4rem 0; }
+    }
+
+    @media (max-height: 560px) {
+      .env-grain { display: none; }
+    }
+  </style>
+<style id="split-band-fix">.split-band{align-items:stretch}.split-image-col img{height:100%;object-fit:cover}</style>
+</head>
+<body>
+<nav id="nav">
+  <style>
+    #nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 9000;
+      font-family: var(--font-body, 'Inter', system-ui, sans-serif);
+      background: var(--brand-bg, #ffffff);
+      border-bottom: 1px solid transparent;
+      transition: border-color 0.3s ease, box-shadow 0.3s ease, background 0.3s ease;
+    }
+
+    #nav.scrolled {
+      border-bottom-color: rgba(0,0,0,0.08);
+      box-shadow: 0 2px 20px rgba(0,0,0,0.06);
+      background: var(--brand-bg, #ffffff);
+    }
+
+    #nav .nav-inner {
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 0 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 68px;
+      gap: 1.5rem;
+    }
+
+    #nav .nav-wordmark {
+      font-family: var(--font-display, 'Manrope', system-ui, sans-serif);
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--brand-fg, #111111);
+      text-decoration: none;
+      letter-spacing: -0.02em;
+      white-space: nowrap;
+      flex-shrink: 0;
+      line-height: 1;
+    }
+
+    #nav .nav-wordmark span {
+      color: var(--brand-accent, #e67817);
+    }
+
+    #nav .nav-links-wrap {
+      display: flex;
+      align-items: center;
+      gap: 0;
+      flex: 1;
+      justify-content: flex-end;
+      overflow: hidden;
+    }
+
+    #nav .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 0;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    #nav .nav-links li {
+      position: relative;
+    }
+
+    #nav .nav-links a {
+      display: block;
+      padding: 0.4rem 0.7rem;
+      font-size: 0.78rem;
+      font-weight: 500;
+      color: var(--brand-fg, #111111);
+      text-decoration: none;
+      letter-spacing: 0.01em;
+      white-space: nowrap;
+      transition: color 0.2s ease;
+      opacity: 0.75;
+    }
+
+    #nav .nav-links a:hover {
+      color: var(--brand-accent, #e67817);
+      opacity: 1;
+    }
+
+    #nav .nav-links a.is-active {
+      color: var(--brand-accent, #e67817);
+      opacity: 1;
+    }
+
+    #nav .nav-cta {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.5rem 1.2rem;
+      background: var(--brand-accent, #e67817);
+      color: #ffffff;
+      font-family: var(--font-body, 'Inter', system-ui, sans-serif);
+      font-size: 0.8rem;
+      font-weight: 600;
+      text-decoration: none;
+      border-radius: 4px;
+      white-space: nowrap;
+      flex-shrink: 0;
+      letter-spacing: 0.02em;
+      transition: background 0.2s ease, transform 0.15s ease;
+      margin-left: 1rem;
+    }
+
+    #nav .nav-cta:hover {
+      background: var(--brand-accent-2, #0093dd);
+      transform: translateY(-1px);
+    }
+
+    #nav .nav-hamburger {
+      display: none;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      width: 40px;
+      height: 40px;
+      gap: 5px;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 0;
+      flex-shrink: 0;
+    }
+
+    #nav .nav-hamburger span {
+      display: block;
+      width: 22px;
+      height: 2px;
+      background: var(--brand-fg, #111111);
+      border-radius: 2px;
+      transition: transform 0.25s ease, opacity 0.25s ease;
+      transform-origin: center;
+    }
+
+    #nav.menu-open .nav-hamburger span:nth-child(1) {
+      transform: translateY(7px) rotate(45deg);
+    }
+
+    #nav.menu-open .nav-hamburger span:nth-child(2) {
+      opacity: 0;
+      transform: scaleX(0);
+    }
+
+    #nav.menu-open .nav-hamburger span:nth-child(3) {
+      transform: translateY(-7px) rotate(-45deg);
+    }
+
+    #nav .nav-mobile-panel {
+      display: none;
+      position: fixed;
+      top: 68px;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: var(--brand-bg, #ffffff);
+      overflow-y: auto;
+      padding: 1.5rem 2rem 3rem;
+      z-index: 8999;
+      transform: translateY(-8px);
+      opacity: 0;
+      pointer-events: none;
+      transition: transform 0.28s ease, opacity 0.28s ease;
+    }
+
+    #nav.menu-open .nav-mobile-panel {
+      transform: translateY(0);
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    #nav .nav-mobile-links {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+    }
+
+    #nav .nav-mobile-links li {
+      border-bottom: 1px solid rgba(0,0,0,0.06);
+    }
+
+    #nav .nav-mobile-links a {
+      display: block;
+      padding: 0.9rem 0;
+      font-size: 0.95rem;
+      font-weight: 500;
+      color: var(--brand-fg, #111111);
+      text-decoration: none;
+      transition: color 0.2s ease;
+      opacity: 0.8;
+    }
+
+    #nav .nav-mobile-links a:hover {
+      color: var(--brand-accent, #e67817);
+      opacity: 1;
+    }
+
+    #nav .nav-mobile-cta {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      padding: 0.85rem 1.2rem;
+      background: var(--brand-accent, #e67817);
+      color: #ffffff;
+      font-size: 0.9rem;
+      font-weight: 600;
+      text-decoration: none;
+      border-radius: 4px;
+      letter-spacing: 0.02em;
+      margin-top: 1.5rem;
+      transition: background 0.2s ease;
+    }
+
+    #nav .nav-mobile-cta:hover {
+      background: var(--brand-accent-2, #0093dd);
+    }
+
+    @media (max-width: 1200px) {
+      #nav .nav-links a {
+        padding: 0.4rem 0.5rem;
+        font-size: 0.73rem;
+      }
+    }
+
+    @media (max-width: 960px) {
+      #nav .nav-links-wrap {
+        display: none;
+      }
+
+      #nav .nav-cta {
+        display: none;
+      }
+
+      #nav .nav-hamburger {
+        display: flex;
+      }
+
+      #nav .nav-mobile-panel {
+        display: block;
+      }
+    }
+
+    @media (max-width: 480px) {
+      #nav .nav-inner {
+        padding: 0 1.25rem;
+      }
+
+      #nav .nav-wordmark {
+        font-size: 1rem;
+      }
+    }
+  </style>
+
+  <div class="nav-inner">
+    <a class="nav-wordmark" href="#">Leap<span>worth</span></a>
+
+    <div class="nav-links-wrap">
+      <ul class="nav-links">
+        <li><a href="#positioning-statement">Our Approach</a></li>
+        <li><a href="#the-packaging-challenge">The Challenge</a></li>
+        <li><a href="#application-led-approach">How We Work</a></li>
+        <li><a href="#solutions-overview">Solutions</a></li>
+        <li><a href="#vffs-packaging">VFFS Packaging</a></li>
+        <li><a href="#filling-integration">Filling Integration</a></li>
+        <li><a href="#multiline-automation">Multiline &amp; Automation</a></li>
+        <li><a href="#industries-served">Industries</a></li>
+        <li><a href="#why-leapworth">Why Leapworth</a></li>
+        <li><a href="#who-we-work-with">Who We Serve</a></li>
+        <li><a href="#engineering-support">Support</a></li>
+      </ul>
+      <a class="nav-cta" href="#contact-enquiry">Get in Touch</a>
+    </div>
+
+    <button class="nav-hamburger" aria-label="Open menu" aria-expanded="false" aria-controls="nav-mobile-panel">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+  </div>
+
+  <div class="nav-mobile-panel" id="nav-mobile-panel" aria-hidden="true">
+    <ul class="nav-mobile-links">
+      <li><a href="#positioning-statement">Our Approach</a></li>
+      <li><a href="#the-packaging-challenge">The Challenge</a></li>
+      <li><a href="#application-led-approach">How We Work</a></li>
+      <li><a href="#solutions-overview">Solutions</a></li>
+      <li><a href="#vffs-packaging">VFFS Packaging</a></li>
+      <li><a href="#filling-integration">Filling Integration</a></li>
+      <li><a href="#multiline-automation">Multiline &amp; Automation</a></li>
+      <li><a href="#industries-served">Industries</a></li>
+      <li><a href="#why-leapworth">Why Leapworth</a></li>
+      <li><a href="#who-we-work-with">Who We Serve</a></li>
+      <li><a href="#engineering-support">Support</a></li>
+    </ul>
+    <a class="nav-mobile-cta" href="#contact-enquiry">Get in Touch</a>
+  </div>
+
+  <script>
+    (function () {
+      try {
+        const nav = document.getElementById('nav');
+        if (!nav) return;
+
+        // Scroll state
+        function onNavScroll() {
+          if (window.scrollY > 20) {
+            nav.classList.add('scrolled');
+          } else {
+            nav.classList.remove('scrolled');
+          }
+        }
+        window.addEventListener('scroll', onNavScroll, { passive: true });
+        onNavScroll();
+
+        // Hamburger toggle
+        const hamburger = nav.querySelector('.nav-hamburger');
+        const mobilePanel = document.getElementById('nav-mobile-panel');
+        if (hamburger && mobilePanel) {
+          hamburger.addEventListener('click', function () {
+            const isOpen = nav.classList.toggle('menu-open');
+            hamburger.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+            mobilePanel.setAttribute('aria-hidden', isOpen ? 'false' : 'true');
+            document.body.style.overflow = isOpen ? 'hidden' : '';
+          });
+
+          // Close on mobile link click
+          mobilePanel.querySelectorAll('a').forEach(function (link) {
+            link.addEventListener('click', function () {
+              nav.classList.remove('menu-open');
+              hamburger.setAttribute('aria-expanded', 'false');
+              mobilePanel.setAttribute('aria-hidden', 'true');
+              document.body.style.overflow = '';
+            });
+          });
+        }
+
+        // Smooth scroll for all anchor links
+        nav.querySelectorAll('a[href^="#"]').forEach(function (link) {
+          link.addEventListener('click', function (e) {
+            const target = document.querySelector(link.getAttribute('href'));
+            if (target) {
+              e.preventDefault();
+              const navH = nav.offsetHeight || 68;
+              const top = target.getBoundingClientRect().top + window.scrollY - navH - 8;
+              window.scrollTo({ top: top, behavior: 'smooth' });
+            }
+          });
+        });
+
+        // Active section highlighting via IntersectionObserver
+        const allNavLinks = nav.querySelectorAll('a[href^="#"]');
+        const sectionIds = Array.from(allNavLinks).map(function (a) {
+          return a.getAttribute('href').replace('#', '');
+        }).filter(Boolean);
+
+        const sectionEls = sectionIds.map(function (id) {
+          return document.getElementById(id);
+        }).filter(Boolean);
+
+        if (sectionEls.length && 'IntersectionObserver' in window) {
+          let current = '';
+          const io = new IntersectionObserver(function (entries) {
+            entries.forEach(function (entry) {
+              if (entry.isIntersecting) {
+                current = entry.target.id;
+              }
+            });
+            allNavLinks.forEach(function (link) {
+              const href = link.getAttribute('href').replace('#', '');
+              if (href === current) {
+                link.classList.add('is-active');
+              } else {
+                link.classList.remove('is-active');
+              }
+            });
+          }, { rootMargin: '-30% 0px -60% 0px', threshold: 0 });
+
+          sectionEls.forEach(function (el) { io.observe(el); });
+        }
+      } catch (e) {}
+    })();
+  </script>
+</nav>
+<a href="#main" class="skip-link">Skip to content</a>
+
+  <!-- ambient grain layer -->
+  <div class="env-grain" aria-hidden="true"></div>
+
+  <main id="main" tabindex="-1">
+
+    <!-- ── HERO ───────────────────────────────────────────────── -->
+    <section class="page-hero" id="hero">
+      <div class="page-hero-bg">
+        <img
+          src="assets/hero-packaging-engineering.jpg"
+          alt="Modern automated packaging production floor with VFFS machines and sealed pouches on conveyors"
+          loading="eager"
+          fetchpriority="high"
+        >
+      </div>
+      <div class="page-hero-scrim" aria-hidden="true"></div>
+      <div class="page-hero-content container">
+        <div class="page-hero-inner">
+          <span class="page-hero-kicker">Application-Led Packaging Engineering</span>
+          <h1>Your Packaging Challenge <em>Defines the System.</em> Not the Other Way Around.</h1>
+          <div class="page-hero-body">
+            <p>Leapworth Technologies is an application-led packaging engineering partner. We start with your product, your production requirement and your packaging challenge — then define the system that delivers reliable, consistent, scalable output.</p>
+            <p>For plant heads, production managers, packaging managers, engineering teams and procurement decision-makers who need more than a machine off a catalogue.</p>
+          </div>
+          <div class="page-hero-actions">
+            <a href="#contact-enquiry" class="btn btn-primary">Get My Packaging Solution</a>
+            <a href="#application-led-approach" class="btn btn-ghost">How We Work</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── MARQUEE ─────────────────────────────────────────────── -->
+    <div class="marquee-section" aria-label="Industries and capabilities served">
+      <div class="marquee-track" aria-hidden="true">
+        <div class="marquee-inner">
+          <div class="marquee-item"><span class="dot"></span>VFFS Packaging</div>
+          <div class="marquee-item"><span class="dot"></span>Food &amp; FMCG</div>
+          <div class="marquee-item"><span class="dot"></span>Filling Integration</div>
+          <div class="marquee-item"><span class="dot"></span>Snacks &amp; Namkeen</div>
+          <div class="marquee-item"><span class="dot"></span>Multiline Systems</div>
+          <div class="marquee-item"><span class="dot"></span>Cereals &amp; Grains</div>
+          <div class="marquee-item"><span class="dot"></span>Servo Automation</div>
+          <div class="marquee-item"><span class="dot"></span>Spices &amp; Powders</div>
+          <div class="marquee-item"><span class="dot"></span>Nitrogen Purging</div>
+          <div class="marquee-item"><span class="dot"></span>Nutritional Products</div>
+          <div class="marquee-item"><span class="dot"></span>Dust Extraction</div>
+          <div class="marquee-item"><span class="dot"></span>Nuts &amp; Dry Fruits</div>
+          <div class="marquee-item"><span class="dot"></span>After-Sales Support</div>
+          <div class="marquee-item"><span class="dot"></span>Tea &amp; Confectionery</div>
+        </div>
+        <div class="marquee-inner" aria-hidden="true">
+          <div class="marquee-item"><span class="dot"></span>VFFS Packaging</div>
+          <div class="marquee-item"><span class="dot"></span>Food &amp; FMCG</div>
+          <div class="marquee-item"><span class="dot"></span>Filling Integration</div>
+          <div class="marquee-item"><span class="dot"></span>Snacks &amp; Namkeen</div>
+          <div class="marquee-item"><span class="dot"></span>Multiline Systems</div>
+          <div class="marquee-item"><span class="dot"></span>Cereals &amp; Grains</div>
+          <div class="marquee-item"><span class="dot"></span>Servo Automation</div>
+          <div class="marquee-item"><span class="dot"></span>Spices &amp; Powders</div>
+          <div class="marquee-item"><span class="dot"></span>Nitrogen Purging</div>
+          <div class="marquee-item"><span class="dot"></span>Nutritional Products</div>
+          <div class="marquee-item"><span class="dot"></span>Dust Extraction</div>
+          <div class="marquee-item"><span class="dot"></span>Nuts &amp; Dry Fruits</div>
+          <div class="marquee-item"><span class="dot"></span>After-Sales Support</div>
+          <div class="marquee-item"><span class="dot"></span>Tea &amp; Confectionery</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── POSITIONING STATEMENT ──────────────────────────────── -->
+    <section class="statement-band" id="positioning-statement">
+      <div class="container">
+        <div class="statement-band-grid">
+          <div class="statement-band-text reveal">
+            <span class="kicker">Our Approach</span>
+            <div class="accent-rule"></div>
+            <h2>Smarter Packaging Starts With the Right Packaging System.</h2>
+            <p>Most packaging machinery suppliers start with a machine. Leapworth starts with your application.</p>
+            <p>Before any platform is specified, we evaluate the product being packed, the filling technology it requires, the pouch format and film, the output you need today and the capacity you will need tomorrow. The machine configuration follows from that engineering process — not from a price list or a standard model range.</p>
+            <p>This is what it means to be an application-led packaging engineering partner.</p>
+          </div>
+          <div class="statement-band-image reveal reveal-delay-2">
+            <img
+              src="assets/application-led-engineering.jpg"
+              alt="Packaging engineer reviewing application specifications and product samples at a technical workbench"
+              loading="lazy"
+            >
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── THE PACKAGING CHALLENGE ────────────────────────────── -->
+    <section class="problem-section" id="the-packaging-challenge">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="kicker">The Challenge</span>
+          <h2>When the Machine Does Not Match the Application, Production Pays the Price.</h2>
+          <p>Manufacturers across food, FMCG, snacks, cereals, spices and nutritional products face a common set of problems when their packaging equipment was selected on specification or price rather than on application fit. The consequences show up on the production floor every day.</p>
+        </div>
+
+        <div class="split-band" style="margin-bottom: 3.5rem;">
+          <div class="split-image-col reveal">
+            <img
+              src="assets/production-challenge.jpg"
+              alt="Technician inspecting packaging machine seal area on a manufacturing production floor"
+              loading="lazy"
+            >
+          </div>
+          <div class="split-content-col">
+            <div class="problem-grid" style="grid-template-columns: 1fr 1fr; gap: 1rem;">
+              <div class="problem-card reveal reveal-delay-1">
+                <div class="problem-card-icon">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+                </div>
+                <h3>Inconsistent Pouch Quality</h3>
+                <p>Poor sealing, irregular pouch formation or dimensional variation that traces back to machine configuration and film compatibility — not operator error.</p>
+              </div>
+              <div class="problem-card reveal reveal-delay-2">
+                <div class="problem-card-icon">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+                </div>
+                <h3>Filling Variation and Giveaway</h3>
+                <p>When dosing technology is not matched to the product, filling accuracy degrades. Small giveaway percentages accumulate into significant product loss across a production shift.</p>
+              </div>
+              <div class="problem-card reveal reveal-delay-3">
+                <div class="problem-card-icon">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                </div>
+                <h3>Frequent Downtime</h3>
+                <p>Repeated stoppages reduce output and put pressure on maintenance resources. Often the root cause is a machine running beyond its reliable operating limits for the application.</p>
+              </div>
+              <div class="problem-card reveal reveal-delay-4">
+                <div class="problem-card-icon">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="3" y1="15" x2="21" y2="15"/><line x1="9" y1="3" x2="9" y2="21"/><line x1="15" y1="3" x2="15" y2="21"/></svg>
+                </div>
+                <h3>Limited Flexibility</h3>
+                <p>A machine configured for one product creates a constraint when product ranges expand. Introducing a new SKU should not require replacing the production line.</p>
+              </div>
+              <div class="problem-card reveal reveal-delay-5">
+                <div class="problem-card-icon">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+                </div>
+                <h3>Dust and Handling Challenges</h3>
+                <p>Powder and fine granular products demand specific containment and machine hygiene. Without appropriate dust extraction, quality and equipment longevity both suffer.</p>
+              </div>
+              <div class="problem-card reveal reveal-delay-6">
+                <div class="problem-card-icon">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
+                </div>
+                <h3>Scaling Bottlenecks</h3>
+                <p>A packaging setup that meets today's output can become tomorrow's ceiling. Capacity expansion demands an architecture designed with growth in mind from the start.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── APPLICATION-LED APPROACH ───────────────────────────── -->
+    <section class="process-section" id="application-led-approach">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="kicker">How We Work</span>
+          <h2>How Leapworth Defines the Right Packaging System for Your Application</h2>
+          <p>Application-led engineering means that every variable affecting packaging performance is evaluated together before a machine platform is selected or configured. No single factor is considered in isolation.</p>
+        </div>
+
+        <div class="process-grid">
+          <div class="process-step reveal reveal-delay-1">
+            <div class="process-step-number">01</div>
+            <h3>Product Characterisation</h3>
+            <p>We begin with the product itself — its physical properties, flow characteristics, density variation, fragility and any special handling requirements. The product dictates which filling technologies and machine architectures are viable.</p>
+          </div>
+          <div class="process-step reveal reveal-delay-2">
+            <div class="process-step-number">02</div>
+            <h3>Filling Technology Selection</h3>
+            <p>The dosing method is matched to the product — not defaulted to a standard option. Volumetric, auger, multi-head weigher or other filling technologies are evaluated against accuracy requirements, product behaviour and target throughput.</p>
+          </div>
+          <div class="process-step reveal reveal-delay-3">
+            <div class="process-step-number">03</div>
+            <h3>Pouch Format and Film Specification</h3>
+            <p>Pack weight, pouch format, seal geometry and film type interact directly with machine performance. These parameters are defined as part of the system specification, not treated as downstream considerations.</p>
+          </div>
+          <div class="process-step reveal reveal-delay-4">
+            <div class="process-step-number">04</div>
+            <h3>Output and Speed Requirements</h3>
+            <p>Required packs per minute, shift output targets and acceptable downtime tolerances inform the choice between intermittent-motion and continuous-motion VFFS platforms, and whether a multiline architecture is appropriate.</p>
+          </div>
+          <div class="process-step reveal reveal-delay-5">
+            <div class="process-step-number">05</div>
+            <h3>Automation and Controls Architecture</h3>
+            <p>Servo-based motion control, automation integration and operator interface requirements are specified to match production environment complexity — from simpler configurations to fully automated, high-output systems.</p>
+          </div>
+          <div class="process-step reveal reveal-delay-6">
+            <div class="process-step-number">06</div>
+            <h3>Future Production Requirements</h3>
+            <p>Capacity expansion plans, new product introduction timelines and flexibility requirements are factored in at the design stage, so the packaging system remains an asset rather than a constraint as the business grows.</p>
+          </div>
+        </div>
+
+        <div class="process-image-row reveal">
+          <img
+            src="assets/engineering-methodology.jpg"
+            alt="Engineering team collaborating on packaging system design with technical drawings and product samples"
+            loading="lazy"
+          >
+        </div>
+      </div>
+    </section>
+
+    <!-- ── SOLUTIONS OVERVIEW ──────────────────────────────────── -->
+    <section class="services-section" id="solutions-overview">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="kicker">Solutions</span>
+          <h2>Packaging and Automation Capabilities Configured Around Your Application</h2>
+          <p>Leapworth's engineering capabilities span the full scope of automated packaging and filling integration — from individual machine platforms to complete multiline production architectures. Each capability is deployed as part of a defined system, not as an isolated machine purchase.</p>
+        </div>
+
+        <div class="services-grid">
+          <div class="service-card reveal reveal-delay-1">
+            <div class="service-card-dot"></div>
+            <h3>Intermittent-Motion VFFS</h3>
+            <p>Suited to applications where pack format precision, seal quality and product handling characteristics favour a controlled, step-based packaging cycle.</p>
+          </div>
+          <div class="service-card reveal reveal-delay-2">
+            <div class="service-card-dot"></div>
+            <h3>Continuous-Motion VFFS</h3>
+            <p>High-output packaging for applications where throughput rate is the primary driver and product and film characteristics support continuous-motion operation.</p>
+          </div>
+          <div class="service-card reveal reveal-delay-3">
+            <div class="service-card-dot"></div>
+            <h3>Multiline Packaging Systems</h3>
+            <p>Multiple parallel packaging heads operating as a coordinated system — the architecture for manufacturers whose output requirements exceed a single-line configuration.</p>
+          </div>
+          <div class="service-card reveal reveal-delay-4">
+            <div class="service-card-dot"></div>
+            <h3>Product-Specific Filling Integration</h3>
+            <p>Dosing technology selected and integrated according to the product, not defaulted to a standard configuration. Reduces giveaway and improves fill accuracy.</p>
+          </div>
+          <div class="service-card reveal reveal-delay-1">
+            <div class="service-card-dot"></div>
+            <h3>Servo-Based Motion Control</h3>
+            <p>Packaging platforms incorporating servo motion control and appropriate automation architecture for consistent, repeatable performance and reduced mechanical variability.</p>
+          </div>
+          <div class="service-card reveal reveal-delay-2">
+            <div class="service-card-dot"></div>
+            <h3>Nitrogen Purging</h3>
+            <p>Integrated for applications where product shelf-life or quality requirements demand modified-atmosphere packaging — specified where appropriate, not applied as a standard add-on.</p>
+          </div>
+          <div class="service-card reveal reveal-delay-3">
+            <div class="service-card-dot"></div>
+            <h3>Dust Extraction</h3>
+            <p>Engineered dust extraction for powder and fine granular applications, protecting product quality, equipment reliability and the production environment.</p>
+          </div>
+          <div class="service-card reveal reveal-delay-4">
+            <div class="service-card-dot"></div>
+            <h3>Engineering and After-Sales Support</h3>
+            <p>Application consultation, process evaluation, technical support and after-sales support — involvement that extends well beyond machine commissioning.</p>
+          </div>
+        </div>
+
+        <div class="services-cta reveal">
+          <a href="#contact-enquiry" class="btn btn-primary">Get My Packaging Solution</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── VFFS PACKAGING ──────────────────────────────────────── -->
+    <section class="solution-section bg-light" id="vffs-packaging">
+      <div class="container">
+        <div class="split-band">
+          <div class="split-image-col reveal">
+            <img
+              src="assets/vffs-packaging-machine.jpg"
+              alt="VFFS packaging machine in operation showing film forming tube, seal jaws and completed pouches"
+              loading="lazy"
+            >
+          </div>
+          <div class="split-content-col">
+            <div class="solution-header reveal reveal-delay-1">
+              <span class="kicker">VFFS Packaging</span>
+              <h2>VFFS Packaging: Platform Selection Driven by Application, Not Default</h2>
+            </div>
+            <div class="solution-intro reveal reveal-delay-2">
+              <p>Vertical Form Fill Seal packaging is not a single technology — it is a family of machine architectures, each with distinct performance characteristics that make it more or less suitable depending on the product, pouch format and output requirement.</p>
+              <p>Leapworth works with both intermittent-motion and continuous-motion VFFS platforms, and the selection between them is an engineering decision based on the application.</p>
+            </div>
+            <div class="solution-items">
+              <div class="solution-item reveal reveal-delay-3">
+                <h3>Intermittent-Motion VFFS</h3>
+                <p>This architecture provides precise dwell time at the seal jaws, making it well suited to applications requiring consistent seal integrity, products with specific handling requirements or pouch formats where dimensional accuracy is critical. It is not inherently slower — it is a different operating principle with a different range of applications.</p>
+              </div>
+              <div class="solution-item reveal reveal-delay-4">
+                <h3>Continuous-Motion VFFS</h3>
+                <p>Continuous-motion packaging maintains constant film movement through the forming and sealing process. This architecture supports higher throughput rates and is appropriate where product characteristics and film specification are compatible with the continuous operating cycle.</p>
+              </div>
+              <div class="solution-item reveal reveal-delay-5">
+                <h3>Application-Driven Platform Selection</h3>
+                <p>The choice between intermittent and continuous motion is determined by evaluating the product type, required output, pouch format, seal specification and film together — as a system. Choosing the wrong platform creates sealing problems, film waste and downtime regardless of the machine's headline speed rating.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── FILLING INTEGRATION ─────────────────────────────────── -->
+    <section class="solution-section bg-tint" id="filling-integration">
+      <div class="container">
+        <div class="split-band">
+          <div class="split-content-col">
+            <div class="solution-header reveal">
+              <span class="kicker">Filling Integration</span>
+              <h2>Filling Integration: The Right Dosing Technology for the Specific Product</h2>
+            </div>
+            <div class="solution-intro reveal reveal-delay-1">
+              <p>The filling system is one of the most consequential engineering decisions in a packaging line. Selecting a dosing technology that is not suited to the product's physical properties directly causes filling variation, product giveaway and increased waste — problems that compound across every production shift.</p>
+              <p>Leapworth integrates filling technology as part of the complete packaging system specification, not as an afterthought.</p>
+            </div>
+            <div class="solution-items">
+              <div class="solution-item reveal reveal-delay-2">
+                <h3>Product-Matched Dosing Selection</h3>
+                <p>Free-flowing granules, powders with variable bulk density, sticky or fragile products and blended mixes each behave differently through a dosing mechanism. The filling technology is selected to match the product's actual behaviour, not to fit a standard machine configuration.</p>
+              </div>
+              <div class="solution-item reveal reveal-delay-3">
+                <h3>Filling Accuracy and Giveaway Reduction</h3>
+                <p>Giveaway is often treated as an acceptable margin, when in reality it is a measurable production cost. Correct filling technology selection reduces weight variation and brings fill accuracy to within tighter tolerances — reducing product loss without sacrificing output.</p>
+              </div>
+              <div class="solution-item reveal reveal-delay-4">
+                <h3>Integration with the Packaging Platform</h3>
+                <p>The filling system and the VFFS platform are specified and integrated as a matched pair. Timing, synchronisation, product drop characteristics and machine cycle are all considered together to ensure consistent fill weight across the production run.</p>
+              </div>
+              <div class="solution-item reveal reveal-delay-5">
+                <h3>Flexibility for Multiple Products</h3>
+                <p>Where the production requirement demands it, filling integration is specified with product flexibility as an explicit design parameter — so changeover does not compromise accuracy.</p>
+              </div>
+            </div>
+          </div>
+          <div class="split-image-col reveal reveal-delay-2">
+            <img
+              src="assets/filling-integration.jpg"
+              alt="Multi-head weigher filling system dosing granular product precisely into a packaging line"
+              loading="lazy"
+            >
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── MULTILINE AUTOMATION ────────────────────────────────── -->
+    <section class="solution-section bg-light" id="multiline-automation">
+      <div class="container">
+        <div class="section-header reveal" style="max-width:720px; margin-bottom:3rem;">
+          <span class="kicker">Multiline &amp; Automation</span>
+          <h2>Multiline Systems and Automation: Scalable Output Through Engineered Architecture</h2>
+          <p style="max-width:66ch; margin-top:0.75rem;">When a single packaging line cannot deliver the output a manufacturer requires — or when production resilience demands redundancy — a multiline architecture is the engineering response. Automation and controls engineering underpins both single-line and multiline deployments.</p>
+        </div>
+
+        <div class="process-image-row reveal" style="margin-bottom:3rem; max-height:360px;">
+          <img
+            src="assets/multiline-automation.jpg"
+            alt="Multiple parallel VFFS packaging lines operating simultaneously in a high-output manufacturing facility"
+            loading="lazy"
+            style="height:360px;"
+          >
+        </div>
+
+        <div class="process-grid">
+          <div class="process-step reveal reveal-delay-1">
+            <div class="process-step-number" style="font-size:1.75rem; color: var(--brand-accent-muted);">01</div>
+            <h3>Multiline Packaging Architecture</h3>
+            <p>Multiple VFFS packaging heads operating in parallel allow output to be scaled beyond single-machine limits while maintaining consistent pouch quality across all lines. Multiline configurations also provide production resilience — a stoppage on one line does not halt all output.</p>
+          </div>
+          <div class="process-step reveal reveal-delay-2">
+            <div class="process-step-number" style="font-size:1.75rem; color: var(--brand-accent-muted);">02</div>
+            <h3>Servo-Based Motion Control</h3>
+            <p>Servo-driven platforms deliver repeatable, electronically controlled motion across forming, sealing and cutting cycles. Compared to mechanically driven alternatives, servo-based systems reduce variability and support faster, more reliable changeovers between pack formats.</p>
+          </div>
+          <div class="process-step reveal reveal-delay-3">
+            <div class="process-step-number" style="font-size:1.75rem; color: var(--brand-accent-muted);">03</div>
+            <h3>Automation and Controls Architecture</h3>
+            <p>The automation architecture is specified to match the complexity of the production environment — including the integration of filling systems, conveyors, checkweighers and other upstream or downstream equipment where required.</p>
+          </div>
+          <div class="process-step reveal reveal-delay-4">
+            <div class="process-step-number" style="font-size:1.75rem; color: var(--brand-accent-muted);">04</div>
+            <h3>Designed for Growth</h3>
+            <p>Multiline and automation architecture decisions made at the design stage determine how easily the system can be extended as output requirements increase — avoiding costly retrofitting later.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── INDUSTRIES SERVED ───────────────────────────────────── -->
+    <section class="industries-section" id="industries-served">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="kicker">Industries</span>
+          <h2>Industries and Product Categories We Serve</h2>
+          <p>Leapworth works with manufacturers across a broad range of food, FMCG and dry-goods categories. If your product requires automated packaging with consistent quality, accurate filling and reliable output, the application-led engineering approach applies regardless of the specific sector.</p>
+        </div>
+
+        <div class="industries-grid">
+          <div class="industry-tile reveal reveal-delay-1">
+            <h3>Food and FMCG</h3>
+            <p>Manufacturers of packaged food and fast-moving consumer goods requiring automated, high-output packaging with consistent pouch quality.</p>
+          </div>
+          <div class="industry-tile reveal reveal-delay-2">
+            <h3>Snacks and Namkeen</h3>
+            <p>Fragile, irregular-shape and seasoned snack products with specific handling and sealing requirements across multiple pack sizes.</p>
+          </div>
+          <div class="industry-tile reveal reveal-delay-3">
+            <h3>Cereals and Grains</h3>
+            <p>Free-flowing and semi-free-flowing grain products requiring accurate volumetric or weigher-based filling and consistent pouch integrity.</p>
+          </div>
+          <div class="industry-tile reveal reveal-delay-4">
+            <h3>Tea</h3>
+            <p>Tea products — from whole leaf to dust grades — with varied flow characteristics requiring filling technology matched to the specific grade.</p>
+          </div>
+          <div class="industry-tile reveal reveal-delay-1">
+            <h3>Confectionery</h3>
+            <p>Confectionery manufacturers requiring gentle product handling, consistent count or weight filling and reliable seal quality across varied pack formats.</p>
+          </div>
+          <div class="industry-tile reveal reveal-delay-2">
+            <h3>Spices</h3>
+            <p>Fine powder and granular spice products with dust management requirements and filling accuracy demands that vary by product density and grind.</p>
+          </div>
+          <div class="industry-tile reveal reveal-delay-3">
+            <h3>Nuts and Dry Fruits</h3>
+            <p>High-value products where giveaway reduction, gentle handling and consistent pack weight directly affect production economics and quality.</p>
+          </div>
+          <div class="industry-tile reveal reveal-delay-4">
+            <h3>Nutritional Products</h3>
+            <p>Protein powders, supplements and nutritional blends requiring precise filling accuracy, dust control and modified-atmosphere packaging where shelf-life demands it.</p>
+          </div>
+        </div>
+
+        <div class="industries-image reveal">
+          <img
+            src="assets/industries-products.jpg"
+            alt="Variety of packaged food products including snacks, grains, spices, tea, nuts and nutritional supplements"
+            loading="lazy"
+          >
+        </div>
+      </div>
+    </section>
+
+    <!-- ── WHY LEAPWORTH ───────────────────────────────────────── -->
+    <section class="why-section" id="why-leapworth">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="kicker">Why Leapworth</span>
+          <h2>Why Manufacturers Choose Leapworth Over a Commodity Machinery Supplier</h2>
+          <p>The difference between a packaging machine purchase and a packaging engineering engagement is the difference between a machine that runs and a system that performs.</p>
+        </div>
+
+        <div class="why-grid">
+          <div class="why-items">
+            <div class="why-item reveal reveal-delay-1">
+              <div class="why-item-icon">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+              </div>
+              <div class="why-item-text">
+                <h4>Engineering-Led from Day One</h4>
+                <p>The engagement begins with the application — your product, your production requirement, your packaging challenge. Machine configuration follows from the engineering evaluation, not from a sales catalogue.</p>
+              </div>
+            </div>
+            <div class="why-item reveal reveal-delay-2">
+              <div class="why-item-icon">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.07 4.93a10 10 0 1 0 0 14.14"/></svg>
+              </div>
+              <div class="why-item-text">
+                <h4>Application-Specific Machine Selection</h4>
+                <p>Product characteristics, filling technology, pouch format, film specification, required output and automation requirements are evaluated together before any platform is selected.</p>
+              </div>
+            </div>
+            <div class="why-item reveal reveal-delay-3">
+              <div class="why-item-icon">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+              </div>
+              <div class="why-item-text">
+                <h4>Servo and Automation Technology</h4>
+                <p>Packaging platforms incorporate appropriate servo motion control and automation architecture — delivering repeatable performance, reduced variability and the flexibility to adapt parameters without mechanical intervention.</p>
+              </div>
+            </div>
+            <div class="why-item reveal reveal-delay-4">
+              <div class="why-item-icon">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+              </div>
+              <div class="why-item-text">
+                <h4>Flexible Filling Integration</h4>
+                <p>Dosing technology is selected and integrated according to the product and production requirement — an engineering decision that directly affects fill accuracy, giveaway and consistency.</p>
+              </div>
+            </div>
+            <div class="why-item reveal reveal-delay-5">
+              <div class="why-item-icon">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+              </div>
+              <div class="why-item-text">
+                <h4>Multiple Packaging Architectures</h4>
+                <p>Intermittent-motion, continuous-motion and multiline platforms give Leapworth the range to select the right architecture for the output requirement rather than fitting every application to a single machine type.</p>
+              </div>
+            </div>
+            <div class="why-item reveal reveal-delay-6">
+              <div class="why-item-icon">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+              </div>
+              <div class="why-item-text">
+                <h4>Ongoing Engineering and After-Sales Support</h4>
+                <p>Involvement does not end at commissioning. Technical support and after-sales support are part of the engagement model, ensuring the system continues to perform as production requirements evolve.</p>
+              </div>
+            </div>
+          </div>
+          <div class="why-image-col reveal reveal-delay-2">
+            <img
+              src="assets/engineering-precision.jpg"
+              alt="Precision servo motor and electronic control components on an automated packaging machine"
+              loading="lazy"
+            >
+            <div style="margin-top:1.5rem; padding:1.5rem; background:var(--brand-accent-muted); border:1px solid rgba(230,120,23,0.2); border-radius:var(--radius-md);">
+              <p style="font-size:0.9rem; color:var(--brand-fg); font-weight:500; line-height:1.6; margin:0;">"The engagement begins with your application. Machine configuration follows from that engineering process — not from a price list."</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── WHO WE WORK WITH ────────────────────────────────────── -->
+    <section class="audience-section" id="who-we-work-with">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="kicker">Who We Serve</span>
+          <h2>Built for the Decision-Makers Who Own the Production Problem</h2>
+          <p>If you are responsible for packaging performance, production output or capital equipment decisions in a manufacturing operation, Leapworth is the right resource for your packaging challenge. We work directly with the people who understand the problem at a technical and operational level.</p>
+        </div>
+
+        <div class="audience-grid">
+          <div class="audience-card reveal reveal-delay-1">
+            <h3>Plant Heads and Factory Owners</h3>
+            <p>Responsible for overall production performance and capital investment. Leapworth's application-led approach gives you a clear engineering rationale for equipment decisions — not a sales recommendation.</p>
+          </div>
+          <div class="audience-card reveal reveal-delay-2">
+            <h3>Production Managers</h3>
+            <p>Managing output targets, downtime and shift efficiency. If your current packaging setup is the constraint, Leapworth can evaluate the complete packaging process and define what needs to change.</p>
+          </div>
+          <div class="audience-card reveal reveal-delay-3">
+            <h3>Packaging Managers</h3>
+            <p>Accountable for pouch quality, seal integrity and packaging consistency. The right machine configuration for the application is the foundation of reliable packaging output — and that is where Leapworth starts.</p>
+          </div>
+          <div class="audience-card reveal reveal-delay-4">
+            <h3>Engineering Managers</h3>
+            <p>Evaluating technical specifications, automation architecture and integration requirements. Leapworth's engineering-led process gives you the technical depth to make an informed assessment.</p>
+          </div>
+          <div class="audience-card reveal reveal-delay-5">
+            <h3>Procurement Teams</h3>
+            <p>Comparing suppliers and equipment options for capital procurement. Understanding the difference between application-fit and headline specification is the most important factor in avoiding a costly mismatch.</p>
+          </div>
+          <div class="audience-card reveal reveal-delay-6">
+            <h3>Manufacturing Companies</h3>
+            <p>Scaling production, introducing new products or addressing existing equipment bottlenecks. Whatever the specific requirement, the starting point is the application — and that is where Leapworth begins every engagement.</p>
+          </div>
+        </div>
+
+        <div class="audience-cta reveal">
+          <a href="#contact-enquiry" class="btn btn-primary">Discuss My Packaging Challenge</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── ENGINEERING SUPPORT ─────────────────────────────────── -->
+    <section class="support-section" id="engineering-support">
+      <div class="container">
+        <div class="support-grid">
+          <div class="split-content-col">
+            <div class="support-text">
+              <span class="kicker reveal">Support</span>
+              <h2 class="reveal reveal-delay-1">Engineering Support That Extends Beyond Machine Supply</h2>
+              <div class="intro-body reveal reveal-delay-2">
+                <p>Commissioning a packaging system is a point in time. Production performance is ongoing. Leapworth's involvement is structured to support manufacturers before, during and after the machine is running on the production floor.</p>
+                <p>This is not a warranty clause — it is an engineering engagement model.</p>
+              </div>
+              <div class="support-items">
+                <div class="support-item reveal reveal-delay-3">
+                  <h4>Application Consultation</h4>
+                  <p>Before any equipment is specified, Leapworth works with your team to understand the product, the production requirement and the packaging challenge in full. This consultation is the foundation of everything that follows.</p>
+                </div>
+                <div class="support-item reveal reveal-delay-4">
+                  <h4>Existing Packaging Process Evaluation</h4>
+                  <p>For manufacturers with existing packaging operations, Leapworth can evaluate the current process — identifying where equipment, filling technology or configuration is limiting performance — before recommending any change.</p>
+                </div>
+                <div class="support-item reveal reveal-delay-5">
+                  <h4>Technical Support</h4>
+                  <p>When technical questions arise during operation, Leapworth provides support from engineers who understand the application, not just the machine. This reduces the time from problem identification to resolution.</p>
+                </div>
+                <div class="support-item reveal reveal-delay-6">
+                  <h4>After-Sales Support</h4>
+                  <p>Ongoing after-sales support ensures that as production requirements change — new products, higher output targets, pack format changes — the packaging system continues to be optimised for the current application, not just the original specification.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="support-image split-image-col reveal reveal-delay-2">
+            <img
+              src="assets/engineering-support.jpg"
+              alt="Packaging engineer providing on-site technical support and diagnostics on a production floor"
+              loading="lazy"
+            >
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── MID-PAGE CTA ────────────────────────────────────────── -->
+    <section class="cta-band-section" id="mid-page-cta">
+      <div class="cta-band-bg">
+        <img
+          src="assets/cta-industrial-bg.jpg"
+          alt="Soft bokeh industrial background with warm amber lighting from packaging machinery"
+          loading="lazy"
+          aria-hidden="true"
+        >
+      </div>
+      <div class="cta-band-scrim" aria-hidden="true"></div>
+      <div class="container cta-band-content">
+        <div class="reveal">
+          <span class="kicker">Talk to Us</span>
+          <h2>Ready to Talk Through Your Packaging Challenge?</h2>
+          <p>Whether you are specifying a new production line, addressing a performance problem on an existing one or planning capacity expansion, the right starting point is a direct conversation with a packaging engineer who will focus on your application first.</p>
+          <div class="cta-band-actions">
+            <a href="#contact-enquiry" class="btn btn-primary">Talk to a Packaging Expert</a>
+            <a href="#contact-enquiry" class="btn btn-ghost">Discuss My Packaging Challenge</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── CONTACT / LEAD FORM ─────────────────────────────────── -->
+    <section class="contact-section" id="contact-enquiry">
+      <div class="container">
+        <div class="contact-grid">
+          <div class="contact-info reveal">
+            <span class="kicker">Get in Touch</span>
+            <h2>Get Your Packaging Solution</h2>
+            <div class="intro-body">
+              <p>Describe your product, your production requirement and your packaging challenge. Leapworth's engineering team will review your enquiry and respond with an informed, application-specific perspective — not a generic brochure.</p>
+              <p>You can use this form to request a quote, discuss a specific packaging challenge, talk to a packaging expert or start the conversation about a new packaging system. Whatever stage you are at, the right next step is the same: tell us about the application.</p>
+            </div>
+
+            <div class="contact-detail-row">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+              <a href="mailto:Uddhav@lpwtpl.com">Uddhav@lpwtpl.com</a>
+            </div>
+
+            <div class="contact-img-wrap">
+              <img
+                src="assets/contact-consultation.jpg"
+                alt="Packaging engineering consultant at desk with product samples ready for application consultation"
+                loading="lazy"
+              >
+            </div>
+          </div>
+
+          <div class="reveal reveal-delay-2">
+            <form id="contact-form" novalidate>
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="cf-name">Name <span aria-hidden="true" style="color:var(--brand-accent);">*</span></label>
+                  <input type="text" id="cf-name" name="name" placeholder="Your full name" required autocomplete="name">
+                </div>
+                <div class="form-group">
+                  <label for="cf-email">Email <span aria-hidden="true" style="color:var(--brand-accent);">*</span></label>
+                  <input type="email" id="cf-email" name="email" placeholder="your@email.com" required autocomplete="email">
+                </div>
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="cf-phone">Phone</label>
+                  <input type="tel" id="cf-phone" name="phone" placeholder="+91 XXXXX XXXXX" autocomplete="tel">
+                </div>
+                <div class="form-group">
+                  <label for="cf-company">Company</label>
+                  <input type="text" id="cf-company" name="company" placeholder="Your company name" autocomplete="organization">
+                </div>
+              </div>
+              <div class="form-group">
+                <label for="cf-message">Describe your packaging challenge <span aria-hidden="true" style="color:var(--brand-accent);">*</span></label>
+                <textarea id="cf-message" name="message" placeholder="Tell us about your product, your production requirement, your current packaging setup and what you are trying to achieve..." required></textarea>
+              </div>
+              <button type="submit" class="btn btn-primary form-submit-btn">Get My Packaging Solution</button>
+              <div id="form-message" class="form-message" role="alert" aria-live="polite"></div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ── MAIN SCRIPT ─────────────────────────────────────────────── -->
+  <script>
+    (function() {
+      'use strict';
+
+      // ── SCROLL REVEAL ──────────────────────────────────────────────
+      try {
+        var revealEls = document.querySelectorAll('.reveal');
+        if (revealEls.length > 0 && 'IntersectionObserver' in window) {
+          var revealObs = new IntersectionObserver(function(entries) {
+            entries.forEach(function(entry) {
+              if (entry.isIntersecting) {
+                entry.target.classList.add('in');
+                revealObs.unobserve(entry.target);
+              }
+            });
+          }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+          revealEls.forEach(function(el) { revealObs.observe(el); });
+        } else {
+          // fallback: show all
+          revealEls.forEach(function(el) { el.classList.add('in'); });
+        }
+      } catch(e) {}
+
+      // ── SMOOTH ANCHOR SCROLL ───────────────────────────────────────
+      try {
+        document.querySelectorAll('a[href^="#"]').forEach(function(anchor) {
+          anchor.addEventListener('click', function(e) {
+            var target = document.querySelector(this.getAttribute('href'));
+            if (target) {
+              e.preventDefault();
+              target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+          });
+        });
+      } catch(e) {}
+
+      // ── PAUSED ON HIDDEN TAB ───────────────────────────────────────
+      try {
+        document.addEventListener('visibilitychange', function() {
+          if (document.hidden) {
+            document.body.classList.add('paused');
+          } else {
+            document.body.classList.remove('paused');
+          }
+        });
+      } catch(e) {}
+
+    })();
+  </script>
+
+  <!-- ── CONTACT FORM SCRIPT (isolated — never merged into main script) ── -->
+  <script>
+    (function() {
+      'use strict';
+      var PROJECT_ID = "leapworth-technologies-pvt-ltd";
+
+      var form = document.getElementById('contact-form');
+      var msgEl = document.getElementById('form-message');
+
+      if (!form || !msgEl) return;
+
+      form.addEventListener('submit', function(e) {
+        e.preventDefault();
+
+        var nameEl = document.getElementById('cf-name');
+        var emailEl = document.getElementById('cf-email');
+        var phoneEl = document.getElementById('cf-phone');
+        var companyEl = document.getElementById('cf-company');
+        var messageEl = document.getElementById('cf-message');
+
+        if (!nameEl || !emailEl || !messageEl) return;
+
+        var name = nameEl.value.trim();
+        var email = emailEl.value.trim();
+        var phone = phoneEl ? phoneEl.value.trim() : '';
+        var company = companyEl ? companyEl.value.trim() : '';
+        var message = messageEl.value.trim();
+
+        if (!name || !email || !message) {
+          msgEl.className = 'form-message error';
+          msgEl.textContent = 'Please fill in your name, email and message.';
+          return;
+        }
+
+        var submitBtn = form.querySelector('button[type="submit"]');
+        if (submitBtn) {
+          submitBtn.disabled = true;
+          submitBtn.textContent = 'Sending...';
+        }
+
+        msgEl.className = 'form-message';
+        msgEl.textContent = '';
+
+        fetch('https://studio.b2botix.ai/api/leads', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            projectId: PROJECT_ID,
+            name: name,
+            email: email,
+            phone: phone,
+            company: company,
+            message: message
+          })
+        })
+        .then(function(res) {
+          return res.json().then(function(data) {
+            return { ok: res.ok, status: res.status, data: data };
+          });
+        })
+        .then(function(result) {
+          if (result.ok) {
+            msgEl.className = 'form-message success';
+            msgEl.textContent = 'Thank you — your enquiry has been received. Leapworth will be in touch with an application-specific response.';
+            form.reset();
+          } else {
+            var errMsg = (result.data && result.data.error) ? result.data.error : 'Something went wrong. Please try again or email us directly.';
+            msgEl.className = 'form-message error';
+            msgEl.textContent = errMsg;
+          }
+        })
+        .catch(function() {
+          msgEl.className = 'form-message error';
+          msgEl.textContent = 'Unable to send. Please email us directly at Uddhav@lpwtpl.com.';
+        })
+        .finally(function() {
+          if (submitBtn) {
+            submitBtn.disabled = false;
+            submitBtn.textContent = 'Get My Packaging Solution';
+          }
+        });
+      });
+    })();
+  </script><footer id="footer">
+  <style>
+    #footer {
+      font-family: var(--font-body, 'Inter', system-ui, sans-serif);
+      background: #111111;
+      color: rgba(255,255,255,0.72);
+      padding: 4rem 2rem 2rem;
+    }
+
+    #footer .footer-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    #footer .footer-top {
+      display: grid;
+      grid-template-columns: 1.6fr 1fr 1fr;
+      gap: 3rem;
+      padding-bottom: 3rem;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+
+    #footer .footer-brand {}
+
+    #footer .footer-wordmark {
+      font-family: var(--font-display, 'Manrope', system-ui, sans-serif);
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: #ffffff;
+      text-decoration: none;
+      letter-spacing: -0.02em;
+      display: inline-block;
+      margin-bottom: 0.9rem;
+    }
+
+    #footer .footer-wordmark span {
+      color: var(--brand-accent, #e67817);
+    }
+
+    #footer .footer-tagline {
+      font-size: 0.875rem;
+      line-height: 1.65;
+      color: rgba(255,255,255,0.55);
+      max-width: 30ch;
+      margin: 0 0 1.5rem;
+    }
+
+    #footer .footer-contact-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.6rem;
+      font-size: 0.83rem;
+      color: rgba(255,255,255,0.6);
+      margin-bottom: 0.5rem;
+      text-decoration: none;
+      transition: color 0.2s ease;
+    }
+
+    #footer a.footer-contact-item:hover {
+      color: var(--brand-accent, #e67817);
+    }
+
+    #footer .footer-contact-icon {
+      width: 14px;
+      height: 14px;
+      flex-shrink: 0;
+      margin-top: 2px;
+      opacity: 0.6;
+    }
+
+    #footer .footer-col-label {
+      font-family: var(--font-display, 'Manrope', system-ui, sans-serif);
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.35);
+      margin: 0 0 1.1rem;
+    }
+
+    #footer .footer-nav-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+    }
+
+    #footer .footer-nav-list li {
+      border-bottom: 1px solid rgba(255,255,255,0.04);
+    }
+
+    #footer .footer-nav-list a {
+      display: block;
+      padding: 0.45rem 0;
+      font-size: 0.82rem;
+      color: rgba(255,255,255,0.58);
+      text-decoration: none;
+      transition: color 0.2s ease;
+    }
+
+    #footer .footer-nav-list a:hover {
+      color: var(--brand-accent, #e67817);
+    }
+
+    #footer .footer-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 2rem;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    #footer .footer-legal {
+      font-size: 0.75rem;
+      color: rgba(255,255,255,0.28);
+      line-height: 1.5;
+    }
+
+    #footer .footer-cta-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.55rem 1.2rem;
+      background: var(--brand-accent, #e67817);
+      color: #ffffff;
+      font-size: 0.78rem;
+      font-weight: 600;
+      text-decoration: none;
+      border-radius: 4px;
+      letter-spacing: 0.02em;
+      transition: background 0.2s ease, transform 0.15s ease;
+      white-space: nowrap;
+    }
+
+    #footer .footer-cta-link:hover {
+      background: var(--brand-accent-2, #0093dd);
+      transform: translateY(-1px);
+    }
+
+    #footer .footer-accent-bar {
+      width: 100%;
+      height: 3px;
+      background: linear-gradient(90deg, var(--brand-accent, #e67817) 0%, var(--brand-accent-2, #0093dd) 100%);
+      border-radius: 0 0 2px 2px;
+      margin-bottom: 0;
+      position: absolute;
+      top: 0;
+      left: 0;
+    }
+
+    #footer .footer-inner {
+      position: relative;
+    }
+
+    @media (max-width: 860px) {
+      #footer .footer-top {
+        grid-template-columns: 1fr 1fr;
+        gap: 2.5rem;
+      }
+
+      #footer .footer-brand {
+        grid-column: 1 / -1;
+      }
+    }
+
+    @media (max-width: 520px) {
+      #footer {
+        padding: 3rem 1.25rem 1.75rem;
+      }
+
+      #footer .footer-top {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+      }
+
+      #footer .footer-brand {
+        grid-column: auto;
+      }
+
+      #footer .footer-bottom {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 1.2rem;
+      }
+    }
+  </style>
+
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a class="footer-wordmark" href="#">Leap<span>worth</span></a>
+        <p class="footer-tagline">Packaging machinery built around your product. Application-led engineering for food, pharma, and specialty industries.</p>
+        <a class="footer-contact-item" href="mailto:Uddhav@lpwtpl.com">
+          <svg class="footer-contact-icon" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <rect x="1" y="3" width="14" height="10" rx="1.5" stroke="currentColor" stroke-width="1.4"/>
+            <path d="M1.5 4L8 9.5L14.5 4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+          </svg>
+          Uddhav@lpwtpl.com
+        </a>
+      </div>
+
+      <div class="footer-col">
+        <p class="footer-col-label">Solutions</p>
+        <ul class="footer-nav-list">
+          <li><a href="#solutions-overview">All Solutions</a></li>
+          <li><a href="#vffs-packaging">VFFS Packaging</a></li>
+          <li><a href="#filling-integration">Filling Integration</a></li>
+          <li><a href="#multiline-automation">Multiline &amp; Automation</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <p class="footer-col-label">Company</p>
+        <ul class="footer-nav-list">
+          <li><a href="#positioning-statement">Our Approach</a></li>
+          <li><a href="#application-led-approach">How We Work</a></li>
+          <li><a href="#why-leapworth">Why Leapworth</a></li>
+          <li><a href="#industries-served">Industries</a></li>
+          <li><a href="#who-we-work-with">Who We Serve</a></li>
+          <li><a href="#engineering-support">Support</a></li>
+          <li><a href="#contact-enquiry">Get in Touch</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p class="footer-legal">
+        &copy; <span id="footer-year"></span> Leapworth Technologies Pvt. Ltd. All rights reserved.
+      </p>
+      <a class="footer-cta-link" href="#contact-enquiry">
+        <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true">
+          <path d="M1 6h10M7 2l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        Start a Project
+      </a>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      try {
+        var yearEl = document.getElementById('footer-year');
+        if (yearEl) yearEl.textContent = new Date().getFullYear();
+      } catch (e) {}
+    })();
+  </script>
+</footer>
+</body>
+</html>
+
