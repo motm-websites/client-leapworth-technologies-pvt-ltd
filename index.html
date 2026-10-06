@@ -4,10 +4,10 @@
 <style>img,svg,video{max-width:100%;height:auto;display:block}</style>
 <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Leapworth Technologies — Application-Led Packaging Engineering</title>
-  <meta name="description" content="Leapworth Technologies is an application-led packaging engineering partner for manufacturers. VFFS packaging, filling integration, multiline systems and automation — defined by your product and production requirement, not by a machine catalogue.">
-  <meta property="og:title" content="Leapworth Technologies — Application-Led Packaging Engineering">
-  <meta property="og:description" content="Application-led packaging engineering partner for manufacturers. VFFS packaging, filling integration, multiline systems and automation.">
+  <title>LeapWorth Technologies — Advanced Packaging Machinery &amp; Automation</title>
+  <meta name="description" content="VFFS packaging solutions engineered around your product, filling technology, pouch format and production requirements. Intermittent &amp; continuous motion VFFS, product-specific filling integration, multiline packaging, automation &amp; controls.">
+  <meta property="og:title" content="LeapWorth Technologies — Advanced Packaging Machinery &amp; Automation">
+  <meta property="og:description" content="VFFS packaging solutions engineered around your product, filling technology, pouch format and production requirements.">
   <meta property="og:image" content="assets/hero-packaging-engineering.jpg">
   <!-- DEPLOY STEP: replace og:url below with the live absolute URL -->
   <meta property="og:url" content="https://example.com/">
@@ -258,11 +258,13 @@
       inset: 0;
       z-index: 1;
       background: linear-gradient(
-        105deg,
-        rgba(10,8,5,0.82) 0%,
-        rgba(10,8,5,0.65) 45%,
-        rgba(10,8,5,0.30) 100%
-      );
+    90deg,
+    rgba(10, 8, 5, 0.82) 0%,
+    rgba(10, 8, 5, 0.70) 25%,
+    rgba(10, 8, 5, 0.40) 45%,
+    rgba(10, 8, 5, 0.12) 65%,
+    rgba(10, 8, 5, 0.00) 80%
+  );
     }
     .page-hero-content {
       position: relative;
@@ -365,7 +367,7 @@
       border-radius: var(--radius-lg);
       overflow: hidden;
       box-shadow: var(--shadow-md);
-      min-height: 360px;
+      /* min-height: 360px; */
     }
     .split-image-col img {
       width: 100%;
@@ -375,7 +377,7 @@
     .split-content-col { display: flex; flex-direction: column; justify-content: center; }
     @media (max-width: 860px) {
       .split-band { grid-template-columns: 1fr; gap: 2rem; }
-      .split-image-col { min-height: 260px; }
+      /* .split-image-col { min-height: 260px; } */
     }
 
     /* ── PROBLEM STATEMENT ────────────────────────────────────── */
@@ -811,6 +813,7 @@
       letter-spacing: 0.02em;
     }
     .form-group input,
+    .form-group select,
     .form-group textarea {
       width: 100%;
       padding: 0.75rem 1rem;
@@ -824,6 +827,7 @@
       outline: none;
     }
     .form-group input:focus,
+    .form-group select:focus,
     .form-group textarea:focus {
       border-color: var(--brand-accent);
       box-shadow: 0 0 0 3px rgba(230,120,23,0.15);
@@ -905,14 +909,108 @@
       .page-hero-actions { flex-direction: column; align-items: flex-start; }
       .solution-section { padding: 4rem 0; }
       .problem-section, .process-section, .services-section, .industries-section,
-      .why-section, .audience-section, .support-section, .contact-section,
+      .why-section, .audience-section, .support-section, .faq-section, .contact-section,
       .statement-band, .cta-band-section { padding: 4rem 0; }
     }
 
     @media (max-height: 560px) {
       .env-grain { display: none; }
     }
+
+    /* ── CONTENT HELPERS ──────────────────────────────────────── */
+    .h2-style { font-size: clamp(1.6rem, 3vw, 2.4rem); font-weight: 700; letter-spacing: -0.015em; line-height: 1.15; }
+    .lead-strong { font-family: var(--font-display); font-weight: 700; color: var(--brand-fg); }
+    .section-header--left { max-width: 720px; margin-bottom: 3rem; }
+    .section-header--left h2 { margin-bottom: 0.75rem; }
+    .subsection-header { max-width: 700px; margin: 4.5rem auto 2.5rem; text-align: center; }
+    .section-closer {
+      max-width: 760px;
+      margin: 3.5rem auto 0;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1.25rem;
+    }
+    .callout {
+      padding: 1.25rem 1.5rem;
+      background: var(--brand-accent-muted);
+      border: 1px solid rgba(230,120,23,0.2);
+      border-radius: var(--radius-md);
+    }
+    .callout p { color: var(--brand-fg); font-weight: 500; line-height: 1.6; }
+    .callout p + p { margin-top: 0.5rem; }
+    .callout strong { font-family: var(--font-display); font-weight: 700; }
+    .callout--flow { margin-top: 1.5rem; }
+
+    .btn-sm { padding: 0.55rem 1.1rem; font-size: 0.8rem; }
+    .solution-item p + p { margin-top: 0.6rem; }
+    .solution-item .btn { margin-top: 1rem; }
+    .solution-outro { margin-top: 1.5rem; }
+    ol.solution-items { list-style: none; }
+    .page-hero-body p { color: inherit; }
+    .split-band--stacked { margin-top: 4rem; }
+
+    .problem-grid--split { grid-template-columns: 1fr 1fr; gap: 1rem; }
+    .problem-card h3:last-child { margin-bottom: 0; }
+    .services-grid--flush, .audience-grid--flush { margin-bottom: 0; }
+    .service-card h4 { font-size: 0.9rem; margin-bottom: 0.5rem; color: var(--brand-fg); }
+    .process-step h4 { font-size: 0.95rem; margin-bottom: 0.6rem; color: var(--brand-fg); }
+    .audience-card h4 { font-size: 0.92rem; margin-bottom: 0.5rem; color: var(--brand-fg); }
+    .support-item h3 { font-size: 1rem; margin-bottom: 0.35rem; color: var(--brand-fg); }
+    .contact-info h3 { margin-bottom: 1rem; }
+    .why-items-title { margin-bottom: 1.25rem; }
+
+    .process-section--tint { background: var(--canvas-tint); }
+    .process-section--tint .process-step { background: var(--brand-bg); }
+
+    .tag-list { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+    .tag-list li {
+      padding: 0.45rem 0.9rem;
+      border: 1px solid var(--brand-border);
+      border-radius: 99px;
+      background: var(--brand-surface);
+      color: var(--brand-fg);
+      font-size: 0.82rem;
+      font-weight: 600;
+      line-height: 1.4;
+    }
+    .industries-section .tag-list li {
+      background: rgba(255,255,255,0.06);
+      border-color: rgba(255,255,255,0.14);
+      color: rgba(255,255,255,0.85);
+    }
+    .support-outro { margin-top: 2rem; }
+    .support-outro .btn { margin-top: 1.5rem; }
+
+    .industries-grid--3 { grid-template-columns: repeat(3, 1fr); margin-bottom: 1.25rem; }
+    .industry-tile--wide { margin-bottom: 1.25rem; }
+    .industry-tile--wide h3 { margin-bottom: 0.9rem; }
+    .industry-tile--wide p { max-width: 70ch; }
+    .industry-tile--cta { display: flex; flex-direction: column; align-items: flex-start; }
+    .industry-tile--cta p { margin-bottom: 1.25rem; }
+    .industry-tile--cta .btn { margin-top: auto; }
+    .industries-image { margin-top: 3.5rem; }
+
+    .faq-section { padding: 6rem 0; background: var(--brand-bg); }
+    .faq-section .section-header { max-width: 700px; margin: 0 auto 3rem; text-align: center; }
+    .faq-list { max-width: 860px; margin: 0 auto; display: flex; flex-direction: column; gap: 1rem; }
+
+    .cta-band-content p:not(:last-of-type) { margin-bottom: 0.75rem; }
+    .form-group select { cursor: pointer; }
+
+    @media (max-width: 860px) {
+      .industries-grid--3 { grid-template-columns: 1fr; }
+      .split-band--stacked { margin-top: 2.5rem; }
+      .split-band--stacked .split-image-col { order: -1; }
+      .subsection-header { margin-top: 3.5rem; }
+    }
+    @media (max-width: 600px) {
+      .problem-grid--split { grid-template-columns: 1fr; }
+      .btn { white-space: normal; text-align: center; }
+    }
   </style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is a VFFS machine?","acceptedAnswer":{"@type":"Answer","text":"A Vertical Form Fill Seal packaging system forms packaging film into a pouch, fills the required product and seals the finished pouch within an automated packaging process."}},{"@type":"Question","name":"How do I select the right VFFS machine?","acceptedAnswer":{"@type":"Answer","text":"Selection should consider product characteristics, pack size, filling technology, required production output, packaging film, pouch format and future production requirements."}},{"@type":"Question","name":"Can VFFS machines work with different filling systems?","acceptedAnswer":{"@type":"Answer","text":"Yes. Depending on the application, VFFS machines can be integrated with multihead weighers, auger fillers, volumetric fillers, liquid filling systems and other application-specific dosing technologies."}},{"@type":"Question","name":"Can one machine handle different pouch sizes?","acceptedAnswer":{"@type":"Answer","text":"This depends on the selected machine model, pouch dimensions and configuration. The application team evaluates the required pouch-size range during machine selection."}},{"@type":"Question","name":"Can nitrogen purging and dust extraction be integrated?","acceptedAnswer":{"@type":"Answer","text":"Selected configurations can include these options for suitable applications."}},{"@type":"Question","name":"Does LeapWorth provide after-sales support?","acceptedAnswer":{"@type":"Answer","text":"Yes. LeapWorth's involvement extends from application consultation and machine engineering through technical and after-sales support."}},{"@type":"Question","name":"Can LeapWorth evaluate an existing packaging problem?","acceptedAnswer":{"@type":"Answer","text":"Yes. If the current packaging process is experiencing limitations in output, filling accuracy, sealing, downtime, product wastage or capacity, the team can evaluate the requirement and recommend an appropriate approach."}}]}</script>
 <style id="split-band-fix">.split-band{align-items:stretch}.split-image-col img{height:100%;object-fit:cover}</style>
 </head>
 <body>
@@ -1180,23 +1278,22 @@
   </style>
 
   <div class="nav-inner">
-    <a class="nav-wordmark" href="#">Leap<span>worth</span></a>
+    <img class="nav-wordmark" src="/assets/leapworth-logo.jpg" alt="LeapWorth Logo" width="120" height="32" />
+    <!-- <a class="nav-wordmark" href="#">Leap<span>Worth</span></a> -->
 
     <div class="nav-links-wrap">
       <ul class="nav-links">
-        <li><a href="#positioning-statement">Our Approach</a></li>
-        <li><a href="#the-packaging-challenge">The Challenge</a></li>
-        <li><a href="#application-led-approach">How We Work</a></li>
-        <li><a href="#solutions-overview">Solutions</a></li>
-        <li><a href="#vffs-packaging">VFFS Packaging</a></li>
-        <li><a href="#filling-integration">Filling Integration</a></li>
-        <li><a href="#multiline-automation">Multiline &amp; Automation</a></li>
-        <li><a href="#industries-served">Industries</a></li>
-        <li><a href="#why-leapworth">Why Leapworth</a></li>
-        <li><a href="#who-we-work-with">Who We Serve</a></li>
-        <li><a href="#engineering-support">Support</a></li>
+        <li><a href="#the-packaging-challenge">Challenges</a></li>
+        <li><a href="#vffs-configuration">VFFS Configuration</a></li>
+        <li><a href="#packaging-platforms">Platforms</a></li>
+        <li><a href="#applications">Applications</a></li>
+        <li><a href="#machine-selection">Machine Selection</a></li>
+        <!-- <li><a href="#engineering">Engineering</a></li> -->
+        <!-- <li><a href="#our-process">Process</a></li> -->
+        <li><a href="#buying-factors">5 Factors</a></li>
+        <!-- <li><a href="#faq">FAQ</a></li> -->
       </ul>
-      <a class="nav-cta" href="#contact-enquiry">Get in Touch</a>
+      <a class="nav-cta" href="#contact-enquiry">Request a Quote</a>
     </div>
 
     <button class="nav-hamburger" aria-label="Open menu" aria-expanded="false" aria-controls="nav-mobile-panel">
@@ -1208,19 +1305,17 @@
 
   <div class="nav-mobile-panel" id="nav-mobile-panel" aria-hidden="true">
     <ul class="nav-mobile-links">
-      <li><a href="#positioning-statement">Our Approach</a></li>
-      <li><a href="#the-packaging-challenge">The Challenge</a></li>
-      <li><a href="#application-led-approach">How We Work</a></li>
-      <li><a href="#solutions-overview">Solutions</a></li>
-      <li><a href="#vffs-packaging">VFFS Packaging</a></li>
-      <li><a href="#filling-integration">Filling Integration</a></li>
-      <li><a href="#multiline-automation">Multiline &amp; Automation</a></li>
-      <li><a href="#industries-served">Industries</a></li>
-      <li><a href="#why-leapworth">Why Leapworth</a></li>
-      <li><a href="#who-we-work-with">Who We Serve</a></li>
-      <li><a href="#engineering-support">Support</a></li>
+      <li><a href="#the-packaging-challenge">Challenges</a></li>
+      <li><a href="#vffs-configuration">VFFS Configuration</a></li>
+      <li><a href="#packaging-platforms">Platforms</a></li>
+      <li><a href="#applications">Applications</a></li>
+      <li><a href="#machine-selection">Machine Selection</a></li>
+      <li><a href="#engineering">Engineering</a></li>
+      <li><a href="#our-process">Process</a></li>
+      <li><a href="#buying-factors">5 Factors</a></li>
+      <li><a href="#faq">FAQ</a></li>
     </ul>
-    <a class="nav-mobile-cta" href="#contact-enquiry">Get in Touch</a>
+    <a class="nav-mobile-cta" href="#contact-enquiry">Request a Quote</a>
   </div>
 
   <script>
@@ -1320,7 +1415,7 @@
     <section class="page-hero" id="hero">
       <div class="page-hero-bg">
         <img
-          src="assets/hero-packaging-engineering.jpg"
+          src="assets/hero-packaging-engineering.webp"
           alt="Modern automated packaging production floor with VFFS machines and sealed pouches on conveyors"
           loading="eager"
           fetchpriority="high"
@@ -1329,333 +1424,299 @@
       <div class="page-hero-scrim" aria-hidden="true"></div>
       <div class="page-hero-content container">
         <div class="page-hero-inner">
-          <span class="page-hero-kicker">Application-Led Packaging Engineering</span>
-          <h1>Your Packaging Challenge <em>Defines the System.</em> Not the Other Way Around.</h1>
+          <span class="page-hero-kicker">Advanced Packaging Machinery &amp; Automation</span>
+          <h1>Smarter Packaging Starts With the <em>Right Packaging System</em></h1>
           <div class="page-hero-body">
-            <p>Leapworth Technologies is an application-led packaging engineering partner. We start with your product, your production requirement and your packaging challenge — then define the system that delivers reliable, consistent, scalable output.</p>
-            <p>For plant heads, production managers, packaging managers, engineering teams and procurement decision-makers who need more than a machine off a catalogue.</p>
+            <p>VFFS packaging solutions engineered around your product, filling technology, pouch format and production requirements.</p>
+            <p>Choosing a packaging machine only by speed or price can create problems later — from inconsistent filling and poor pouch quality to downtime, product wastage and limited production flexibility.</p>
+            <p>At LeapWorth, we start with your application first. We evaluate your product, filling technology, packaging material, pouch format, required output and automation requirements before recommending the appropriate packaging platform.</p>
           </div>
           <div class="page-hero-actions">
-            <a href="#contact-enquiry" class="btn btn-primary">Get My Packaging Solution</a>
-            <a href="#application-led-approach" class="btn btn-ghost">How We Work</a>
+            <a href="#contact-enquiry" class="btn btn-primary">Discuss Your Packaging Requirement</a>
+            <a href="#contact-enquiry" class="btn btn-ghost">Talk to a Packaging Expert</a>
           </div>
         </div>
       </div>
     </section>
 
     <!-- ── MARQUEE ─────────────────────────────────────────────── -->
-    <div class="marquee-section" aria-label="Industries and capabilities served">
-      <div class="marquee-track" aria-hidden="true">
+    <div class="marquee-section" aria-label="LeapWorth packaging capabilities">
+      <div class="marquee-track">
         <div class="marquee-inner">
-          <div class="marquee-item"><span class="dot"></span>VFFS Packaging</div>
-          <div class="marquee-item"><span class="dot"></span>Food &amp; FMCG</div>
-          <div class="marquee-item"><span class="dot"></span>Filling Integration</div>
-          <div class="marquee-item"><span class="dot"></span>Snacks &amp; Namkeen</div>
-          <div class="marquee-item"><span class="dot"></span>Multiline Systems</div>
-          <div class="marquee-item"><span class="dot"></span>Cereals &amp; Grains</div>
-          <div class="marquee-item"><span class="dot"></span>Servo Automation</div>
-          <div class="marquee-item"><span class="dot"></span>Spices &amp; Powders</div>
-          <div class="marquee-item"><span class="dot"></span>Nitrogen Purging</div>
-          <div class="marquee-item"><span class="dot"></span>Nutritional Products</div>
-          <div class="marquee-item"><span class="dot"></span>Dust Extraction</div>
-          <div class="marquee-item"><span class="dot"></span>Nuts &amp; Dry Fruits</div>
-          <div class="marquee-item"><span class="dot"></span>After-Sales Support</div>
-          <div class="marquee-item"><span class="dot"></span>Tea &amp; Confectionery</div>
+          <div class="marquee-item"><span class="dot"></span>Intermittent &amp; Continuous Motion VFFS</div>
+          <div class="marquee-item"><span class="dot"></span>Product-Specific Filling Integration</div>
+          <div class="marquee-item"><span class="dot"></span>Multiline Packaging</div>
+          <div class="marquee-item"><span class="dot"></span>Automation &amp; Controls</div>
+          <div class="marquee-item"><span class="dot"></span>Engineering &amp; After-Sales Support</div>
         </div>
         <div class="marquee-inner" aria-hidden="true">
-          <div class="marquee-item"><span class="dot"></span>VFFS Packaging</div>
-          <div class="marquee-item"><span class="dot"></span>Food &amp; FMCG</div>
-          <div class="marquee-item"><span class="dot"></span>Filling Integration</div>
-          <div class="marquee-item"><span class="dot"></span>Snacks &amp; Namkeen</div>
-          <div class="marquee-item"><span class="dot"></span>Multiline Systems</div>
-          <div class="marquee-item"><span class="dot"></span>Cereals &amp; Grains</div>
-          <div class="marquee-item"><span class="dot"></span>Servo Automation</div>
-          <div class="marquee-item"><span class="dot"></span>Spices &amp; Powders</div>
-          <div class="marquee-item"><span class="dot"></span>Nitrogen Purging</div>
-          <div class="marquee-item"><span class="dot"></span>Nutritional Products</div>
-          <div class="marquee-item"><span class="dot"></span>Dust Extraction</div>
-          <div class="marquee-item"><span class="dot"></span>Nuts &amp; Dry Fruits</div>
-          <div class="marquee-item"><span class="dot"></span>After-Sales Support</div>
-          <div class="marquee-item"><span class="dot"></span>Tea &amp; Confectionery</div>
+          <div class="marquee-item"><span class="dot"></span>Intermittent &amp; Continuous Motion VFFS</div>
+          <div class="marquee-item"><span class="dot"></span>Product-Specific Filling Integration</div>
+          <div class="marquee-item"><span class="dot"></span>Multiline Packaging</div>
+          <div class="marquee-item"><span class="dot"></span>Automation &amp; Controls</div>
+          <div class="marquee-item"><span class="dot"></span>Engineering &amp; After-Sales Support</div>
+        </div>
+        <div class="marquee-inner" aria-hidden="true">
+          <div class="marquee-item"><span class="dot"></span>Intermittent &amp; Continuous Motion VFFS</div>
+          <div class="marquee-item"><span class="dot"></span>Product-Specific Filling Integration</div>
+          <div class="marquee-item"><span class="dot"></span>Multiline Packaging</div>
+          <div class="marquee-item"><span class="dot"></span>Automation &amp; Controls</div>
+          <div class="marquee-item"><span class="dot"></span>Engineering &amp; After-Sales Support</div>
+        </div>
+        <div class="marquee-inner" aria-hidden="true">
+          <div class="marquee-item"><span class="dot"></span>Intermittent &amp; Continuous Motion VFFS</div>
+          <div class="marquee-item"><span class="dot"></span>Product-Specific Filling Integration</div>
+          <div class="marquee-item"><span class="dot"></span>Multiline Packaging</div>
+          <div class="marquee-item"><span class="dot"></span>Automation &amp; Controls</div>
+          <div class="marquee-item"><span class="dot"></span>Engineering &amp; After-Sales Support</div>
         </div>
       </div>
     </div>
-
-    <!-- ── POSITIONING STATEMENT ──────────────────────────────── -->
-    <section class="statement-band" id="positioning-statement">
-      <div class="container">
-        <div class="statement-band-grid">
-          <div class="statement-band-text reveal">
-            <span class="kicker">Our Approach</span>
-            <div class="accent-rule"></div>
-            <h2>Smarter Packaging Starts With the Right Packaging System.</h2>
-            <p>Most packaging machinery suppliers start with a machine. Leapworth starts with your application.</p>
-            <p>Before any platform is specified, we evaluate the product being packed, the filling technology it requires, the pouch format and film, the output you need today and the capacity you will need tomorrow. The machine configuration follows from that engineering process — not from a price list or a standard model range.</p>
-            <p>This is what it means to be an application-led packaging engineering partner.</p>
-          </div>
-          <div class="statement-band-image reveal reveal-delay-2">
-            <img
-              src="assets/application-led-engineering.jpg"
-              alt="Packaging engineer reviewing application specifications and product samples at a technical workbench"
-              loading="lazy"
-            >
-          </div>
-        </div>
-      </div>
-    </section>
 
     <!-- ── THE PACKAGING CHALLENGE ────────────────────────────── -->
     <section class="problem-section" id="the-packaging-challenge">
       <div class="container">
         <div class="section-header reveal">
-          <span class="kicker">The Challenge</span>
-          <h2>When the Machine Does Not Match the Application, Production Pays the Price.</h2>
-          <p>Manufacturers across food, FMCG, snacks, cereals, spices and nutritional products face a common set of problems when their packaging equipment was selected on specification or price rather than on application fit. The consequences show up on the production floor every day.</p>
+          <span class="kicker">Packaging Challenges</span>
+          <h2>Is Your Packaging Process Holding Your Production Back?</h2>
+          <p>Packaging performance depends on much more than machine speed. Manufacturers commonly face:</p>
         </div>
 
-        <div class="split-band" style="margin-bottom: 3.5rem;">
+        <div class="split-band">
           <div class="split-image-col reveal">
             <img
-              src="assets/production-challenge.jpg"
+              src="assets/production-challenge.webp"
               alt="Technician inspecting packaging machine seal area on a manufacturing production floor"
               loading="lazy"
             >
           </div>
           <div class="split-content-col">
-            <div class="problem-grid" style="grid-template-columns: 1fr 1fr; gap: 1rem;">
+            <div class="problem-grid problem-grid--split">
               <div class="problem-card reveal reveal-delay-1">
                 <div class="problem-card-icon">
                   <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
                 </div>
-                <h3>Inconsistent Pouch Quality</h3>
-                <p>Poor sealing, irregular pouch formation or dimensional variation that traces back to machine configuration and film compatibility — not operator error.</p>
+                <h3>Inconsistent pouch quality</h3>
+                <p>Sealing, pouch formation or dimensions may affect packaging reliability.</p>
               </div>
               <div class="problem-card reveal reveal-delay-2">
                 <div class="problem-card-icon">
                   <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
                 </div>
-                <h3>Filling Variation and Giveaway</h3>
-                <p>When dosing technology is not matched to the product, filling accuracy degrades. Small giveaway percentages accumulate into significant product loss across a production shift.</p>
+                <h3>Filling variation and product giveaway</h3>
+                <p>Unsuitable filling technology or settings can increase product loss.</p>
               </div>
               <div class="problem-card reveal reveal-delay-3">
                 <div class="problem-card-icon">
                   <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
                 </div>
-                <h3>Frequent Downtime</h3>
-                <p>Repeated stoppages reduce output and put pressure on maintenance resources. Often the root cause is a machine running beyond its reliable operating limits for the application.</p>
+                <h3>Frequent downtime</h3>
+                <p>Repeated stoppages can reduce output and disrupt production schedules.</p>
               </div>
               <div class="problem-card reveal reveal-delay-4">
                 <div class="problem-card-icon">
                   <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="3" y1="15" x2="21" y2="15"/><line x1="9" y1="3" x2="9" y2="21"/><line x1="15" y1="3" x2="15" y2="21"/></svg>
                 </div>
-                <h3>Limited Flexibility</h3>
-                <p>A machine configured for one product creates a constraint when product ranges expand. Introducing a new SKU should not require replacing the production line.</p>
+                <h3>Limited flexibility</h3>
+                <p>The machine may not suit different products, pouch sizes or filling requirements.</p>
               </div>
-              <div class="problem-card reveal reveal-delay-5">
+              <div class="problem-card reveal reveal-delay-1">
                 <div class="problem-card-icon">
                   <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
                 </div>
-                <h3>Dust and Handling Challenges</h3>
-                <p>Powder and fine granular products demand specific containment and machine hygiene. Without appropriate dust extraction, quality and equipment longevity both suffer.</p>
+                <h3>Dust and product-handling challenges</h3>
+                <p>Especially in powder and granular applications.</p>
               </div>
-              <div class="problem-card reveal reveal-delay-6">
+              <div class="problem-card reveal reveal-delay-2">
                 <div class="problem-card-icon">
                   <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
                 </div>
-                <h3>Scaling Bottlenecks</h3>
-                <p>A packaging setup that meets today's output can become tomorrow's ceiling. Capacity expansion demands an architecture designed with growth in mind from the start.</p>
+                <h3>Difficulty scaling</h3>
+                <p>A solution that works today may become a bottleneck as production requirements grow.</p>
+              </div>
+              <div class="problem-card reveal reveal-delay-3">
+                <div class="problem-card-icon">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg>
+                </div>
+                <h3>Limitations when introducing new products or pouch formats</h3>
+              </div>
+              <div class="problem-card reveal reveal-delay-4">
+                <div class="problem-card-icon">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/></svg>
+                </div>
+                <h3>Existing equipment becoming a production bottleneck</h3>
               </div>
             </div>
+          </div>
+        </div>
+
+        <div class="section-closer reveal">
+          <div class="callout">
+            <p>The real question is not simply: “Which packaging machine should we buy?”</p>
+            <p><strong>It is: “Which packaging system fits our product, pouch, filling method and production requirement?”</strong></p>
+          </div>
+          <a href="#contact-enquiry" class="btn btn-primary">Discuss Your Current Packaging Challenge</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── WHY THE RIGHT VFFS CONFIGURATION MATTERS ───────────── -->
+    <section class="statement-band" id="vffs-configuration">
+      <div class="container">
+        <div class="statement-band-grid">
+          <div class="statement-band-text reveal">
+            <span class="kicker">VFFS Configuration</span>
+            <div class="accent-rule"></div>
+            <h2>Why the Right VFFS Configuration Matters</h2>
+            <p>A VFFS machine is not an isolated piece of equipment. Packaging performance depends on how the product, filling system, film, pouch format, sealing method and production speed work together.</p>
+            <div class="callout callout--flow">
+              <p><strong>Product → Filling Technology → Film → Pouch Format → Sealing → Production Output</strong></p>
+            </div>
+          </div>
+          <div class="statement-band-image reveal reveal-delay-2">
+            <img
+              src="assets/application-led-engineering.webp"
+              alt="Packaging engineer reviewing application specifications and product samples at a technical workbench"
+              loading="lazy"
+            >
+          </div>
+        </div>
+
+        <div class="subsection-header reveal">
+          <h3 class="h2-style">Application Fit</h3>
+        </div>
+
+        <div class="services-grid services-grid--flush">
+          <div class="service-card reveal reveal-delay-1">
+            <div class="service-card-dot"></div>
+            <h4>Powders</h4>
+            <p>Commonly require controlled auger-based or application-specific dosing. Examples include spices, milk powder and nutritional products.</p>
+          </div>
+          <div class="service-card reveal reveal-delay-2">
+            <div class="service-card-dot"></div>
+            <h4>Granules &amp; Free-Flowing Products</h4>
+            <p>May require volumetric, weighing or multihead weighing systems depending on product characteristics and accuracy requirements.</p>
+          </div>
+          <div class="service-card reveal reveal-delay-3">
+            <div class="service-card-dot"></div>
+            <h4>Snacks &amp; Confectionery</h4>
+            <p>Can be integrated with multihead combination weighing or suitable weighing technologies.</p>
+          </div>
+          <div class="service-card reveal reveal-delay-4">
+            <div class="service-card-dot"></div>
+            <h4>Liquids &amp; Viscous Products</h4>
+            <p>Require application-specific filling such as servo-piston, flowmeter or other suitable systems, selected around viscosity, target accuracy, pack size and output.</p>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ── APPLICATION-LED APPROACH ───────────────────────────── -->
-    <section class="process-section" id="application-led-approach">
+    <!-- ── HOW A VFFS MACHINE WORKS ───────────────────────────── -->
+    <section class="process-section" id="how-vffs-works">
       <div class="container">
         <div class="section-header reveal">
-          <span class="kicker">How We Work</span>
-          <h2>How Leapworth Defines the Right Packaging System for Your Application</h2>
-          <p>Application-led engineering means that every variable affecting packaging performance is evaluated together before a machine platform is selected or configured. No single factor is considered in isolation.</p>
+          <span class="kicker">How It Works</span>
+          <h3 class="h2-style">How Does a VFFS Packaging Machine Work?</h3>
         </div>
 
         <div class="process-grid">
           <div class="process-step reveal reveal-delay-1">
             <div class="process-step-number">01</div>
-            <h3>Product Characterisation</h3>
-            <p>We begin with the product itself — its physical properties, flow characteristics, density variation, fragility and any special handling requirements. The product dictates which filling technologies and machine architectures are viable.</p>
+            <h4>Film Feeding</h4>
+            <p>Packaging film is fed into the machine under controlled conditions.</p>
           </div>
           <div class="process-step reveal reveal-delay-2">
             <div class="process-step-number">02</div>
-            <h3>Filling Technology Selection</h3>
-            <p>The dosing method is matched to the product — not defaulted to a standard option. Volumetric, auger, multi-head weigher or other filling technologies are evaluated against accuracy requirements, product behaviour and target throughput.</p>
+            <h4>Pouch Forming</h4>
+            <p>The film is formed into the required pouch structure.</p>
           </div>
           <div class="process-step reveal reveal-delay-3">
             <div class="process-step-number">03</div>
-            <h3>Pouch Format and Film Specification</h3>
-            <p>Pack weight, pouch format, seal geometry and film type interact directly with machine performance. These parameters are defined as part of the system specification, not treated as downstream considerations.</p>
+            <h4>Product Dosing &amp; Filling</h4>
+            <p>The selected filling technology accurately introduces the product into the pouch.</p>
           </div>
           <div class="process-step reveal reveal-delay-4">
             <div class="process-step-number">04</div>
-            <h3>Output and Speed Requirements</h3>
-            <p>Required packs per minute, shift output targets and acceptable downtime tolerances inform the choice between intermittent-motion and continuous-motion VFFS platforms, and whether a multiline architecture is appropriate.</p>
+            <h4>Sealing</h4>
+            <p>Longitudinal/vertical and horizontal/cross seals create the finished pack.</p>
           </div>
           <div class="process-step reveal reveal-delay-5">
             <div class="process-step-number">05</div>
-            <h3>Automation and Controls Architecture</h3>
-            <p>Servo-based motion control, automation integration and operator interface requirements are specified to match production environment complexity — from simpler configurations to fully automated, high-output systems.</p>
+            <h4>Cutting</h4>
+            <p>The completed pouch is separated from the packaging web.</p>
           </div>
           <div class="process-step reveal reveal-delay-6">
             <div class="process-step-number">06</div>
-            <h3>Future Production Requirements</h3>
-            <p>Capacity expansion plans, new product introduction timelines and flexibility requirements are factored in at the design stage, so the packaging system remains an asset rather than a constraint as the business grows.</p>
+            <h4>Finished Pouch</h4>
+            <p>The sealed pouch is ready for handling, secondary packaging or dispatch.</p>
           </div>
         </div>
 
-        <div class="process-image-row reveal">
-          <img
-            src="assets/engineering-methodology.jpg"
-            alt="Engineering team collaborating on packaging system design with technical drawings and product samples"
-            loading="lazy"
-          >
+        <div class="section-closer reveal">
+          <p class="lead-strong">One integrated process. Multiple packaging functions. One engineered solution.</p>
+          <a href="#contact-enquiry" class="btn btn-primary">Understand Your Packaging Application</a>
         </div>
       </div>
     </section>
 
-    <!-- ── SOLUTIONS OVERVIEW ──────────────────────────────────── -->
-    <section class="services-section" id="solutions-overview">
+    <!-- ── PACKAGING PLATFORMS ─────────────────────────────────── -->
+    <section class="solution-section bg-tint" id="packaging-platforms">
       <div class="container">
-        <div class="section-header reveal">
-          <span class="kicker">Solutions</span>
-          <h2>Packaging and Automation Capabilities Configured Around Your Application</h2>
-          <p>Leapworth's engineering capabilities span the full scope of automated packaging and filling integration — from individual machine platforms to complete multiline production architectures. Each capability is deployed as part of a defined system, not as an isolated machine purchase.</p>
+        <div class="section-header section-header--left reveal">
+          <span class="kicker">Packaging Platforms</span>
+          <h2>Choose the Packaging Platform That Fits Your Production</h2>
+          <p>LeapWorth offers multiple VFFS architectures so the machine configuration can be selected according to application, output and filling requirements.</p>
         </div>
 
-        <div class="services-grid">
-          <div class="service-card reveal reveal-delay-1">
-            <div class="service-card-dot"></div>
-            <h3>Intermittent-Motion VFFS</h3>
-            <p>Suited to applications where pack format precision, seal quality and product handling characteristics favour a controlled, step-based packaging cycle.</p>
-          </div>
-          <div class="service-card reveal reveal-delay-2">
-            <div class="service-card-dot"></div>
-            <h3>Continuous-Motion VFFS</h3>
-            <p>High-output packaging for applications where throughput rate is the primary driver and product and film characteristics support continuous-motion operation.</p>
-          </div>
-          <div class="service-card reveal reveal-delay-3">
-            <div class="service-card-dot"></div>
-            <h3>Multiline Packaging Systems</h3>
-            <p>Multiple parallel packaging heads operating as a coordinated system — the architecture for manufacturers whose output requirements exceed a single-line configuration.</p>
-          </div>
-          <div class="service-card reveal reveal-delay-4">
-            <div class="service-card-dot"></div>
-            <h3>Product-Specific Filling Integration</h3>
-            <p>Dosing technology selected and integrated according to the product, not defaulted to a standard configuration. Reduces giveaway and improves fill accuracy.</p>
-          </div>
-          <div class="service-card reveal reveal-delay-1">
-            <div class="service-card-dot"></div>
-            <h3>Servo-Based Motion Control</h3>
-            <p>Packaging platforms incorporating servo motion control and appropriate automation architecture for consistent, repeatable performance and reduced mechanical variability.</p>
-          </div>
-          <div class="service-card reveal reveal-delay-2">
-            <div class="service-card-dot"></div>
-            <h3>Nitrogen Purging</h3>
-            <p>Integrated for applications where product shelf-life or quality requirements demand modified-atmosphere packaging — specified where appropriate, not applied as a standard add-on.</p>
-          </div>
-          <div class="service-card reveal reveal-delay-3">
-            <div class="service-card-dot"></div>
-            <h3>Dust Extraction</h3>
-            <p>Engineered dust extraction for powder and fine granular applications, protecting product quality, equipment reliability and the production environment.</p>
-          </div>
-          <div class="service-card reveal reveal-delay-4">
-            <div class="service-card-dot"></div>
-            <h3>Engineering and After-Sales Support</h3>
-            <p>Application consultation, process evaluation, technical support and after-sales support — involvement that extends well beyond machine commissioning.</p>
-          </div>
-        </div>
-
-        <div class="services-cta reveal">
-          <a href="#contact-enquiry" class="btn btn-primary">Get My Packaging Solution</a>
-        </div>
-      </div>
-    </section>
-
-    <!-- ── VFFS PACKAGING ──────────────────────────────────────── -->
-    <section class="solution-section bg-light" id="vffs-packaging">
-      <div class="container">
         <div class="split-band">
           <div class="split-image-col reveal">
             <img
-              src="assets/vffs-packaging-machine.jpg"
+              src="assets/VS-90-packaging-machine.webp"
               alt="VFFS packaging machine in operation showing film forming tube, seal jaws and completed pouches"
               loading="lazy"
             >
           </div>
           <div class="split-content-col">
-            <div class="solution-header reveal reveal-delay-1">
-              <span class="kicker">VFFS Packaging</span>
-              <h2>VFFS Packaging: Platform Selection Driven by Application, Not Default</h2>
-            </div>
-            <div class="solution-intro reveal reveal-delay-2">
-              <p>Vertical Form Fill Seal packaging is not a single technology — it is a family of machine architectures, each with distinct performance characteristics that make it more or less suitable depending on the product, pouch format and output requirement.</p>
-              <p>Leapworth works with both intermittent-motion and continuous-motion VFFS platforms, and the selection between them is an engineering decision based on the application.</p>
-            </div>
             <div class="solution-items">
+              <div class="solution-item reveal reveal-delay-1">
+                <h3>VS-30 — Compact / Entry-Level Intermittent VFFS</h3>
+                <p>A compact and practical intermittent-motion platform for suitable packaging applications including snacks, cereals, confectionery, tea, nuts &amp; dry fruits, granulated products, ground spices and whole spices.</p>
+                <p>Can be synchronized with suitable multihead weighers, auger fillers, volumetric fillers and liquid fillers. Optional nitrogen purging and dust extraction are available for suitable applications.</p>
+                <a href="#contact-enquiry" class="btn btn-outline btn-sm">Explore VS-30</a>
+              </div>
+              <div class="solution-item reveal reveal-delay-2">
+                <h3>VS-50 — Flexible Servo-Based Intermittent VFFS</h3>
+                <p>A servo-based packaging platform engineered for applications requiring reliable intermittent-motion packaging with integration of the appropriate filling system. Designed for manufacturers seeking flexibility and controlled machine movement.</p>
+                <a href="#contact-enquiry" class="btn btn-outline btn-sm">Explore VS-50</a>
+              </div>
               <div class="solution-item reveal reveal-delay-3">
-                <h3>Intermittent-Motion VFFS</h3>
-                <p>This architecture provides precise dwell time at the seal jaws, making it well suited to applications requiring consistent seal integrity, products with specific handling requirements or pouch formats where dimensional accuracy is critical. It is not inherently slower — it is a different operating principle with a different range of applications.</p>
-              </div>
-              <div class="solution-item reveal reveal-delay-4">
-                <h3>Continuous-Motion VFFS</h3>
-                <p>Continuous-motion packaging maintains constant film movement through the forming and sealing process. This architecture supports higher throughput rates and is appropriate where product characteristics and film specification are compatible with the continuous operating cycle.</p>
-              </div>
-              <div class="solution-item reveal reveal-delay-5">
-                <h3>Application-Driven Platform Selection</h3>
-                <p>The choice between intermittent and continuous motion is determined by evaluating the product type, required output, pouch format, seal specification and film together — as a system. Choosing the wrong platform creates sealing problems, film waste and downtime regardless of the machine's headline speed rating.</p>
+                <h3>VS-90 — High-Performance Intermittent VFFS</h3>
+                <p>Designed for applications requiring higher production capability while maintaining controlled pouch forming, filling integration and sealing performance. Configuration can be engineered according to product characteristics, pack size, filling technology and production requirement.</p>
+                <a href="#contact-enquiry" class="btn btn-outline btn-sm">Explore VS-90</a>
               </div>
             </div>
           </div>
         </div>
-      </div>
-    </section>
 
-    <!-- ── FILLING INTEGRATION ─────────────────────────────────── -->
-    <section class="solution-section bg-tint" id="filling-integration">
-      <div class="container">
-        <div class="split-band">
+        <div class="split-band split-band--stacked">
           <div class="split-content-col">
-            <div class="solution-header reveal">
-              <span class="kicker">Filling Integration</span>
-              <h2>Filling Integration: The Right Dosing Technology for the Specific Product</h2>
-            </div>
-            <div class="solution-intro reveal reveal-delay-1">
-              <p>The filling system is one of the most consequential engineering decisions in a packaging line. Selecting a dosing technology that is not suited to the product's physical properties directly causes filling variation, product giveaway and increased waste — problems that compound across every production shift.</p>
-              <p>Leapworth integrates filling technology as part of the complete packaging system specification, not as an afterthought.</p>
-            </div>
             <div class="solution-items">
+              <div class="solution-item reveal reveal-delay-1">
+                <h3>VS-CONTI-200 — Continuous-Motion VFFS</h3>
+                <p>For applications where production requirements move beyond conventional intermittent-motion operation. Continuous-motion technology coordinates film movement, filling and sealing for higher-output packaging applications.</p>
+                <a href="#contact-enquiry" class="btn btn-outline btn-sm">Discuss Continuous-Motion Packaging</a>
+              </div>
               <div class="solution-item reveal reveal-delay-2">
-                <h3>Product-Matched Dosing Selection</h3>
-                <p>Free-flowing granules, powders with variable bulk density, sticky or fragile products and blended mixes each behave differently through a dosing mechanism. The filling technology is selected to match the product's actual behaviour, not to fit a standard machine configuration.</p>
-              </div>
-              <div class="solution-item reveal reveal-delay-3">
-                <h3>Filling Accuracy and Giveaway Reduction</h3>
-                <p>Giveaway is often treated as an acceptable margin, when in reality it is a measurable production cost. Correct filling technology selection reduces weight variation and brings fill accuracy to within tighter tolerances — reducing product loss without sacrificing output.</p>
-              </div>
-              <div class="solution-item reveal reveal-delay-4">
-                <h3>Integration with the Packaging Platform</h3>
-                <p>The filling system and the VFFS platform are specified and integrated as a matched pair. Timing, synchronisation, product drop characteristics and machine cycle are all considered together to ensure consistent fill weight across the production run.</p>
-              </div>
-              <div class="solution-item reveal reveal-delay-5">
-                <h3>Flexibility for Multiple Products</h3>
-                <p>Where the production requirement demands it, filling integration is specified with product flexibility as an explicit design parameter — so changeover does not compromise accuracy.</p>
+                <h3>Multiline Packaging Systems</h3>
+                <p>Engineered for high-output sachet and stick-pack applications where total production output is achieved through multiple synchronized packaging lanes. Configurations can be developed according to product characteristics, dosing requirements, pack dimensions and required capacity.</p>
+                <a href="#contact-enquiry" class="btn btn-outline btn-sm">Discuss Your Multiline Requirement</a>
               </div>
             </div>
           </div>
           <div class="split-image-col reveal reveal-delay-2">
             <img
-              src="assets/filling-integration.jpg"
-              alt="Multi-head weigher filling system dosing granular product precisely into a packaging line"
+              src="assets/VS-CONTI-200-packaging-machine.webp"
+              alt="Multiple parallel VFFS packaging lines operating simultaneously in a high-output manufacturing facility"
               loading="lazy"
             >
           </div>
@@ -1663,96 +1724,57 @@
       </div>
     </section>
 
-    <!-- ── MULTILINE AUTOMATION ────────────────────────────────── -->
-    <section class="solution-section bg-light" id="multiline-automation">
-      <div class="container">
-        <div class="section-header reveal" style="max-width:720px; margin-bottom:3rem;">
-          <span class="kicker">Multiline &amp; Automation</span>
-          <h2>Multiline Systems and Automation: Scalable Output Through Engineered Architecture</h2>
-          <p style="max-width:66ch; margin-top:0.75rem;">When a single packaging line cannot deliver the output a manufacturer requires — or when production resilience demands redundancy — a multiline architecture is the engineering response. Automation and controls engineering underpins both single-line and multiline deployments.</p>
-        </div>
-
-        <div class="process-image-row reveal" style="margin-bottom:3rem; max-height:360px;">
-          <img
-            src="assets/multiline-automation.jpg"
-            alt="Multiple parallel VFFS packaging lines operating simultaneously in a high-output manufacturing facility"
-            loading="lazy"
-            style="height:360px;"
-          >
-        </div>
-
-        <div class="process-grid">
-          <div class="process-step reveal reveal-delay-1">
-            <div class="process-step-number" style="font-size:1.75rem; color: var(--brand-accent-muted);">01</div>
-            <h3>Multiline Packaging Architecture</h3>
-            <p>Multiple VFFS packaging heads operating in parallel allow output to be scaled beyond single-machine limits while maintaining consistent pouch quality across all lines. Multiline configurations also provide production resilience — a stoppage on one line does not halt all output.</p>
-          </div>
-          <div class="process-step reveal reveal-delay-2">
-            <div class="process-step-number" style="font-size:1.75rem; color: var(--brand-accent-muted);">02</div>
-            <h3>Servo-Based Motion Control</h3>
-            <p>Servo-driven platforms deliver repeatable, electronically controlled motion across forming, sealing and cutting cycles. Compared to mechanically driven alternatives, servo-based systems reduce variability and support faster, more reliable changeovers between pack formats.</p>
-          </div>
-          <div class="process-step reveal reveal-delay-3">
-            <div class="process-step-number" style="font-size:1.75rem; color: var(--brand-accent-muted);">03</div>
-            <h3>Automation and Controls Architecture</h3>
-            <p>The automation architecture is specified to match the complexity of the production environment — including the integration of filling systems, conveyors, checkweighers and other upstream or downstream equipment where required.</p>
-          </div>
-          <div class="process-step reveal reveal-delay-4">
-            <div class="process-step-number" style="font-size:1.75rem; color: var(--brand-accent-muted);">04</div>
-            <h3>Designed for Growth</h3>
-            <p>Multiline and automation architecture decisions made at the design stage determine how easily the system can be extended as output requirements increase — avoiding costly retrofitting later.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ── INDUSTRIES SERVED ───────────────────────────────────── -->
-    <section class="industries-section" id="industries-served">
+    <!-- ── APPLICATIONS ────────────────────────────────────────── -->
+    <section class="industries-section" id="applications">
       <div class="container">
         <div class="section-header reveal">
-          <span class="kicker">Industries</span>
-          <h2>Industries and Product Categories We Serve</h2>
-          <p>Leapworth works with manufacturers across a broad range of food, FMCG and dry-goods categories. If your product requires automated packaging with consistent quality, accurate filling and reliable output, the application-led engineering approach applies regardless of the specific sector.</p>
+          <span class="kicker">Applications</span>
+          <h2>What Can You Package With LeapWorth VFFS Technology?</h2>
+          <p>LeapWorth packaging systems can be configured for a range of food, FMCG and suitable pharmaceutical-related applications. The appropriate configuration depends on the product, formulation, pack size, accuracy and production requirement.</p>
         </div>
 
-        <div class="industries-grid">
-          <div class="industry-tile reveal reveal-delay-1">
-            <h3>Food and FMCG</h3>
-            <p>Manufacturers of packaged food and fast-moving consumer goods requiring automated, high-output packaging with consistent pouch quality.</p>
+        <div class="industry-tile industry-tile--wide reveal">
+          <h3>Food &amp; FMCG</h3>
+          <ul class="tag-list">
+            <li>Snacks &amp; namkeen</li>
+            <li>Chips and dry snacks</li>
+            <li>Cereals and grains</li>
+            <li>Tea</li>
+            <li>Nuts &amp; dry fruits</li>
+            <li>Confectionery</li>
+            <li>Spices</li>
+            <li>Granulated products</li>
+            <li>Other suitable free-flowing products</li>
+          </ul>
+        </div>
+
+        <div class="industries-grid industries-grid--3">
+          <div class="industry-tile industry-tile--cta reveal reveal-delay-1">
+            <h3>Powder Applications</h3>
+            <p>Spices, milk powder, nutritional products and other suitable powder applications may require auger filling or application-specific dosing.</p>
+            <a href="#contact-enquiry" class="btn btn-ghost btn-sm">Discuss Powder Packaging</a>
           </div>
-          <div class="industry-tile reveal reveal-delay-2">
-            <h3>Snacks and Namkeen</h3>
-            <p>Fragile, irregular-shape and seasoned snack products with specific handling and sealing requirements across multiple pack sizes.</p>
+          <div class="industry-tile industry-tile--cta reveal reveal-delay-2">
+            <h3>Granules &amp; Free-Flowing Products</h3>
+            <p>Grains, pulses, sugar, seeds and dry products can require volumetric, weighing or multihead systems depending on product characteristics and accuracy requirements.</p>
+            <a href="#contact-enquiry" class="btn btn-ghost btn-sm">Discuss Granule Packaging</a>
           </div>
-          <div class="industry-tile reveal reveal-delay-3">
-            <h3>Cereals and Grains</h3>
-            <p>Free-flowing and semi-free-flowing grain products requiring accurate volumetric or weigher-based filling and consistent pouch integrity.</p>
+          <div class="industry-tile industry-tile--cta reveal reveal-delay-3">
+            <h3>Liquid &amp; Viscous Products</h3>
+            <p>Liquid and viscous products require filling technology selected around product characteristics, target accuracy, pack size and required output.</p>
+            <a href="#contact-enquiry" class="btn btn-ghost btn-sm">Discuss Liquid / Viscous Packaging</a>
           </div>
-          <div class="industry-tile reveal reveal-delay-4">
-            <h3>Tea</h3>
-            <p>Tea products — from whole leaf to dust grades — with varied flow characteristics requiring filling technology matched to the specific grade.</p>
-          </div>
-          <div class="industry-tile reveal reveal-delay-1">
-            <h3>Confectionery</h3>
-            <p>Confectionery manufacturers requiring gentle product handling, consistent count or weight filling and reliable seal quality across varied pack formats.</p>
-          </div>
-          <div class="industry-tile reveal reveal-delay-2">
-            <h3>Spices</h3>
-            <p>Fine powder and granular spice products with dust management requirements and filling accuracy demands that vary by product density and grind.</p>
-          </div>
-          <div class="industry-tile reveal reveal-delay-3">
-            <h3>Nuts and Dry Fruits</h3>
-            <p>High-value products where giveaway reduction, gentle handling and consistent pack weight directly affect production economics and quality.</p>
-          </div>
-          <div class="industry-tile reveal reveal-delay-4">
-            <h3>Nutritional Products</h3>
-            <p>Protein powders, supplements and nutritional blends requiring precise filling accuracy, dust control and modified-atmosphere packaging where shelf-life demands it.</p>
-          </div>
+        </div>
+
+        <div class="industry-tile industry-tile--wide industry-tile--cta reveal">
+          <h3>Have a Product That Isn't Listed?</h3>
+          <p>Tell LeapWorth what you are packing, your target pack size and required production output. Our application team can evaluate the appropriate packaging and filling approach.</p>
+          <a href="#contact-enquiry" class="btn btn-primary btn-sm">Discuss Your Application</a>
         </div>
 
         <div class="industries-image reveal">
           <img
-            src="assets/industries-products.jpg"
+            src="assets/industries-products.webp"
             alt="Variety of packaged food products including snacks, grains, spices, tea, nuts and nutritional supplements"
             loading="lazy"
           >
@@ -1760,163 +1782,266 @@
       </div>
     </section>
 
-    <!-- ── WHY LEAPWORTH ───────────────────────────────────────── -->
-    <section class="why-section" id="why-leapworth">
+    <!-- ── MACHINE SELECTION ───────────────────────────────────── -->
+    <section class="services-section" id="machine-selection">
       <div class="container">
         <div class="section-header reveal">
-          <span class="kicker">Why Leapworth</span>
-          <h2>Why Manufacturers Choose Leapworth Over a Commodity Machinery Supplier</h2>
-          <p>The difference between a packaging machine purchase and a packaging engineering engagement is the difference between a machine that runs and a system that performs.</p>
+          <span class="kicker">Machine Selection</span>
+          <h2>Which VFFS Solution Do You Actually Need?</h2>
+          <p>The right packaging machine cannot be selected from speed alone. LeapWorth evaluates the complete packaging requirement.</p>
+        </div>
+
+        <div class="services-grid">
+          <div class="service-card reveal reveal-delay-1">
+            <div class="service-card-dot"></div>
+            <h3>Product</h3>
+            <p>Powder, granule, snack, liquid, viscous, solid or another application?</p>
+          </div>
+          <div class="service-card reveal reveal-delay-2">
+            <div class="service-card-dot"></div>
+            <h3>Pack Weight</h3>
+            <p>What target quantity must be achieved in each pouch?</p>
+          </div>
+          <div class="service-card reveal reveal-delay-3">
+            <div class="service-card-dot"></div>
+            <h3>Pouch Format &amp; Size</h3>
+            <p>What pouch dimensions and format are required?</p>
+          </div>
+          <div class="service-card reveal reveal-delay-4">
+            <div class="service-card-dot"></div>
+            <h3>Required Production Output</h3>
+            <p>What output is required now, and what may be required later?</p>
+          </div>
+          <div class="service-card reveal reveal-delay-1">
+            <div class="service-card-dot"></div>
+            <h3>Filling Technology</h3>
+            <p>Multihead weighing, auger, volumetric, servo-piston, flowmeter or application-specific dosing?</p>
+          </div>
+          <div class="service-card reveal reveal-delay-2">
+            <div class="service-card-dot"></div>
+            <h3>Packaging Film</h3>
+            <p>What material, thickness and sealing characteristics are involved?</p>
+          </div>
+          <div class="service-card reveal reveal-delay-3">
+            <div class="service-card-dot"></div>
+            <h3>Existing Packaging Process</h3>
+            <p>What equipment or packaging method is currently being used?</p>
+          </div>
+          <div class="service-card reveal reveal-delay-4">
+            <div class="service-card-dot"></div>
+            <h3>Current Production Challenge</h3>
+            <p>Low output, filling variation, pouch/seal issues, downtime, wastage, dust or capacity expansion?</p>
+          </div>
+        </div>
+
+        <div class="services-cta reveal">
+          <a href="#contact-enquiry" class="btn btn-primary">Get My Packaging Recommendation</a>
+        </div>
+
+        <div class="subsection-header reveal">
+          <h3 class="h2-style">More Than Form, Fill &amp; Seal</h3>
+        </div>
+
+        <div class="audience-grid audience-grid--flush">
+          <div class="audience-card reveal reveal-delay-1">
+            <h4>Servo-Based Motion Control</h4>
+            <p>Controlled machine movements for repeatable packaging operations.</p>
+          </div>
+          <div class="audience-card reveal reveal-delay-2">
+            <h4>Flexible Filling Integration</h4>
+            <p>Suitable dosing and filling technologies can be integrated according to product characteristics.</p>
+          </div>
+          <div class="audience-card reveal reveal-delay-3">
+            <h4>Nitrogen Purging</h4>
+            <p>Available for suitable applications requiring controlled-atmosphere packaging.</p>
+          </div>
+          <div class="audience-card reveal reveal-delay-1">
+            <h4>Dust Extraction</h4>
+            <p>Solutions for managing dust generated during applicable powder and granular packaging processes.</p>
+          </div>
+          <div class="audience-card reveal reveal-delay-2">
+            <h4>Intermittent, Continuous &amp; Multiline Options</h4>
+            <p>Machine architecture can be selected according to output and process.</p>
+          </div>
+          <div class="audience-card reveal reveal-delay-3">
+            <h4>Automation &amp; Controls</h4>
+            <p>Modern automation architecture designed around machine performance, process control, diagnostics and production requirements.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── ENGINEERING / WHY LEAPWORTH ─────────────────────────── -->
+    <section class="why-section" id="engineering">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="kicker">Engineering</span>
+          <h2>Engineering Behind Every LeapWorth Packaging Solution</h2>
+          <p>Packaging machinery is not simply a mechanical system. Successful high-performance packaging requires the integration of:</p>
+          <p class="lead-strong">Mechanical Engineering + Filling Technology + Motion Control + Automation + Process Engineering</p>
+          <p>LeapWorth's engineering approach brings these elements together while developing the packaging solution. Our focus is not simply on achieving a headline machine speed. We engineer around the complete packaging process — from product handling and filling through film movement, pouch formation, sealing, automation and production output.</p>
+          <p>This enables LeapWorth to develop solutions for manufacturers whose requirements extend beyond standard machine configurations.</p>
         </div>
 
         <div class="why-grid">
-          <div class="why-items">
-            <div class="why-item reveal reveal-delay-1">
-              <div class="why-item-icon">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <div>
+            <h3 class="why-items-title reveal">Why Manufacturers Talk to LeapWorth</h3>
+            <div class="why-items">
+              <div class="why-item reveal reveal-delay-1">
+                <div class="why-item-icon">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                </div>
+                <div class="why-item-text">
+                  <h4>Engineering-Led Approach</h4>
+                  <p>We begin with the application and production requirement before defining the machine configuration.</p>
+                </div>
               </div>
-              <div class="why-item-text">
-                <h4>Engineering-Led from Day One</h4>
-                <p>The engagement begins with the application — your product, your production requirement, your packaging challenge. Machine configuration follows from the engineering evaluation, not from a sales catalogue.</p>
+              <div class="why-item reveal reveal-delay-2">
+                <div class="why-item-icon">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.07 4.93a10 10 0 1 0 0 14.14"/></svg>
+                </div>
+                <div class="why-item-text">
+                  <h4>Application-Specific Machine Selection</h4>
+                  <p>Product, filling technology, pouch, film, speed and automation requirements are evaluated together.</p>
+                </div>
               </div>
-            </div>
-            <div class="why-item reveal reveal-delay-2">
-              <div class="why-item-icon">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.07 4.93a10 10 0 1 0 0 14.14"/></svg>
+              <div class="why-item reveal reveal-delay-3">
+                <div class="why-item-icon">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+                </div>
+                <div class="why-item-text">
+                  <h4>Servo &amp; Automation Technology</h4>
+                  <p>Packaging platforms use appropriate motion-control and automation architecture.</p>
+                </div>
               </div>
-              <div class="why-item-text">
-                <h4>Application-Specific Machine Selection</h4>
-                <p>Product characteristics, filling technology, pouch format, film specification, required output and automation requirements are evaluated together before any platform is selected.</p>
+              <div class="why-item reveal reveal-delay-4">
+                <div class="why-item-icon">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+                </div>
+                <div class="why-item-text">
+                  <h4>Flexible Filling Integration</h4>
+                  <p>Different dosing technologies can be integrated according to product and production requirements.</p>
+                </div>
               </div>
-            </div>
-            <div class="why-item reveal reveal-delay-3">
-              <div class="why-item-icon">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+              <div class="why-item reveal reveal-delay-5">
+                <div class="why-item-icon">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+                </div>
+                <div class="why-item-text">
+                  <h4>Multiple Packaging Architectures</h4>
+                  <p>Intermittent-motion, continuous-motion and multiline platforms enable the packaging architecture to be selected around output.</p>
+                </div>
               </div>
-              <div class="why-item-text">
-                <h4>Servo and Automation Technology</h4>
-                <p>Packaging platforms incorporate appropriate servo motion control and automation architecture — delivering repeatable performance, reduced variability and the flexibility to adapt parameters without mechanical intervention.</p>
-              </div>
-            </div>
-            <div class="why-item reveal reveal-delay-4">
-              <div class="why-item-icon">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
-              </div>
-              <div class="why-item-text">
-                <h4>Flexible Filling Integration</h4>
-                <p>Dosing technology is selected and integrated according to the product and production requirement — an engineering decision that directly affects fill accuracy, giveaway and consistency.</p>
-              </div>
-            </div>
-            <div class="why-item reveal reveal-delay-5">
-              <div class="why-item-icon">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
-              </div>
-              <div class="why-item-text">
-                <h4>Multiple Packaging Architectures</h4>
-                <p>Intermittent-motion, continuous-motion and multiline platforms give Leapworth the range to select the right architecture for the output requirement rather than fitting every application to a single machine type.</p>
-              </div>
-            </div>
-            <div class="why-item reveal reveal-delay-6">
-              <div class="why-item-icon">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
-              </div>
-              <div class="why-item-text">
-                <h4>Ongoing Engineering and After-Sales Support</h4>
-                <p>Involvement does not end at commissioning. Technical support and after-sales support are part of the engagement model, ensuring the system continues to perform as production requirements evolve.</p>
+              <div class="why-item reveal reveal-delay-6">
+                <div class="why-item-icon">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                </div>
+                <div class="why-item-text">
+                  <h4>Engineering &amp; After-Sales Support</h4>
+                  <p>Involvement extends beyond machine supply to technical and after-sales support.</p>
+                </div>
               </div>
             </div>
           </div>
           <div class="why-image-col reveal reveal-delay-2">
             <img
-              src="assets/engineering-precision.jpg"
+              src="assets/engineering-precision.webp"
               alt="Precision servo motor and electronic control components on an automated packaging machine"
               loading="lazy"
             >
-            <div style="margin-top:1.5rem; padding:1.5rem; background:var(--brand-accent-muted); border:1px solid rgba(230,120,23,0.2); border-radius:var(--radius-md);">
-              <p style="font-size:0.9rem; color:var(--brand-fg); font-weight:500; line-height:1.6; margin:0;">"The engagement begins with your application. Machine configuration follows from that engineering process — not from a price list."</p>
-            </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ── WHO WE WORK WITH ────────────────────────────────────── -->
-    <section class="audience-section" id="who-we-work-with">
+    <!-- ── FROM REQUIREMENT TO PACKAGING SOLUTION ─────────────── -->
+    <section class="process-section process-section--tint" id="our-process">
       <div class="container">
         <div class="section-header reveal">
-          <span class="kicker">Who We Serve</span>
-          <h2>Built for the Decision-Makers Who Own the Production Problem</h2>
-          <p>If you are responsible for packaging performance, production output or capital equipment decisions in a manufacturing operation, Leapworth is the right resource for your packaging challenge. We work directly with the people who understand the problem at a technical and operational level.</p>
+          <span class="kicker">Our Process</span>
+          <h2>From Requirement to Packaging Solution</h2>
         </div>
 
-        <div class="audience-grid">
-          <div class="audience-card reveal reveal-delay-1">
-            <h3>Plant Heads and Factory Owners</h3>
-            <p>Responsible for overall production performance and capital investment. Leapworth's application-led approach gives you a clear engineering rationale for equipment decisions — not a sales recommendation.</p>
+        <div class="process-grid">
+          <div class="process-step reveal reveal-delay-1">
+            <div class="process-step-number">01</div>
+            <h3>UNDERSTAND</h3>
+            <p>Product &amp; Production Requirement</p>
           </div>
-          <div class="audience-card reveal reveal-delay-2">
-            <h3>Production Managers</h3>
-            <p>Managing output targets, downtime and shift efficiency. If your current packaging setup is the constraint, Leapworth can evaluate the complete packaging process and define what needs to change.</p>
+          <div class="process-step reveal reveal-delay-2">
+            <div class="process-step-number">02</div>
+            <h3>EVALUATE</h3>
+            <p>Product | Filling | Film | Pouch | Speed | Automation</p>
           </div>
-          <div class="audience-card reveal reveal-delay-3">
-            <h3>Packaging Managers</h3>
-            <p>Accountable for pouch quality, seal integrity and packaging consistency. The right machine configuration for the application is the foundation of reliable packaging output — and that is where Leapworth starts.</p>
+          <div class="process-step reveal reveal-delay-3">
+            <div class="process-step-number">03</div>
+            <h3>RECOMMEND</h3>
+            <p>Appropriate Packaging Technology</p>
           </div>
-          <div class="audience-card reveal reveal-delay-4">
-            <h3>Engineering Managers</h3>
-            <p>Evaluating technical specifications, automation architecture and integration requirements. Leapworth's engineering-led process gives you the technical depth to make an informed assessment.</p>
+          <div class="process-step reveal reveal-delay-4">
+            <div class="process-step-number">04</div>
+            <h3>ENGINEER</h3>
+            <p>Machine | Filling System | Controls | Configuration</p>
           </div>
-          <div class="audience-card reveal reveal-delay-5">
-            <h3>Procurement Teams</h3>
-            <p>Comparing suppliers and equipment options for capital procurement. Understanding the difference between application-fit and headline specification is the most important factor in avoiding a costly mismatch.</p>
+          <div class="process-step reveal reveal-delay-5">
+            <div class="process-step-number">05</div>
+            <h3>IMPLEMENT</h3>
+            <p>Integration | Testing | Production</p>
           </div>
-          <div class="audience-card reveal reveal-delay-6">
-            <h3>Manufacturing Companies</h3>
-            <p>Scaling production, introducing new products or addressing existing equipment bottlenecks. Whatever the specific requirement, the starting point is the application — and that is where Leapworth begins every engagement.</p>
+          <div class="process-step reveal reveal-delay-6">
+            <div class="process-step-number">06</div>
+            <h3>SUPPORT</h3>
+            <p>Technical &amp; After-Sales Support</p>
           </div>
         </div>
 
-        <div class="audience-cta reveal">
-          <a href="#contact-enquiry" class="btn btn-primary">Discuss My Packaging Challenge</a>
+        <div class="section-closer reveal">
+          <p class="lead-strong">We Don't Start With a Machine. We Start With Your Requirement.</p>
+          <p>Every manufacturer has a different product, production target and packaging challenge. The first question is not “Which machine do you want?” It is “What are you trying to achieve with your packaging?”</p>
+          <a href="#contact-enquiry" class="btn btn-primary">Talk to Our Application Team</a>
+        </div>
+
+        <div class="process-image-row reveal">
+          <img
+            src="assets/engineering-methodology.webp"
+            alt="Engineering team collaborating on packaging system design with technical drawings and product samples"
+            loading="lazy"
+          >
         </div>
       </div>
     </section>
 
-    <!-- ── ENGINEERING SUPPORT ─────────────────────────────────── -->
-    <section class="support-section" id="engineering-support">
+    <!-- ── ALREADY USING A PACKAGING MACHINE ──────────────────── -->
+    <section class="support-section" id="existing-machine">
       <div class="container">
         <div class="support-grid">
           <div class="split-content-col">
             <div class="support-text">
-              <span class="kicker reveal">Support</span>
-              <h2 class="reveal reveal-delay-1">Engineering Support That Extends Beyond Machine Supply</h2>
+              <span class="kicker reveal">Existing Packaging Lines</span>
+              <h2 class="reveal reveal-delay-1">Already Using a Packaging Machine?</h2>
               <div class="intro-body reveal reveal-delay-2">
-                <p>Commissioning a packaging system is a point in time. Production performance is ongoing. Leapworth's involvement is structured to support manufacturers before, during and after the machine is running on the production floor.</p>
-                <p>This is not a warranty clause — it is an engineering engagement model.</p>
+                <p>You may not necessarily need another version of the same machine. Tell LeapWorth what is limiting your current production:</p>
               </div>
-              <div class="support-items">
-                <div class="support-item reveal reveal-delay-3">
-                  <h4>Application Consultation</h4>
-                  <p>Before any equipment is specified, Leapworth works with your team to understand the product, the production requirement and the packaging challenge in full. This consultation is the foundation of everything that follows.</p>
-                </div>
-                <div class="support-item reveal reveal-delay-4">
-                  <h4>Existing Packaging Process Evaluation</h4>
-                  <p>For manufacturers with existing packaging operations, Leapworth can evaluate the current process — identifying where equipment, filling technology or configuration is limiting performance — before recommending any change.</p>
-                </div>
-                <div class="support-item reveal reveal-delay-5">
-                  <h4>Technical Support</h4>
-                  <p>When technical questions arise during operation, Leapworth provides support from engineers who understand the application, not just the machine. This reduces the time from problem identification to resolution.</p>
-                </div>
-                <div class="support-item reveal reveal-delay-6">
-                  <h4>After-Sales Support</h4>
-                  <p>Ongoing after-sales support ensures that as production requirements change — new products, higher output targets, pack format changes — the packaging system continues to be optimised for the current application, not just the original specification.</p>
-                </div>
+              <ul class="tag-list reveal reveal-delay-3">
+                <li>Low Output</li>
+                <li>Filling Variation</li>
+                <li>Pouch / Seal Issues</li>
+                <li>Frequent Downtime</li>
+                <li>Product Wastage</li>
+                <li>Dust Problems</li>
+                <li>Capacity Expansion</li>
+                <li>New Product / Pack Introduction</li>
+                <li>New Pack Format</li>
+              </ul>
+              <div class="support-outro reveal reveal-delay-4">
+                <p>Instead of simply replacing one machine with another, LeapWorth can evaluate the application and identify an appropriate packaging approach based on the actual production challenge.</p>
+                <a href="#contact-enquiry" class="btn btn-primary">Discuss My Current Packaging Challenge</a>
               </div>
             </div>
           </div>
           <div class="support-image split-image-col reveal reveal-delay-2">
             <img
-              src="assets/engineering-support.jpg"
+              src="assets/engineering-support.webp"
               alt="Packaging engineer providing on-site technical support and diagnostics on a production floor"
               loading="lazy"
             >
@@ -1925,12 +2050,97 @@
       </div>
     </section>
 
-    <!-- ── MID-PAGE CTA ────────────────────────────────────────── -->
-    <section class="cta-band-section" id="mid-page-cta">
+    <!-- ── 5 FACTORS BEFORE BUYING ─────────────────────────────── -->
+    <section class="solution-section bg-tint" id="buying-factors">
+      <div class="container">
+        <div class="split-band">
+          <div class="split-content-col">
+            <div class="solution-header reveal">
+              <span class="kicker">Buying Considerations</span>
+              <h2>5 Factors to Consider Before Buying a VFFS Machine</h2>
+            </div>
+            <ol class="solution-items">
+              <li class="solution-item reveal reveal-delay-1">
+                <h3>1. Product Characteristics</h3>
+                <p>Understand how the product behaves during feeding, dosing, filling and sealing.</p>
+              </li>
+              <li class="solution-item reveal reveal-delay-2">
+                <h3>2. Required Production Output</h3>
+                <p>Select the packaging architecture around the actual production requirement rather than headline machine speed alone.</p>
+              </li>
+              <li class="solution-item reveal reveal-delay-3">
+                <h3>3. Filling Accuracy</h3>
+                <p>Match the filling technology with product characteristics, target pack weight and required accuracy.</p>
+              </li>
+              <li class="solution-item reveal reveal-delay-4">
+                <h3>4. Packaging Material</h3>
+                <p>Film structure, thickness and sealing characteristics can directly influence packaging performance.</p>
+              </li>
+              <li class="solution-item reveal reveal-delay-5">
+                <h3>5. Future Production Requirements</h3>
+                <p>Consider whether production volume, product range, pack sizes or packaging formats may change.</p>
+              </li>
+            </ol>
+            <p class="solution-outro reveal">A packaging machine is a long-term production investment. Selecting the configuration correctly can help avoid unnecessary limitations later.</p>
+          </div>
+          <div class="split-image-col reveal reveal-delay-2">
+            <img
+              src="assets/filling-integration.webp"
+              alt="Multi-head weigher filling system dosing granular product precisely into a packaging line"
+              loading="lazy"
+            >
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── FAQ ─────────────────────────────────────────────────── -->
+    <section class="faq-section" id="faq">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="kicker">FAQ</span>
+          <h2>Frequently Asked Questions</h2>
+        </div>
+
+        <div class="faq-list">
+          <div class="support-item reveal">
+            <h3>What is a VFFS machine?</h3>
+            <p>A Vertical Form Fill Seal packaging system forms packaging film into a pouch, fills the required product and seals the finished pouch within an automated packaging process.</p>
+          </div>
+          <div class="support-item reveal">
+            <h3>How do I select the right VFFS machine?</h3>
+            <p>Selection should consider product characteristics, pack size, filling technology, required production output, packaging film, pouch format and future production requirements.</p>
+          </div>
+          <div class="support-item reveal">
+            <h3>Can VFFS machines work with different filling systems?</h3>
+            <p>Yes. Depending on the application, VFFS machines can be integrated with multihead weighers, auger fillers, volumetric fillers, liquid filling systems and other application-specific dosing technologies.</p>
+          </div>
+          <div class="support-item reveal">
+            <h3>Can one machine handle different pouch sizes?</h3>
+            <p>This depends on the selected machine model, pouch dimensions and configuration. The application team evaluates the required pouch-size range during machine selection.</p>
+          </div>
+          <div class="support-item reveal">
+            <h3>Can nitrogen purging and dust extraction be integrated?</h3>
+            <p>Selected configurations can include these options for suitable applications.</p>
+          </div>
+          <div class="support-item reveal">
+            <h3>Does LeapWorth provide after-sales support?</h3>
+            <p>Yes. LeapWorth's involvement extends from application consultation and machine engineering through technical and after-sales support.</p>
+          </div>
+          <div class="support-item reveal">
+            <h3>Can LeapWorth evaluate an existing packaging problem?</h3>
+            <p>Yes. If the current packaging process is experiencing limitations in output, filling accuracy, sealing, downtime, product wastage or capacity, the team can evaluate the requirement and recommend an appropriate approach.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── FINAL CTA ───────────────────────────────────────────── -->
+    <section class="cta-band-section" id="get-started">
       <div class="cta-band-bg">
         <img
           src="assets/cta-industrial-bg.jpg"
-          alt="Soft bokeh industrial background with warm amber lighting from packaging machinery"
+          alt=""
           loading="lazy"
           aria-hidden="true"
         >
@@ -1938,12 +2148,14 @@
       <div class="cta-band-scrim" aria-hidden="true"></div>
       <div class="container cta-band-content">
         <div class="reveal">
-          <span class="kicker">Talk to Us</span>
-          <h2>Ready to Talk Through Your Packaging Challenge?</h2>
-          <p>Whether you are specifying a new production line, addressing a performance problem on an existing one or planning capacity expansion, the right starting point is a direct conversation with a packaging engineer who will focus on your application first.</p>
+          <span class="kicker">Get Started</span>
+          <h2>Let's Find the Right Packaging Solution for Your Product</h2>
+          <p>Don't choose a packaging machine based on specifications alone.</p>
+          <p>Start with your product. Define your pack. Establish your required output. Select the appropriate filling technology. Then engineer the packaging platform around the complete requirement.</p>
+          <p>At LeapWorth Technologies, our application-led engineering approach connects your product and production requirement with the appropriate packaging technology.</p>
           <div class="cta-band-actions">
-            <a href="#contact-enquiry" class="btn btn-primary">Talk to a Packaging Expert</a>
-            <a href="#contact-enquiry" class="btn btn-ghost">Discuss My Packaging Challenge</a>
+            <a href="#contact-enquiry" class="btn btn-primary">Get My Packaging Solution</a>
+            <a href="#contact-enquiry" class="btn btn-ghost">Request a Quote</a>
           </div>
         </div>
       </div>
@@ -1954,11 +2166,10 @@
       <div class="container">
         <div class="contact-grid">
           <div class="contact-info reveal">
-            <span class="kicker">Get in Touch</span>
-            <h2>Get Your Packaging Solution</h2>
+            <span class="kicker">Packaging Requirement</span>
+            <h3 class="h2-style">Tell Us About Your Packaging Requirement</h3>
             <div class="intro-body">
-              <p>Describe your product, your production requirement and your packaging challenge. Leapworth's engineering team will review your enquiry and respond with an informed, application-specific perspective — not a generic brochure.</p>
-              <p>You can use this form to request a quote, discuss a specific packaging challenge, talk to a packaging expert or start the conversation about a new packaging system. Whatever stage you are at, the right next step is the same: tell us about the application.</p>
+              <p>Our application team will review your requirement and contact you to understand the project before recommending the appropriate packaging solution.</p>
             </div>
 
             <div class="contact-detail-row">
@@ -1968,7 +2179,7 @@
 
             <div class="contact-img-wrap">
               <img
-                src="assets/contact-consultation.jpg"
+                src="assets/contact-consultation.webp"
                 alt="Packaging engineering consultant at desk with product samples ready for application consultation"
                 loading="lazy"
               >
@@ -1980,26 +2191,76 @@
               <div class="form-row">
                 <div class="form-group">
                   <label for="cf-name">Name <span aria-hidden="true" style="color:var(--brand-accent);">*</span></label>
-                  <input type="text" id="cf-name" name="name" placeholder="Your full name" required autocomplete="name">
+                  <input type="text" id="cf-name" name="name" required autocomplete="name">
                 </div>
                 <div class="form-group">
-                  <label for="cf-email">Email <span aria-hidden="true" style="color:var(--brand-accent);">*</span></label>
-                  <input type="email" id="cf-email" name="email" placeholder="your@email.com" required autocomplete="email">
+                  <label for="cf-company">Company Name <span aria-hidden="true" style="color:var(--brand-accent);">*</span></label>
+                  <input type="text" id="cf-company" name="company" required autocomplete="organization">
                 </div>
               </div>
               <div class="form-row">
                 <div class="form-group">
-                  <label for="cf-phone">Phone</label>
-                  <input type="tel" id="cf-phone" name="phone" placeholder="+91 XXXXX XXXXX" autocomplete="tel">
+                  <label for="cf-location">Country / Installation Location <span aria-hidden="true" style="color:var(--brand-accent);">*</span></label>
+                  <input type="text" id="cf-location" name="location" required autocomplete="country-name">
                 </div>
                 <div class="form-group">
-                  <label for="cf-company">Company</label>
-                  <input type="text" id="cf-company" name="company" placeholder="Your company name" autocomplete="organization">
+                  <label for="cf-email">Business Email <span aria-hidden="true" style="color:var(--brand-accent);">*</span></label>
+                  <input type="email" id="cf-email" name="email" required autocomplete="email">
+                </div>
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="cf-phone">Mobile / WhatsApp Number <span aria-hidden="true" style="color:var(--brand-accent);">*</span></label>
+                  <input type="tel" id="cf-phone" name="phone" required autocomplete="tel">
+                </div>
+                <div class="form-group">
+                  <label for="cf-product">Product to be Packed <span aria-hidden="true" style="color:var(--brand-accent);">*</span></label>
+                  <input type="text" id="cf-product" name="product" required>
+                </div>
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="cf-pack-weight">Pack Weight <span aria-hidden="true" style="color:var(--brand-accent);">*</span></label>
+                  <input type="text" id="cf-pack-weight" name="packWeight" required>
+                </div>
+                <div class="form-group">
+                  <label for="cf-output">Required Output / PPM <span aria-hidden="true" style="color:var(--brand-accent);">*</span></label>
+                  <input type="text" id="cf-output" name="output" required>
+                </div>
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="cf-pouch">Pouch Size / Format</label>
+                  <input type="text" id="cf-pouch" name="pouch">
+                </div>
+                <div class="form-group">
+                  <label for="cf-material">Packaging Material / Laminate — if known</label>
+                  <input type="text" id="cf-material" name="material">
+                </div>
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="cf-current-method">Current Packaging Method / Machine</label>
+                  <input type="text" id="cf-current-method" name="currentMethod">
+                </div>
+                <div class="form-group">
+                  <label for="cf-filling">Filling Technology — if known</label>
+                  <input type="text" id="cf-filling" name="filling">
                 </div>
               </div>
               <div class="form-group">
-                <label for="cf-message">Describe your packaging challenge <span aria-hidden="true" style="color:var(--brand-accent);">*</span></label>
-                <textarea id="cf-message" name="message" placeholder="Tell us about your product, your production requirement, your current packaging setup and what you are trying to achieve..." required></textarea>
+                <label for="cf-message">Current Requirement / Production Challenge <span aria-hidden="true" style="color:var(--brand-accent);">*</span></label>
+                <textarea id="cf-message" name="message" required></textarea>
+              </div>
+              <div class="form-group">
+                <label for="cf-timeline">Project Timeline</label>
+                <select id="cf-timeline" name="timeline">
+                  <option value="">Select</option>
+                  <option>Immediate</option>
+                  <option>0–3 Months</option>
+                  <option>3–6 Months</option>
+                  <option>Future Planning</option>
+                </select>
               </div>
               <button type="submit" class="btn btn-primary form-submit-btn">Get My Packaging Solution</button>
               <div id="form-message" class="form-message" role="alert" aria-live="polite"></div>
@@ -2084,17 +2345,43 @@
 
         if (!nameEl || !emailEl || !messageEl) return;
 
+        function val(id) {
+          var el = document.getElementById(id);
+          return el ? el.value.trim() : '';
+        }
+
         var name = nameEl.value.trim();
         var email = emailEl.value.trim();
         var phone = phoneEl ? phoneEl.value.trim() : '';
         var company = companyEl ? companyEl.value.trim() : '';
-        var message = messageEl.value.trim();
+        var challenge = messageEl.value.trim();
+        var location = val('cf-location');
+        var product = val('cf-product');
+        var packWeight = val('cf-pack-weight');
+        var output = val('cf-output');
 
-        if (!name || !email || !message) {
+        if (!name || !company || !location || !email || !phone || !product || !packWeight || !output || !challenge) {
           msgEl.className = 'form-message error';
-          msgEl.textContent = 'Please fill in your name, email and message.';
+          msgEl.textContent = 'Please fill in all required fields marked *.';
           return;
         }
+
+        // Extra requirement fields are sent inside "message" so the lead payload shape stays the same
+        var details = [
+          ['Current Requirement / Production Challenge', challenge],
+          ['Country / Installation Location', location],
+          ['Product to be Packed', product],
+          ['Pack Weight', packWeight],
+          ['Required Output / PPM', output],
+          ['Pouch Size / Format', val('cf-pouch')],
+          ['Packaging Material / Laminate', val('cf-material')],
+          ['Current Packaging Method / Machine', val('cf-current-method')],
+          ['Filling Technology', val('cf-filling')],
+          ['Project Timeline', val('cf-timeline')]
+        ];
+        var message = details.filter(function(d) { return d[1]; }).map(function(d) {
+          return d[0] + ': ' + d[1];
+        }).join('\n');
 
         var submitBtn = form.querySelector('button[type="submit"]');
         if (submitBtn) {
@@ -2125,7 +2412,7 @@
         .then(function(result) {
           if (result.ok) {
             msgEl.className = 'form-message success';
-            msgEl.textContent = 'Thank you — your enquiry has been received. Leapworth will be in touch with an application-specific response.';
+            msgEl.textContent = 'Thank you — your requirement has been received. Our application team will review it and contact you.';
             form.reset();
           } else {
             var errMsg = (result.data && result.data.error) ? result.data.error : 'Something went wrong. Please try again or email us directly.';
@@ -2251,6 +2538,13 @@
       color: var(--brand-accent, #e67817);
     }
 
+    #footer .footer-capabilities {
+      padding-top: 2rem;
+      font-size: 0.78rem;
+      line-height: 1.6;
+      color: rgba(255,255,255,0.45);
+    }
+
     #footer .footer-bottom {
       display: flex;
       align-items: center;
@@ -2338,8 +2632,9 @@
   <div class="footer-inner">
     <div class="footer-top">
       <div class="footer-brand">
-        <a class="footer-wordmark" href="#">Leap<span>worth</span></a>
-        <p class="footer-tagline">Packaging machinery built around your product. Application-led engineering for food, pharma, and specialty industries.</p>
+        <img src="assets/leapworth-logo.jpg" alt="LeapWorth Technologies Pvt. Ltd. logo" width="160" height="40">
+        <!-- <a class="footer-wordmark" href="#">Leap<span>Worth</span></a> -->
+        <p class="footer-tagline">Where Precision Meets Performance. Advanced Packaging Machinery &amp; Automation.</p>
         <a class="footer-contact-item" href="mailto:Uddhav@lpwtpl.com">
           <svg class="footer-contact-icon" viewBox="0 0 16 16" fill="none" aria-hidden="true">
             <rect x="1" y="3" width="14" height="10" rx="1.5" stroke="currentColor" stroke-width="1.4"/>
@@ -2352,36 +2647,37 @@
       <div class="footer-col">
         <p class="footer-col-label">Solutions</p>
         <ul class="footer-nav-list">
-          <li><a href="#solutions-overview">All Solutions</a></li>
-          <li><a href="#vffs-packaging">VFFS Packaging</a></li>
-          <li><a href="#filling-integration">Filling Integration</a></li>
-          <li><a href="#multiline-automation">Multiline &amp; Automation</a></li>
+          <li><a href="#vffs-configuration">VFFS Configuration</a></li>
+          <li><a href="#packaging-platforms">Packaging Platforms</a></li>
+          <li><a href="#applications">Applications</a></li>
+          <li><a href="#machine-selection">Machine Selection</a></li>
         </ul>
       </div>
 
       <div class="footer-col">
         <p class="footer-col-label">Company</p>
         <ul class="footer-nav-list">
-          <li><a href="#positioning-statement">Our Approach</a></li>
-          <li><a href="#application-led-approach">How We Work</a></li>
-          <li><a href="#why-leapworth">Why Leapworth</a></li>
-          <li><a href="#industries-served">Industries</a></li>
-          <li><a href="#who-we-work-with">Who We Serve</a></li>
-          <li><a href="#engineering-support">Support</a></li>
-          <li><a href="#contact-enquiry">Get in Touch</a></li>
+          <li><a href="#engineering">Engineering</a></li>
+          <li><a href="#our-process">Our Process</a></li>
+          <li><a href="#existing-machine">Existing Packaging Lines</a></li>
+          <li><a href="#buying-factors">5 Factors</a></li>
+          <li><a href="#faq">FAQ</a></li>
+          <li><a href="#contact-enquiry">Request a Quote</a></li>
         </ul>
       </div>
     </div>
 
+    <p class="footer-capabilities">Application Engineering | VFFS Packaging | Filling Integration | Automation | Technical Support</p>
+
     <div class="footer-bottom">
       <p class="footer-legal">
-        &copy; <span id="footer-year"></span> Leapworth Technologies Pvt. Ltd. All rights reserved.
+        &copy; <span id="footer-year"></span> LeapWorth Technologies Pvt. Ltd. All rights reserved.
       </p>
       <a class="footer-cta-link" href="#contact-enquiry">
         <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true">
           <path d="M1 6h10M7 2l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
         </svg>
-        Start a Project
+        Get My Packaging Solution
       </a>
     </div>
   </div>
