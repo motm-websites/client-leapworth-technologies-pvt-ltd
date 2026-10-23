@@ -1010,7 +1010,84 @@
 
     .faq-section { padding: 6rem 0; background: var(--brand-bg); }
     .faq-section .section-header { max-width: 700px; margin: 0 auto 3rem; text-align: center; }
-    .faq-list { max-width: 860px; margin: 0 auto; display: flex; flex-direction: column; gap: 1rem; }
+    .faq-list { max-width: 860px; margin: 0 auto; display: flex; flex-direction: column; gap: 0.875rem; }
+    .faq-item {
+      background: #fff;
+      border: 1px solid var(--brand-border);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      transition: opacity 0.65s var(--ease-out), transform 0.65s var(--ease-out),
+                  border-color 0.25s var(--ease-out), box-shadow 0.25s var(--ease-out);
+    }
+    .faq-item:hover { box-shadow: var(--shadow-sm); }
+    .faq-item.is-open { border-color: rgba(230,120,23,0.35); box-shadow: var(--shadow-md); }
+    .faq-heading { font-size: inherit; margin: 0; }
+    .faq-question {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.25rem;
+      padding: 1.35rem 1.75rem;
+      text-align: left;
+      font-family: var(--font-display);
+      font-size: clamp(1rem, 1.4vw, 1.1rem);
+      font-weight: 600;
+      line-height: 1.4;
+      color: var(--brand-fg);
+      transition: color 0.2s var(--ease-out);
+    }
+    .faq-question:hover, .faq-item.is-open .faq-question { color: var(--brand-accent); }
+    .faq-question:focus-visible { outline: 2px solid var(--brand-accent); outline-offset: -2px; border-radius: var(--radius-md); }
+    .faq-icon {
+      position: relative;
+      flex-shrink: 0;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: var(--brand-accent-muted);
+      transition: background 0.25s var(--ease-out), transform 0.3s var(--ease-out);
+    }
+    .faq-icon::before, .faq-icon::after {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 12px;
+      height: 2px;
+      margin: -1px 0 0 -6px;
+      border-radius: 1px;
+      background: var(--brand-accent);
+      transition: transform 0.3s var(--ease-out), background 0.25s var(--ease-out);
+    }
+    .faq-icon::after { transform: rotate(90deg); }
+    .faq-item.is-open .faq-icon { background: var(--brand-accent); transform: rotate(180deg); }
+    .faq-item.is-open .faq-icon::before, .faq-item.is-open .faq-icon::after { background: #fff; }
+    .faq-item.is-open .faq-icon::after { transform: rotate(0deg); }
+    .faq-answer { display: grid; grid-template-rows: 1fr; }
+    .faq-answer-inner { min-height: 0; overflow: hidden; }
+    .faq-answer-inner p {
+      margin: 0 1.75rem;
+      padding: 1.1rem 0 1.5rem;
+      border-top: 1px solid var(--brand-border);
+      font-size: 0.95rem;
+      line-height: 1.75;
+    }
+    /* Collapsed state only applies once JS is running, so answers stay readable without it */
+    .faq-js .faq-answer { grid-template-rows: 0fr; transition: grid-template-rows 0.35s var(--ease-out); }
+    .faq-js .faq-item.is-open .faq-answer { grid-template-rows: 1fr; }
+    .faq-js .faq-answer-inner { visibility: hidden; transition: visibility 0s linear 0.35s; }
+    .faq-js .faq-item.is-open .faq-answer-inner { visibility: visible; transition-delay: 0s; }
+    @media (max-width: 600px) {
+      .faq-list { gap: 0.75rem; }
+      .faq-question { padding: 1.1rem 1.15rem; gap: 1rem; font-size: 0.98rem; }
+      .faq-icon { width: 28px; height: 28px; }
+      .faq-answer-inner p { margin: 0 1.15rem; padding: 0.9rem 0 1.25rem; font-size: 0.9rem; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .faq-item, .faq-icon, .faq-icon::before, .faq-icon::after,
+      .faq-js .faq-answer, .faq-js .faq-answer-inner { transition: none; }
+    }
 
     .cta-band-content p:not(:last-of-type) { margin-bottom: 0.75rem; }
     .form-group select { cursor: pointer; }
@@ -1199,6 +1276,158 @@
     @media (max-width: 600px) {
       .problem-grid--split { grid-template-columns: 1fr; }
       .btn { white-space: normal; text-align: center; }
+    }
+
+    /* ── ISO CERTIFICATION ────────────────────────────────────── */
+    .iso-section { padding: 6.5rem 0 7rem; background: var(--brand-bg); overflow: hidden; }
+    .iso-header { max-width: 700px; margin: 0 auto 3.75rem; text-align: center; }
+    .iso-header h2 { letter-spacing: -0.02em; }
+    .iso-header p {
+      margin: 0.85rem auto 0;
+      font-size: 1.075rem;
+      letter-spacing: 0.01em;
+      color: var(--brand-fg-muted);
+    }
+    /* Hairline divider with a centred brand dot */
+    .iso-header::after {
+      content: '';
+      display: block;
+      width: 120px;
+      height: 7px;
+      margin: 1.6rem auto 0;
+      background:
+        radial-gradient(circle, var(--brand-accent) 3px, transparent 3.5px) center / 7px 7px no-repeat,
+        linear-gradient(90deg, transparent, rgba(230,120,23,0.55) 42%, transparent 42%, transparent 58%, rgba(230,120,23,0.55) 58%, transparent) center / 100% 1px no-repeat;
+    }
+
+    /* Display area: horizontal rule + soft glow behind the frame */
+    .iso-showcase { position: relative; padding: 0.5rem 0 1rem; }
+    .iso-showcase::before {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 0;
+      right: 0;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--brand-border) 20%, var(--brand-border) 80%, transparent);
+    }
+    .iso-showcase::after {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: min(720px, 140%);
+      aspect-ratio: 1;
+      transform: translate(-50%, -50%);
+      background: radial-gradient(circle, rgba(230,120,23,0.07), rgba(0,147,221,0.035) 40%, transparent 68%);
+      pointer-events: none;
+    }
+
+    .iso-certificate {
+      position: relative;
+      z-index: 1;
+      isolation: isolate;
+      max-width: 440px;
+      margin: 0 auto;
+    }
+    /* Stacked sheets behind the frame for depth */
+    .iso-certificate::before, .iso-certificate::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      background: #fff;
+      border: 1px solid var(--brand-border);
+      border-radius: 4px;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.5s var(--ease-out);
+    }
+    .iso-certificate::before { transform: translate(-14px, 10px) rotate(-3deg); }
+    .iso-certificate::after  { transform: translate(14px, 14px) rotate(2.25deg); }
+
+    .iso-certificate-frame {
+      position: relative;
+      padding: 24px;
+      background: #fff;
+      border: 1px solid var(--brand-border);
+      border-radius: 4px;
+      box-shadow:
+        0 1px 2px rgba(17,17,17,0.04),
+        0 14px 28px -12px rgba(17,17,17,0.16),
+        0 40px 70px -28px rgba(17,17,17,0.22);
+      transition: transform 0.5s var(--ease-out), box-shadow 0.5s var(--ease-out);
+    }
+    /* Brand accent strip along the top edge */
+    .iso-certificate-frame::before {
+      content: '';
+      position: absolute;
+      top: -1px;
+      left: -1px;
+      right: -1px;
+      height: 3px;
+      border-radius: 4px 4px 0 0;
+      background: linear-gradient(90deg, var(--brand-accent), var(--brand-accent-2));
+    }
+    /* Inner document rule with corner ornaments */
+    .iso-certificate-frame::after {
+      content: '';
+      position: absolute;
+      inset: 11px;
+      border: 1px solid rgba(230,120,23,0.22);
+      background:
+        linear-gradient(var(--brand-accent), var(--brand-accent)) top left / 16px 2px no-repeat,
+        linear-gradient(var(--brand-accent), var(--brand-accent)) top left / 2px 16px no-repeat,
+        linear-gradient(var(--brand-accent), var(--brand-accent)) top right / 16px 2px no-repeat,
+        linear-gradient(var(--brand-accent), var(--brand-accent)) top right / 2px 16px no-repeat,
+        linear-gradient(var(--brand-accent), var(--brand-accent)) bottom left / 16px 2px no-repeat,
+        linear-gradient(var(--brand-accent), var(--brand-accent)) bottom left / 2px 16px no-repeat,
+        linear-gradient(var(--brand-accent), var(--brand-accent)) bottom right / 16px 2px no-repeat,
+        linear-gradient(var(--brand-accent), var(--brand-accent)) bottom right / 2px 16px no-repeat;
+      background-origin: border-box;
+      pointer-events: none;
+    }
+    .iso-showcase:hover .iso-certificate-frame {
+      transform: translateY(-4px);
+      box-shadow:
+        0 1px 2px rgba(17,17,17,0.04),
+        0 18px 34px -12px rgba(17,17,17,0.18),
+        0 52px 84px -30px rgba(17,17,17,0.26);
+    }
+    .iso-showcase:hover .iso-certificate::before { transform: translate(-18px, 12px) rotate(-3.75deg); }
+    .iso-showcase:hover .iso-certificate::after  { transform: translate(18px, 16px) rotate(3deg); }
+
+    /* Certificate image (when added) keeps its natural proportions */
+    .iso-certificate-frame img {
+      display: block;
+      width: 100%;
+      height: auto;
+      box-shadow: 0 0 0 1px var(--brand-border);
+    }
+    .iso-certificate-slot {
+      aspect-ratio: 1 / 1.414; /* A4 portrait */
+      background: linear-gradient(165deg, #ffffff 0%, #fbfaf8 55%, var(--brand-surface) 100%);
+      box-shadow: inset 0 0 0 1px var(--brand-border);
+    }
+
+    @media (max-width: 900px) {
+      .iso-section { padding: 5rem 0 5.5rem; }
+      .iso-header { margin-bottom: 3rem; }
+      .iso-certificate { max-width: 380px; }
+      .iso-certificate-frame { padding: 20px; }
+      .iso-certificate-frame::after { inset: 9px; }
+    }
+    @media (max-width: 600px) {
+      .iso-section { padding: 4rem 0 4.5rem; }
+      .iso-header { margin-bottom: 2.5rem; }
+      .iso-header p { font-size: 1rem; }
+      .iso-certificate { max-width: 290px; }
+      .iso-certificate::before { transform: translate(-9px, 7px) rotate(-2.5deg); }
+      .iso-certificate::after  { transform: translate(9px, 10px) rotate(2deg); }
+      .iso-certificate-frame { padding: 15px; }
+      .iso-certificate-frame::after { inset: 6px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .iso-certificate::before, .iso-certificate::after, .iso-certificate-frame { transition: none; }
     }
   </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is the difference between intermittent and continuous-motion VFFS?","acceptedAnswer":{"@type":"Answer","text":"Intermittent machines (VS-30, VS-50, VS-90) stop during the sealing phase, allowing precise seal pressure and quality control. They're ideal for varied products and smaller batches. Continuous-motion machines (VS-CONTI-200) operate at higher speeds (up to 130 bags/min) for high-volume, single-product runs. Choose intermittent for flexibility; choose continuous for maximum throughput."}},{"@type":"Question","name":"Why should I choose servo motion technology?","acceptedAnswer":{"@type":"Answer","text":"Servo motion provides precise, synchronized control over all packaging operations—bag pulling, film unwinding, and sealing. This ensures consistent pouch formation, accurate filling, and superior seal quality. Servo systems offer better repeatability, flexibility for different pack sizes, and seamless multi-filler integration compared to traditional cam-based machines."}},{"@type":"Question","name":"Can I integrate multiple filling systems with one machine?","acceptedAnswer":{"@type":"Answer","text":"Yes. Leapworth machines are designed with flexible architecture to integrate multiple filling systems. VS-90 and higher models feature multi-filler synchronization capability, allowing integration of multihead weighers, auger fillers, volumetric fillers, servo-piston fillers, and flowmeters based on your product requirements."}},{"@type":"Question","name":"How do I select the right VS model?","acceptedAnswer":{"@type":"Answer","text":"Selection depends on your product characteristics, required output speed, pack size range, filling technology needs, and budget. VS-30 suits entry-level applications up to 60 bags/min. VS-50 and VS-90 offer medium-to-high speed with advanced features. VS-CONTI-200 is for high-volume continuous operation. Our engineering team evaluates your complete requirement to recommend the optimal configuration."}},{"@type":"Question","name":"What support and service does Leapworth provide?","acceptedAnswer":{"@type":"Answer","text":"Leapworth's involvement extends beyond machine supply. We provide application consultation, engineering support, machine commissioning, operator training, technical support, and comprehensive after-sales service. Our engineering team works with you from requirement understanding through production optimization and ongoing maintenance."}}]}</script>
@@ -2332,6 +2561,23 @@
       </div>
     </section>
 
+    <!-- ── ISO CERTIFICATION ───────────────────────────────────── -->
+    <section class="iso-section" id="iso-certification">
+      <div class="container">
+        <div class="iso-header reveal">
+          <h2>ISO Certification</h2>
+          <p>Our Commitment to Quality and Excellence.</p>
+        </div>
+        <div class="iso-showcase reveal reveal-delay-1">
+          <figure class="iso-certificate">
+            <div class="iso-certificate-frame">
+             <img src="assets\LEAPWORTH TECHNOLOGIES ISO certificate.webp" alt="Leapworth Technologies ISO certificate" width="1240" height="1754" loading="lazy">
+            </div>
+          </figure>
+        </div>
+      </div>
+    </section>
+
     <!-- ── FAQ ─────────────────────────────────────────────────── -->
     <section class="faq-section" id="faq">
       <div class="container">
@@ -2341,25 +2587,70 @@
         </div>
 
         <div class="faq-list">
-          <div class="support-item reveal">
-            <h3>What is the difference between intermittent and continuous-motion VFFS?</h3>
-            <p>Intermittent machines (VS-30, VS-50, VS-90) stop during the sealing phase, allowing precise seal pressure and quality control. They're ideal for varied products and smaller batches. Continuous-motion machines (VS-CONTI-200) operate at higher speeds (up to 130 bags/min) for high-volume, single-product runs. Choose intermittent for flexibility; choose continuous for maximum throughput.</p>
+          <div class="faq-item reveal">
+            <h3 class="faq-heading">
+              <button type="button" class="faq-question" id="faq-q-1" aria-expanded="false" aria-controls="faq-a-1">
+                <span class="faq-question-text">What is the difference between intermittent and continuous-motion VFFS?</span>
+                <span class="faq-icon" aria-hidden="true"></span>
+              </button>
+            </h3>
+            <div class="faq-answer" id="faq-a-1" role="region" aria-labelledby="faq-q-1">
+              <div class="faq-answer-inner">
+                <p>Intermittent machines (VS-30, VS-50, VS-90) stop during the sealing phase, allowing precise seal pressure and quality control. They're ideal for varied products and smaller batches. Continuous-motion machines (VS-CONTI-200) operate at higher speeds (up to 130 bags/min) for high-volume, single-product runs. Choose intermittent for flexibility; choose continuous for maximum throughput.</p>
+              </div>
+            </div>
           </div>
-          <div class="support-item reveal">
-            <h3>Why should I choose servo motion technology?</h3>
-            <p>Servo motion provides precise, synchronized control over all packaging operations—bag pulling, film unwinding, and sealing. This ensures consistent pouch formation, accurate filling, and superior seal quality. Servo systems offer better repeatability, flexibility for different pack sizes, and seamless multi-filler integration compared to traditional cam-based machines.</p>
+          <div class="faq-item reveal">
+            <h3 class="faq-heading">
+              <button type="button" class="faq-question" id="faq-q-2" aria-expanded="false" aria-controls="faq-a-2">
+                <span class="faq-question-text">Why should I choose servo motion technology?</span>
+                <span class="faq-icon" aria-hidden="true"></span>
+              </button>
+            </h3>
+            <div class="faq-answer" id="faq-a-2" role="region" aria-labelledby="faq-q-2">
+              <div class="faq-answer-inner">
+                <p>Servo motion provides precise, synchronized control over all packaging operations—bag pulling, film unwinding, and sealing. This ensures consistent pouch formation, accurate filling, and superior seal quality. Servo systems offer better repeatability, flexibility for different pack sizes, and seamless multi-filler integration compared to traditional cam-based machines.</p>
+              </div>
+            </div>
           </div>
-          <div class="support-item reveal">
-            <h3>Can I integrate multiple filling systems with one machine?</h3>
-            <p>Yes. Leapworth machines are designed with flexible architecture to integrate multiple filling systems. VS-90 and higher models feature multi-filler synchronization capability, allowing integration of multihead weighers, auger fillers, volumetric fillers, servo-piston fillers, and flowmeters based on your product requirements.</p>
+          <div class="faq-item reveal">
+            <h3 class="faq-heading">
+              <button type="button" class="faq-question" id="faq-q-3" aria-expanded="false" aria-controls="faq-a-3">
+                <span class="faq-question-text">Can I integrate multiple filling systems with one machine?</span>
+                <span class="faq-icon" aria-hidden="true"></span>
+              </button>
+            </h3>
+            <div class="faq-answer" id="faq-a-3" role="region" aria-labelledby="faq-q-3">
+              <div class="faq-answer-inner">
+                <p>Yes. Leapworth machines are designed with flexible architecture to integrate multiple filling systems. VS-90 and higher models feature multi-filler synchronization capability, allowing integration of multihead weighers, auger fillers, volumetric fillers, servo-piston fillers, and flowmeters based on your product requirements.</p>
+              </div>
+            </div>
           </div>
-          <div class="support-item reveal">
-            <h3>How do I select the right VS model?</h3>
-            <p>Selection depends on your product characteristics, required output speed, pack size range, filling technology needs, and budget. VS-30 suits entry-level applications up to 60 bags/min. VS-50 and VS-90 offer medium-to-high speed with advanced features. VS-CONTI-200 is for high-volume continuous operation. Our engineering team evaluates your complete requirement to recommend the optimal configuration.</p>
+          <div class="faq-item reveal">
+            <h3 class="faq-heading">
+              <button type="button" class="faq-question" id="faq-q-4" aria-expanded="false" aria-controls="faq-a-4">
+                <span class="faq-question-text">How do I select the right VS model?</span>
+                <span class="faq-icon" aria-hidden="true"></span>
+              </button>
+            </h3>
+            <div class="faq-answer" id="faq-a-4" role="region" aria-labelledby="faq-q-4">
+              <div class="faq-answer-inner">
+                <p>Selection depends on your product characteristics, required output speed, pack size range, filling technology needs, and budget. VS-30 suits entry-level applications up to 60 bags/min. VS-50 and VS-90 offer medium-to-high speed with advanced features. VS-CONTI-200 is for high-volume continuous operation. Our engineering team evaluates your complete requirement to recommend the optimal configuration.</p>
+              </div>
+            </div>
           </div>
-          <div class="support-item reveal">
-            <h3>What support and service does Leapworth provide?</h3>
-            <p>Leapworth's involvement extends beyond machine supply. We provide application consultation, engineering support, machine commissioning, operator training, technical support, and comprehensive after-sales service. Our engineering team works with you from requirement understanding through production optimization and ongoing maintenance.</p>
+          <div class="faq-item reveal">
+            <h3 class="faq-heading">
+              <button type="button" class="faq-question" id="faq-q-5" aria-expanded="false" aria-controls="faq-a-5">
+                <span class="faq-question-text">What support and service does Leapworth provide?</span>
+                <span class="faq-icon" aria-hidden="true"></span>
+              </button>
+            </h3>
+            <div class="faq-answer" id="faq-a-5" role="region" aria-labelledby="faq-q-5">
+              <div class="faq-answer-inner">
+                <p>Leapworth's involvement extends beyond machine supply. We provide application consultation, engineering support, machine commissioning, operator training, technical support, and comprehensive after-sales service. Our engineering team works with you from requirement understanding through production optimization and ongoing maintenance.</p>
+              </div>
+            </div>
           </div>
         </div>
       </div>
@@ -2484,6 +2775,28 @@
         } else {
           // fallback: show all
           revealEls.forEach(function(el) { el.classList.add('in'); });
+        }
+      } catch(e) {}
+
+      // ── FAQ ACCORDION ──────────────────────────────────────────────
+      try {
+        var faqList = document.querySelector('.faq-list');
+        if (faqList) {
+          var setFaqOpen = function(item, open) {
+            item.classList.toggle('is-open', open);
+            item.querySelector('.faq-question').setAttribute('aria-expanded', open ? 'true' : 'false');
+          };
+          faqList.classList.add('faq-js');
+          faqList.querySelectorAll('.faq-question').forEach(function(btn) {
+            btn.addEventListener('click', function() {
+              var item = btn.closest('.faq-item');
+              var wasOpen = item.classList.contains('is-open');
+              faqList.querySelectorAll('.faq-item.is-open').forEach(function(other) { setFaqOpen(other, false); });
+              setFaqOpen(item, !wasOpen);
+            });
+          });
+          var firstFaq = faqList.querySelector('.faq-item');
+          if (firstFaq) setFaqOpen(firstFaq, true);
         }
       } catch(e) {}
 
