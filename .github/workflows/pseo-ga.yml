@@ -1,0 +1,47 @@
+# Adds the Google Analytics tag to newly published PSEO pages that don't have it,
+# and commits them back so every deployed PSEO page is tracked.
+# Sitemap <lastmod> dates are unaffected (see scripts/add-ga-to-pseo-pages.sh).
+name: PSEO Google Analytics
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "pseo-pages/**.html"
+      - "scripts/add-ga-to-pseo-pages.sh"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: pseo-ga
+  cancel-in-progress: false
+
+jobs:
+  add-tag:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0 # full history, needed to keep each page's publish date
+
+      - name: Add GA tag to PSEO pages
+        run: bash scripts/add-ga-to-pseo-pages.sh
+
+      - name: Commit if changed
+        run: |
+          if git diff --quiet -- pseo-pages; then
+            echo "All PSEO pages already have the GA tag."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add pseo-pages/*.html
+          git commit -m "chore: add Google Analytics tag to PSEO pages"
+          # Retry in case another publish landed on main meanwhile.
+          for i in 1 2 3; do
+            git pull --rebase origin main && git push origin HEAD:main && exit 0
+            sleep 5
+          done
+          exit 1
