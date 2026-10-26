@@ -3,3 +3,4 @@ User-agent: *
 Allow: /
 
 Sitemap: https://lpwtpl.com/sitemap.xml
+Sitemap: https://lpwtpl.com/pseo-sitemap.xml
