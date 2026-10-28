@@ -21,7 +21,9 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <!-- Load Google Fonts without blocking first render; display=swap keeps text visible meanwhile -->
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap"></noscript>
 
   <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-FPK1XSPR6M"></script>
@@ -1602,13 +1604,17 @@
       transform: translateY(-8px);
       opacity: 0;
       pointer-events: none;
-      transition: transform 0.28s ease, opacity 0.28s ease;
+      /* Hidden panel links must not be keyboard-focusable; visibility flips after the fade-out */
+      visibility: hidden;
+      transition: transform 0.28s ease, opacity 0.28s ease, visibility 0s linear 0.28s;
     }
 
     #nav.menu-open .nav-mobile-panel {
       transform: translateY(0);
       opacity: 1;
       pointer-events: auto;
+      visibility: visible;
+      transition-delay: 0s;
     }
 
     #nav .nav-mobile-links {
@@ -1698,7 +1704,7 @@
   </style>
 
   <div class="nav-inner">
-    <img class="nav-wordmark" src="assets\leapworth-logo.jpg" alt="Leapworth Logo" width="160" height="32" />
+    <img class="nav-wordmark" src="assets/leapworth-logo-320.jpg" alt="Leapworth Logo" width="160" height="32" />
     <!-- <a class="nav-wordmark" href="#">Leap<span>Worth</span></a> -->
 
     <div class="nav-links-wrap">
@@ -1723,7 +1729,7 @@
     </button>
   </div>
 
-  <div class="nav-mobile-panel" id="nav-mobile-panel" aria-hidden="true">
+  <div class="nav-mobile-panel" id="nav-mobile-panel" aria-hidden="true" inert>
     <ul class="nav-mobile-links">
       <li><a href="#the-packaging-challenge">Challenges</a></li>
       <li><a href="#vffs-configuration">VFFS Configuration</a></li>
@@ -1763,15 +1769,21 @@
             const isOpen = nav.classList.toggle('menu-open');
             hamburger.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
             mobilePanel.setAttribute('aria-hidden', isOpen ? 'false' : 'true');
+            mobilePanel.inert = !isOpen;
             document.body.style.overflow = isOpen ? 'hidden' : '';
           });
 
           // Close on mobile link click
           mobilePanel.querySelectorAll('a').forEach(function (link) {
             link.addEventListener('click', function () {
+              // Don't leave keyboard focus on a link that is about to be hidden
+              if (mobilePanel.contains(document.activeElement)) {
+                hamburger.focus({ preventScroll: true });
+              }
               nav.classList.remove('menu-open');
               hamburger.setAttribute('aria-expanded', 'false');
               mobilePanel.setAttribute('aria-hidden', 'true');
+              mobilePanel.inert = true;
               document.body.style.overflow = '';
             });
           });
@@ -1904,6 +1916,8 @@
           <div class="split-image-col reveal">
             <img
               src="assets/production-challenge.webp"
+              srcset="assets/production-challenge-640.webp 640w, assets/production-challenge.webp 1024w"
+              sizes="(max-width: 860px) calc(100vw - 3rem), 544px"
               alt="Technician inspecting packaging machine seal area on a manufacturing production floor"
               loading="lazy"
             >
@@ -1975,6 +1989,8 @@
           <div class="statement-band-image reveal reveal-delay-2">
             <img
               src="assets/Right-VFFS-Configuration-Matters.webp"
+              srcset="assets/Right-VFFS-Configuration-Matters-640.webp 640w, assets/Right-VFFS-Configuration-Matters-1100.webp 1100w, assets/Right-VFFS-Configuration-Matters.webp 1672w"
+              sizes="(max-width: 860px) calc(100vw - 3rem), 536px"
               alt="Packaging engineer reviewing application specifications and product samples at a technical workbench"
               loading="lazy"
             >
@@ -3140,7 +3156,8 @@
       align-items: center;
       gap: 0.5rem;
       padding: 0.75rem 1.4rem;
-      background: var(--ft-accent);
+      /* Deeper brand orange so white text meets WCAG AA (4.84:1) */
+      background: #b4580c;
       color: #ffffff;
       font-size: 0.875rem;
       font-weight: 600;
@@ -3158,7 +3175,8 @@
 
     #footer .footer-cta-link:hover,
     #footer .footer-cta-link:focus-visible {
-      background: var(--ft-accent-2);
+      /* Deeper brand blue so white text meets WCAG AA (4.87:1) */
+      background: #0077b6;
       box-shadow: 0 8px 22px rgba(0,147,221,0.3);
       transform: translateY(-2px);
     }
@@ -3241,7 +3259,7 @@
   <div class="footer-inner">
     <div class="footer-top">
       <div class="footer-brand">
-        <img src="assets\Leapworth_Logo.png" alt="Leapworth Technologies Pvt. Ltd. logo" width="160" height="60">
+        <img src="assets/Leapworth_Logo-320.png" alt="Leapworth Technologies Pvt. Ltd. logo" width="160" height="60" loading="lazy" decoding="async">
         <!-- <a class="footer-wordmark" href="#">Leap<span>Worth</span></a> -->
         <p class="footer-tagline">Where Precision Meets Performance. Advanced Packaging Machinery &amp; Automation.</p>
         <a class="footer-contact-item" href="mailto:Uddhav@lpwtpl.com">
