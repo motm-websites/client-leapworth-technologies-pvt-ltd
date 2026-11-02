@@ -1,0 +1,375 @@
+<footer id="footer">
+  <style>
+    #footer {
+      --ft-bg: #f3f6f9;
+      --ft-surface: #ffffff;
+      --ft-border: rgba(20,32,48,0.10);
+      --ft-text: #4a5565;
+      --ft-muted: #66707e;
+      --ft-heading: #1a2230;
+      --ft-accent: var(--brand-accent, #e67817);
+      --ft-accent-2: var(--brand-accent-2, #0093dd);
+      position: relative;
+      font-family: var(--font-body, 'Inter', system-ui, sans-serif);
+      background:
+        radial-gradient(900px 320px at 0% 0%, rgba(230,120,23,0.05), transparent 60%),
+        radial-gradient(900px 320px at 100% 100%, rgba(0,147,221,0.05), transparent 60%),
+        var(--ft-bg);
+      color: var(--ft-text);
+      padding: 4.5rem 2rem 2rem;
+      overflow: hidden;
+    }
+
+    #footer *,
+    #footer *::before,
+    #footer *::after {
+      box-sizing: border-box;
+    }
+
+    #footer .footer-accent-bar {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 3px;
+      background: linear-gradient(90deg, var(--ft-accent) 0%, var(--ft-accent-2) 100%);
+    }
+
+    #footer .footer-inner {
+      position: relative;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    #footer .footer-top {
+      display: grid;
+      grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr) minmax(0, 1fr);
+      gap: 3.5rem;
+      padding-bottom: 3rem;
+      border-bottom: 1px solid var(--ft-border);
+    }
+
+    #footer .footer-brand > img {
+      display: block;
+      width: 180px;
+      height: auto;
+      margin: -0.5rem 0 1.25rem -0.4rem;
+    }
+
+    #footer .footer-wordmark {
+      font-family: var(--font-display, 'Manrope', system-ui, sans-serif);
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--ft-heading);
+      text-decoration: none;
+      letter-spacing: -0.02em;
+      display: inline-block;
+      margin-bottom: 0.9rem;
+    }
+
+    #footer .footer-wordmark span {
+      color: var(--ft-accent);
+    }
+
+    #footer .footer-tagline {
+      font-size: 0.95rem;
+      line-height: 1.7;
+      color: var(--ft-text);
+      max-width: 34ch;
+      margin: 0 0 1.5rem;
+    }
+
+    #footer .footer-contact-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      padding: 0.6rem 1rem;
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--ft-heading);
+      background: var(--ft-surface);
+      border: 1px solid var(--ft-border);
+      border-radius: 999px;
+      text-decoration: none;
+      word-break: break-all;
+      transition: color 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+    }
+
+    #footer a.footer-contact-item:hover,
+    #footer a.footer-contact-item:focus-visible {
+      color: var(--ft-accent);
+      border-color: rgba(230,120,23,0.45);
+      background: rgba(230,120,23,0.08);
+    }
+
+    #footer .footer-contact-icon {
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+      color: var(--ft-accent);
+    }
+
+    #footer .footer-col-label {
+      position: relative;
+      font-family: var(--font-display, 'Manrope', system-ui, sans-serif);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--ft-heading);
+      margin: 0.35rem 0 1.4rem;
+      padding-bottom: 0.75rem;
+    }
+
+    #footer .footer-col-label::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 28px;
+      height: 2px;
+      border-radius: 2px;
+      background: linear-gradient(90deg, var(--ft-accent), var(--ft-accent-2));
+    }
+
+    #footer .footer-nav-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+    }
+
+    #footer .footer-nav-list a {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.35rem 0;
+      font-size: 0.92rem;
+      color: var(--ft-text);
+      text-decoration: none;
+      transition: color 0.2s ease, transform 0.2s ease;
+    }
+
+    #footer .footer-nav-list a::before {
+      content: "";
+      width: 0;
+      height: 2px;
+      margin-right: 0;
+      background: var(--ft-accent);
+      border-radius: 2px;
+      transition: width 0.2s ease, margin-right 0.2s ease;
+    }
+
+    #footer .footer-nav-list a:hover,
+    #footer .footer-nav-list a:focus-visible {
+      color: var(--ft-heading);
+    }
+
+    #footer .footer-nav-list a:hover::before,
+    #footer .footer-nav-list a:focus-visible::before {
+      width: 10px;
+      margin-right: 0.5rem;
+    }
+
+    #footer a:focus-visible {
+      outline: 2px solid var(--ft-accent-2);
+      outline-offset: 3px;
+      border-radius: 4px;
+    }
+
+    #footer .footer-capabilities {
+      margin: 0;
+      padding: 1.5rem 0;
+      font-size: 0.8rem;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      line-height: 1.7;
+      color: var(--ft-muted);
+      text-align: center;
+      border-bottom: 1px solid var(--ft-border);
+    }
+
+    #footer .footer-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 1.75rem;
+      gap: 1rem 2rem;
+      flex-wrap: wrap;
+    }
+
+    #footer .footer-legal {
+      margin: 0;
+      font-size: 0.82rem;
+      color: var(--ft-muted);
+      line-height: 1.5;
+    }
+
+    #footer .footer-cta-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.75rem 1.4rem;
+      /* Deeper brand orange so white text meets WCAG AA (4.84:1) */
+      background: #b4580c;
+      color: #ffffff;
+      font-size: 0.875rem;
+      font-weight: 600;
+      text-decoration: none;
+      border-radius: 8px;
+      letter-spacing: 0.01em;
+      box-shadow: 0 8px 22px rgba(230,120,23,0.28);
+      transition: background 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+      white-space: nowrap;
+    }
+
+    #footer .footer-cta-link svg {
+      transition: transform 0.2s ease;
+    }
+
+    #footer .footer-cta-link:hover,
+    #footer .footer-cta-link:focus-visible {
+      /* Deeper brand blue so white text meets WCAG AA (4.87:1) */
+      background: #0077b6;
+      box-shadow: 0 8px 22px rgba(0,147,221,0.3);
+      transform: translateY(-2px);
+    }
+
+    #footer .footer-cta-link:hover svg {
+      transform: translateX(3px);
+    }
+
+    @media (max-width: 900px) {
+      #footer {
+        padding: 3.75rem 1.75rem 2rem;
+      }
+
+      #footer .footer-top {
+        grid-template-columns: 1fr 1fr;
+        gap: 2.5rem 2rem;
+      }
+
+      #footer .footer-brand {
+        grid-column: 1 / -1;
+      }
+    }
+
+    @media (max-width: 560px) {
+      #footer {
+        padding: 3.25rem 1rem 1.75rem;
+      }
+
+      #footer .footer-top {
+        grid-template-columns: 1fr 1fr;
+        gap: 2.25rem 1.25rem;
+        padding-bottom: 2.25rem;
+      }
+
+      #footer .footer-brand > img {
+        width: 160px;
+      }
+
+      #footer .footer-tagline {
+        font-size: 0.9rem;
+      }
+
+      #footer .footer-capabilities {
+        text-align: left;
+      }
+
+      #footer .footer-bottom {
+        flex-direction: column-reverse;
+        align-items: stretch;
+        gap: 1.25rem;
+      }
+
+      #footer .footer-cta-link {
+        justify-content: center;
+        white-space: normal;
+        text-align: center;
+      }
+
+      #footer .footer-legal {
+        text-align: center;
+      }
+    }
+
+    @media (max-width: 360px) {
+      #footer .footer-top {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      #footer *,
+      #footer *::before {
+        transition: none !important;
+      }
+    }
+  </style>
+
+  <div class="footer-accent-bar" aria-hidden="true"></div>
+
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <img src="assets/Leapworth_Logo-320.png" alt="Leapworth Technologies Pvt. Ltd. logo" width="160" height="60" loading="lazy" decoding="async">
+        <!-- <a class="footer-wordmark" href="#">Leap<span>Worth</span></a> -->
+        <p class="footer-tagline">Where Precision Meets Performance. Advanced Packaging Machinery &amp; Automation.</p>
+        <a class="footer-contact-item" href="mailto:Uddhav@lpwtpl.com">
+          <svg class="footer-contact-icon" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <rect x="1" y="3" width="14" height="10" rx="1.5" stroke="currentColor" stroke-width="1.4"/>
+            <path d="M1.5 4L8 9.5L14.5 4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+          </svg>
+          Uddhav@lpwtpl.com
+        </a>
+      </div>
+
+      <div class="footer-col">
+        <p class="footer-col-label">Solutions</p>
+        <ul class="footer-nav-list">
+          <li><a href="#vffs-configuration">VFFS Configuration</a></li>
+          <li><a href="#packaging-platforms">Packaging Platforms</a></li>
+          <li><a href="#applications">Applications</a></li>
+          <li><a href="#machine-selection">Machine Selection</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <p class="footer-col-label">Company</p>
+        <ul class="footer-nav-list">
+          <li><a href="#engineering">Engineering</a></li>
+          <li><a href="#our-process">Our Process</a></li>
+          <li><a href="#existing-machine">Existing Packaging Lines</a></li>
+          <li><a href="#buying-factors">5 Factors</a></li>
+          <li><a href="#faq">FAQ</a></li>
+          <li><a href="#contact-enquiry">Request a Quote</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <p class="footer-capabilities">Application Engineering | VFFS Packaging | Filling Integration | Automation | Technical Support</p>
+
+    <div class="footer-bottom">
+      <p class="footer-legal">
+        &copy; <span id="footer-year"></span> Leapworth Technologies Pvt. Ltd. All rights reserved.
+      </p>
+      <a class="footer-cta-link" href="#contact-enquiry">
+        <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true">
+          <path d="M1 6h10M7 2l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        Get My Packaging Solution
+      </a>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      try {
+        var yearEl = document.getElementById('footer-year');
+        if (yearEl) yearEl.textContent = new Date().getFullYear();
+      } catch (e) {}
+    })();
+  </script>
+</footer>
