@@ -1,5 +1,5 @@
-# Regenerates pseo-sitemap.xml whenever PSEO pages change on main,
-# and commits it back so the deployed site always has an up-to-date sitemap.
+# Regenerates pseo-sitemap.xml and the guide list in llms.txt whenever PSEO pages
+# change on main, and commits them back so the deployed site always lists every page.
 name: PSEO sitemap
 
 on:
@@ -8,6 +8,7 @@ on:
     paths:
       - "pseo-pages/**"
       - "scripts/generate-pseo-sitemap.sh"
+      - "scripts/generate-llms-txt.sh"
   workflow_dispatch:
 
 permissions:
@@ -28,16 +29,19 @@ jobs:
       - name: Generate pseo-sitemap.xml
         run: bash scripts/generate-pseo-sitemap.sh
 
+      - name: Update guide list in llms.txt
+        run: bash scripts/generate-llms-txt.sh
+
       - name: Commit if changed
         run: |
-          if git diff --quiet -- pseo-sitemap.xml && [ -z "$(git ls-files --others --exclude-standard pseo-sitemap.xml)" ]; then
-            echo "pseo-sitemap.xml is already up to date."
+          if git diff --quiet -- pseo-sitemap.xml llms.txt && [ -z "$(git ls-files --others --exclude-standard pseo-sitemap.xml)" ]; then
+            echo "pseo-sitemap.xml and llms.txt are already up to date."
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add pseo-sitemap.xml
-          git commit -m "chore: regenerate pseo-sitemap.xml"
+          git add pseo-sitemap.xml llms.txt
+          git commit -m "chore: regenerate pseo-sitemap.xml and llms.txt"
           # Retry in case another publish landed on main meanwhile.
           for i in 1 2 3; do
             git pull --rebase origin main && git push origin HEAD:main && exit 0

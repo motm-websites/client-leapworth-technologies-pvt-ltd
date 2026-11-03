@@ -1,36 +1,78 @@
 # Leapworth Technologies Pvt. Ltd.
 
-> Leapworth Technologies manufactures VFFS (vertical form fill seal) packaging machines and packaging automation for food, pharma and nutraceutical applications, with application-led engineering, filling-system integration and after-sales support.
+> Leapworth Technologies Pvt. Ltd. is an ISO 9001:2015 certified manufacturer of VFFS (vertical form fill seal) packaging machines, based in Pune, Maharashtra, India. It engineers packaging systems for food, pharmaceutical and nutraceutical applications, combining intermittent-motion, continuous-motion and multi-lane VFFS machines with product-specific filling integration, automation and after-sales support.
 
-Machine platforms include intermittent-motion VFFS models (VS-30, VS-50, VS-90) and the continuous-motion VS-CONTI-200. Contact: Uddhav@lpwtpl.com
+Leapworth takes an application-led approach: the machine, filling system, film, pouch format, sealing method and output are selected around the customer's product and production requirement, rather than from machine speed or price alone.
+
+## Company
+
+- Legal name: Leapworth Technologies Private Limited (Leapworth Technologies Pvt. Ltd.)
+- Website: https://lpwtpl.com/
+- Location: Pune, Maharashtra 411041, India
+- Email: Uddhav@lpwtpl.com
+- Enquiries: https://lpwtpl.com/#contact-enquiry
+- Certification: ISO 9001:2015 Quality Management System, certificate no. 0926Q638226, certified by Toris Management Pvt. Ltd. Certified 26 September 2026, valid until 25 September 2029. Scope: manufacturer of packaging machines VFFS (vertical form fill & seal), multi line machines, stick pack machines.
+- Services: application consultation, engineering support, machine commissioning, operator training, technical support and after-sales service.
+
+## Machine platforms
+
+Maximum speeds are machine specifications. Actual output depends on the product, pack and filling system.
+
+- VS-30 (entry-level intermittent-motion VFFS): servo-driven bag pulling; bag width 75-200 mm; up to 60 bags/min; filling range 20-500 g.
+- VS-50 (medium-speed intermittent VFFS): servo-driven horizontal sealing with optional gusseting; bag width 75-250 mm; up to 70 bags/min; filling range 50-1000 g.
+- VS-90 (medium-to-high-speed VFFS): servo-driven film unwinding, web-assist system and multi-filler synchronization; bag width 75-250 mm; up to 90 bags/min; filling range 50-1000 g.
+- VS-CONTI-200 (continuous-motion VFFS): intelligent motion controller with networked servo drives for high-output manufacturing; bag width 75-250 mm; up to 130 bags/min; filling range 50-1000 g.
+- Multi-Line (multi-lane packaging): multiple-lane configurations for 4-side-seal pouches; bag width 40-120 mm; bag length 40-150 mm; filling range 10-50 g.
+
+## Filling integration and options
+
+- Filling systems integrated with the VFFS machine: multihead weighers, auger fillers, volumetric fillers, servo-piston fillers and flowmeters, selected around the product, required accuracy, pack size and output.
+- Powders: controlled auger-based or application-specific dosing (e.g. spices, milk powder, nutritional products).
+- Granules and free-flowing products: volumetric, weighing or multihead weighing systems.
+- Snacks and confectionery: multihead combination weighing or other suitable weighing technologies.
+- Liquids and viscous products: servo-piston, flowmeter or other application-specific filling.
+- Options for suitable applications: nitrogen purging, dust extraction, gusseting, automation and controls.
+
+## Industries and applications
+
+- Food and FMCG: snack foods and cereals, confectionery and tea, nuts and dry fruits, spices and granulated products, health products.
+- Pharmaceutical: powder formulations, tablet and capsule packing, sachets and stick packs, medical supplies, nutraceuticals.
+- Specialty packaging: milk powder and nutritional products, herbal and protein powders, flour and starch, pet foods, sugar and sweeteners.
 
 ## Main site
 
 - [Leapworth Technologies home](https://lpwtpl.com/): VFFS packaging machines, configuration guidance, applications, machine selection, FAQ and enquiry form
+- [Machine platforms](https://lpwtpl.com/#packaging-platforms): VS-30, VS-50, VS-90, VS-CONTI-200 and Multi-Line specifications
+- [Applications](https://lpwtpl.com/#applications): industries and products served
+- [How a VFFS machine works](https://lpwtpl.com/#how-vffs-works): film feeding, pouch forming, dosing, sealing and cutting
+- [FAQ](https://lpwtpl.com/#faq): intermittent vs continuous motion, servo motion, filler integration, model selection, support
+- [Request a quote](https://lpwtpl.com/#contact-enquiry)
 
-## Guides
+## Guides and application pages
 
-- [How to Choose the Right VFFS Packaging Machine?](https://lpwtpl.com/pseo-pages/how-to-choose-the-right-vffs-packaging-machine.html)
-- [What Should You Check Before Buying a VFFS Packaging Machine?](https://lpwtpl.com/pseo-pages/vffs-packaging-machine-buying-guide.html)
-- [How Much Does a VFFS Packaging Machine Cost in India?](https://lpwtpl.com/pseo-pages/vffs-packaging-machine-cost-in-india.html)
-- [Premade Pouch vs VFFS Packaging: Which Is Right for Your Operation?](https://lpwtpl.com/pseo-pages/premade-pouch-vs-vffs-packaging.html)
-- [How to Improve Powder Filling Accuracy in Pouch Packaging?](https://lpwtpl.com/pseo-pages/how-to-improve-powder-filling-accuracy-in-pouch-packaging.html)
-- [How to Choose the Right Spice Powder VFFS Machine?](https://lpwtpl.com/pseo-pages/how-to-choose-the-right-spice-powder-vffs-machine.html)
-
-## Applications
-
-- [Automatic Powder Packaging Machine Options](https://lpwtpl.com/pseo-pages/automatic-powder-packaging-machine.html)
-- [Milk Powder Packaging Machine](https://lpwtpl.com/pseo-pages/milk-powder-packaging-machine.html)
-- [Nutraceutical Powder Packaging Machine](https://lpwtpl.com/pseo-pages/nutraceutical-powder-packaging-machine.html)
-- [VFFS Packaging Machine for Nutraceutical Powder](https://lpwtpl.com/pseo-pages/vffs-packaging-machine-for-nutraceutical-powder.html)
-- [Dry Fruit Packaging Machine Manufacturer in India](https://lpwtpl.com/pseo-pages/dry-fruit-packaging-machine-manufacturer-in-india.html)
-
-## Regional pages
-
-- [VFFS Packaging Machine Manufacturer in Pune](https://lpwtpl.com/pseo-pages/vffs-packaging-machine-manufacturer-in-pune.html)
-- [VFFS Packaging Solutions for Spice Powder Manufacturers in Navi Mumbai](https://lpwtpl.com/pseo-pages/vffs-packaging-solutions-for-spice-powder-manufacturers-in-navi-mumbai.html)
-- [Packaging Machine for Grain and Pulse Processors in Maharashtra](https://lpwtpl.com/pseo-pages/packaging-machine-for-grain-and-pulse-processors-in-maharashtra.html)
-- [Dry Fruit Packaging Machine in Tamil Nadu](https://lpwtpl.com/pseo-pages/dry-fruit-packaging-machine-in-tamil-nadu.html)
+- [Which Automatic Powder Packaging Machine Options Fit Your Manufacturing Line?](https://lpwtpl.com/pseo-pages/automatic-powder-packaging-machine.html): Compare automatic powder packaging machine options, auger filling, VFFS speeds and pouch needs for your manufacturing line.
+- [Dry Fruit Packaging Machine in Tamil Nadu](https://lpwtpl.com/pseo-pages/dry-fruit-packaging-machine-in-tamil-nadu.html): Explore dry fruit packaging machine in Tamil Nadu options, filling integration, pouch formats and VFFS selection for dry fruit manufacturers.
+- [Dry Fruit Packaging Machine Manufacturer in India](https://lpwtpl.com/pseo-pages/dry-fruit-packaging-machine-manufacturer-in-india.html): Choose a dry fruit packaging machine manufacturer in India with VFFS options, filling integration, pouch guidance and engineering support.
+- [Grain and Pulse Packaging Machines for Andhra Pradesh Manufacturers](https://lpwtpl.com/pseo-pages/grain-and-pulse-packaging-machine-in-andhra-pradesh.html): Compare grain and pulse packaging machine in Andhra Pradesh options, fillers, pouch formats, output needs and selection criteria for producers.
+- [How to Choose the Right Spice Powder VFFS Machine?](https://lpwtpl.com/pseo-pages/how-to-choose-the-right-spice-powder-vffs-machine.html): Learn how to choose the right spice powder VFFS machine by matching dosing, pouch format, output, hygiene, and validation needs.
+- [How to Choose the Right VFFS Packaging Machine?](https://lpwtpl.com/pseo-pages/how-to-choose-the-right-vffs-packaging-machine.html): Learn how to choose the right VFFS packaging machine by comparing product flow, bag style, speed, filling, integration, footprint, and total cost.
+- [How to Improve Powder Filling Accuracy in Pouch Packaging?](https://lpwtpl.com/pseo-pages/how-to-improve-powder-filling-accuracy-in-pouch-packaging.html): Learn How to Improve Powder Filling Accuracy in Pouch Packaging with calibration, flow control, checkweighing, dust control and maintenance.
+- [How Do You Choose the Right Milk Powder Packaging Machine?](https://lpwtpl.com/pseo-pages/milk-powder-packaging-machine.html): Learn how to choose a milk powder packaging machine by matching powder behavior, fill accuracy, pouch format, speed, and VFFS configuration.
+- [Nutraceutical Powder Packaging Machine Manufacturer in India](https://lpwtpl.com/pseo-pages/nutraceutical-powder-packaging-machine-manufacturer-in-india.html): Compare VFFS platforms, auger filling integration and pouch requirements when choosing a nutraceutical powder packaging machine manufacturer in India.
+- [How Do You Choose the Right Nutraceutical Powder Packaging Machine?](https://lpwtpl.com/pseo-pages/nutraceutical-powder-packaging-machine.html): Choose a nutraceutical powder packaging machine by assessing powder flow, dose accuracy, pouch format, speed, and validation needs.
+- [Packaging Machine for Grain and Pulse Processors in Maharashtra](https://lpwtpl.com/pseo-pages/packaging-machine-for-grain-and-pulse-processors-in-maharashtra.html): Compare VFFS configurations, fillers, speeds and pack sizes when choosing a packaging machine for grain and pulse processors in Maharashtra.
+- [What Packaging Machine ROI Factors Should Nutrition Powder Manufacturers Evaluate?](https://lpwtpl.com/pseo-pages/packaging-machine-roi-factors-for-nutrition-powder-manufacturers.html): Assess packaging machine ROI factors for nutrition powder manufacturers, from filling accuracy and uptime to labor, waste and lifecycle costs.
+- [How Do You Select a Pharmaceutical Granule Packaging Machine?](https://lpwtpl.com/pseo-pages/pharmaceutical-granule-packaging-machine.html): Learn how to select a pharmaceutical granule packaging machine based on flow, dosing accuracy, pouch format, output and validation needs.
+- [Premade Pouch vs VFFS Packaging: Which Is Right for Your Operation?](https://lpwtpl.com/pseo-pages/premade-pouch-vs-vffs-packaging.html): Compare Premade Pouch vs VFFS Packaging by cost drivers, flexibility, output and pouch options to choose the right production approach.
+- [Single-Lane vs Multi-Lane Sachet Packaging for Spice Powder](https://lpwtpl.com/pseo-pages/single-lane-vs-multi-lane-sachet-packaging-for-spice-powder.html): Compare single-lane vs multi-lane sachet packaging for spice powder by output, pack format, dosing, operating needs and growth plans.
+- [Snack Packaging Machine Manufacturer in Rajkot](https://lpwtpl.com/pseo-pages/snack-packaging-machine-manufacturer-in-rajkot.html): Snack packaging machine manufacturer in Rajkot for VFFS selection, snack pouch formats, filling integration, automation and application evaluation.
+- [Spice Powder Packaging Machine Manufacturer in India](https://lpwtpl.com/pseo-pages/spice-powder-packaging-machine-manufacturer-in-india.html): Compare VFFS options, filling integration and production criteria when choosing a spice powder packaging machine manufacturer in India.
+- [Should You Choose Intermittent or Continuous Motion for Nutraceutical Powder Packaging?](https://lpwtpl.com/pseo-pages/vffs-machine-for-nutraceutical-powder.html): Compare intermittent and continuous options for a VFFS machine for nutraceutical powder, including speed, filling, changeovers and selection criteria.
+- [What Should You Check Before Buying a VFFS Packaging Machine?](https://lpwtpl.com/pseo-pages/vffs-packaging-machine-buying-guide.html): This VFFS packaging machine buying guide explains how to assess product fit, filling, speed, controls, validation and supplier support before purchase.
+- [How Much Does a VFFS Packaging Machine Cost in India?](https://lpwtpl.com/pseo-pages/vffs-packaging-machine-cost-in-india.html): Understand VFFS packaging machine cost in india, the specifications that shape quotes, and how to choose the right configuration for output needs.
+- [VFFS Packaging Machine for Nutraceutical Powder](https://lpwtpl.com/pseo-pages/vffs-packaging-machine-for-nutraceutical-powder.html): Select a VFFS packaging machine for nutraceutical powder with guidance on auger dosing, dust control, hygiene, pouch formats and RFQ inputs.
+- [VFFS Packaging Machine Manufacturer in Pune](https://lpwtpl.com/pseo-pages/vffs-packaging-machine-manufacturer-in-pune.html): Compare VFFS Packaging Machine Manufacturer in Pune options by output, filler, pouch format and production needs with Leapworth Technologies.
+- [VFFS Packaging Solutions for Spice Powder Manufacturers in Navi Mumbai](https://lpwtpl.com/pseo-pages/vffs-packaging-solutions-for-spice-powder-manufacturers-in-navi-mumbai.html): Explore VFFS packaging solutions for spice powder manufacturers in Navi Mumbai, including filler selection, pouch formats, output planning and support.
 
 ## Optional
 
