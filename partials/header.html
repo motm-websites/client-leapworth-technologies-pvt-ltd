@@ -321,7 +321,8 @@
           }
         }
         window.addEventListener('scroll', onNavScroll, { passive: true });
-        onNavScroll();
+        // Run on the next frame: reading scrollY mid-parse forces a synchronous layout
+        requestAnimationFrame(onNavScroll);
 
         // Hamburger toggle
         const hamburger = nav.querySelector('.nav-hamburger');
