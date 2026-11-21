@@ -402,17 +402,17 @@
 
     <div class="nav-links-wrap">
       <ul class="nav-links">
-        <li><a href="#the-packaging-challenge">Challenges</a></li>
-        <li><a href="#vffs-configuration">VFFS Configuration</a></li>
-        <li><a href="#packaging-platforms">Platforms</a></li>
-        <li><a href="#applications">Applications</a></li>
-        <li><a href="#machine-selection">Machine Selection</a></li>
+        <li><a href="/#the-packaging-challenge">Challenges</a></li>
+        <li><a href="/#vffs-configuration">VFFS Configuration</a></li>
+        <li><a href="/#packaging-platforms">Platforms</a></li>
+        <li><a href="/#applications">Applications</a></li>
+        <li><a href="/#machine-selection">Machine Selection</a></li>
         <!-- <li><a href="#engineering">Engineering</a></li> -->
         <!-- <li><a href="#our-process">Process</a></li> -->
-        <li><a href="#buying-factors">5 Factors</a></li>
+        <li><a href="/#buying-factors">5 Factors</a></li>
         <!-- <li><a href="#faq">FAQ</a></li> -->
       </ul>
-      <a class="nav-cta" href="#contact-enquiry">Request a Quote</a>
+      <a class="nav-cta" href="/#contact-enquiry">Request a Quote</a>
     </div>
 
     <button class="nav-hamburger" aria-label="Open menu" aria-expanded="false" aria-controls="nav-mobile-panel">
@@ -424,17 +424,17 @@
 
   <div class="nav-mobile-panel" id="nav-mobile-panel" aria-hidden="true" inert>
     <ul class="nav-mobile-links">
-      <li><a href="#the-packaging-challenge">Challenges</a></li>
-      <li><a href="#vffs-configuration">VFFS Configuration</a></li>
-      <li><a href="#packaging-platforms">Platforms</a></li>
-      <li><a href="#applications">Applications</a></li>
-      <li><a href="#machine-selection">Machine Selection</a></li>
+      <li><a href="/#the-packaging-challenge">Challenges</a></li>
+      <li><a href="/#vffs-configuration">VFFS Configuration</a></li>
+      <li><a href="/#packaging-platforms">Platforms</a></li>
+      <li><a href="/#applications">Applications</a></li>
+      <li><a href="/#machine-selection">Machine Selection</a></li>
       <!-- <li><a href="#engineering">Engineering</a></li> -->
       <!-- <li><a href="#our-process">Process</a></li> -->
-      <li><a href="#buying-factors">5 Factors</a></li>
+      <li><a href="/#buying-factors">5 Factors</a></li>
       <!-- <li><a href="#faq">FAQ</a></li> -->
     </ul>
-    <a class="nav-mobile-cta" href="#contact-enquiry">Request a Quote</a>
+    <a class="nav-mobile-cta" href="/#contact-enquiry">Request a Quote</a>
   </div>
 
   <script>
@@ -484,9 +484,9 @@
         }
 
         // Smooth scroll for all anchor links
-        nav.querySelectorAll('a[href^="#"]').forEach(function (link) {
+        nav.querySelectorAll('a[href^="/#"]').forEach(function (link) {
           link.addEventListener('click', function (e) {
-            const target = document.querySelector(link.getAttribute('href'));
+            const target = document.querySelector(link.hash);
             if (target) {
               e.preventDefault();
               const navH = nav.offsetHeight || 68;
@@ -497,9 +497,9 @@
         });
 
         // Active section highlighting via IntersectionObserver
-        const allNavLinks = nav.querySelectorAll('a[href^="#"]');
+        const allNavLinks = nav.querySelectorAll('a[href^="/#"]');
         const sectionIds = Array.from(allNavLinks).map(function (a) {
-          return a.getAttribute('href').replace('#', '');
+          return a.hash.slice(1);
         }).filter(Boolean);
 
         const sectionEls = sectionIds.map(function (id) {
@@ -515,7 +515,7 @@
               }
             });
             allNavLinks.forEach(function (link) {
-              const href = link.getAttribute('href').replace('#', '');
+              const href = link.hash.slice(1);
               if (href === current) {
                 link.classList.add('is-active');
               } else {
@@ -1513,9 +1513,9 @@
 
       // ── SMOOTH ANCHOR SCROLL ───────────────────────────────────────
       try {
-        document.querySelectorAll('a[href^="#"]').forEach(function(anchor) {
+        document.querySelectorAll('a[href^="#"], a[href^="/#"]').forEach(function(anchor) {
           anchor.addEventListener('click', function(e) {
-            var target = document.querySelector(this.getAttribute('href'));
+            var target = this.hash && document.querySelector(this.hash);
             if (target) {
               e.preventDefault();
               target.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -2017,22 +2017,22 @@
       <div class="footer-col">
         <p class="footer-col-label">Solutions</p>
         <ul class="footer-nav-list">
-          <li><a href="#vffs-configuration">VFFS Configuration</a></li>
-          <li><a href="#packaging-platforms">Packaging Platforms</a></li>
-          <li><a href="#applications">Applications</a></li>
-          <li><a href="#machine-selection">Machine Selection</a></li>
+          <li><a href="/#vffs-configuration">VFFS Configuration</a></li>
+          <li><a href="/#packaging-platforms">Packaging Platforms</a></li>
+          <li><a href="/#applications">Applications</a></li>
+          <li><a href="/#machine-selection">Machine Selection</a></li>
         </ul>
       </div>
 
       <div class="footer-col">
         <p class="footer-col-label">Company</p>
         <ul class="footer-nav-list">
-          <li><a href="#engineering">Engineering</a></li>
-          <li><a href="#our-process">Our Process</a></li>
-          <li><a href="#existing-machine">Existing Packaging Lines</a></li>
-          <li><a href="#buying-factors">5 Factors</a></li>
-          <li><a href="#faq">FAQ</a></li>
-          <li><a href="#contact-enquiry">Request a Quote</a></li>
+          <li><a href="/#engineering">Engineering</a></li>
+          <li><a href="/#our-process">Our Process</a></li>
+          <li><a href="/#existing-machine">Existing Packaging Lines</a></li>
+          <li><a href="/#buying-factors">5 Factors</a></li>
+          <li><a href="/#faq">FAQ</a></li>
+          <li><a href="/#contact-enquiry">Request a Quote</a></li>
         </ul>
       </div>
     </div>
@@ -2043,7 +2043,7 @@
       <p class="footer-legal">
         &copy; <span id="footer-year"></span> Leapworth Technologies Pvt. Ltd. All rights reserved.
       </p>
-      <a class="footer-cta-link" href="#contact-enquiry">
+      <a class="footer-cta-link" href="/#contact-enquiry">
         <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true">
           <path d="M1 6h10M7 2l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
         </svg>

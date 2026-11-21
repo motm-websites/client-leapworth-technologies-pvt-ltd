@@ -271,17 +271,17 @@
 
     <div class="nav-links-wrap">
       <ul class="nav-links">
-        <li><a href="#the-packaging-challenge">Challenges</a></li>
-        <li><a href="#vffs-configuration">VFFS Configuration</a></li>
-        <li><a href="#packaging-platforms">Platforms</a></li>
-        <li><a href="#applications">Applications</a></li>
-        <li><a href="#machine-selection">Machine Selection</a></li>
+        <li><a href="/#the-packaging-challenge">Challenges</a></li>
+        <li><a href="/#vffs-configuration">VFFS Configuration</a></li>
+        <li><a href="/#packaging-platforms">Platforms</a></li>
+        <li><a href="/#applications">Applications</a></li>
+        <li><a href="/#machine-selection">Machine Selection</a></li>
         <!-- <li><a href="#engineering">Engineering</a></li> -->
         <!-- <li><a href="#our-process">Process</a></li> -->
-        <li><a href="#buying-factors">5 Factors</a></li>
+        <li><a href="/#buying-factors">5 Factors</a></li>
         <!-- <li><a href="#faq">FAQ</a></li> -->
       </ul>
-      <a class="nav-cta" href="#contact-enquiry">Request a Quote</a>
+      <a class="nav-cta" href="/#contact-enquiry">Request a Quote</a>
     </div>
 
     <button class="nav-hamburger" aria-label="Open menu" aria-expanded="false" aria-controls="nav-mobile-panel">
@@ -293,17 +293,17 @@
 
   <div class="nav-mobile-panel" id="nav-mobile-panel" aria-hidden="true" inert>
     <ul class="nav-mobile-links">
-      <li><a href="#the-packaging-challenge">Challenges</a></li>
-      <li><a href="#vffs-configuration">VFFS Configuration</a></li>
-      <li><a href="#packaging-platforms">Platforms</a></li>
-      <li><a href="#applications">Applications</a></li>
-      <li><a href="#machine-selection">Machine Selection</a></li>
+      <li><a href="/#the-packaging-challenge">Challenges</a></li>
+      <li><a href="/#vffs-configuration">VFFS Configuration</a></li>
+      <li><a href="/#packaging-platforms">Platforms</a></li>
+      <li><a href="/#applications">Applications</a></li>
+      <li><a href="/#machine-selection">Machine Selection</a></li>
       <!-- <li><a href="#engineering">Engineering</a></li> -->
       <!-- <li><a href="#our-process">Process</a></li> -->
-      <li><a href="#buying-factors">5 Factors</a></li>
+      <li><a href="/#buying-factors">5 Factors</a></li>
       <!-- <li><a href="#faq">FAQ</a></li> -->
     </ul>
-    <a class="nav-mobile-cta" href="#contact-enquiry">Request a Quote</a>
+    <a class="nav-mobile-cta" href="/#contact-enquiry">Request a Quote</a>
   </div>
 
   <script>
@@ -353,9 +353,9 @@
         }
 
         // Smooth scroll for all anchor links
-        nav.querySelectorAll('a[href^="#"]').forEach(function (link) {
+        nav.querySelectorAll('a[href^="/#"]').forEach(function (link) {
           link.addEventListener('click', function (e) {
-            const target = document.querySelector(link.getAttribute('href'));
+            const target = document.querySelector(link.hash);
             if (target) {
               e.preventDefault();
               const navH = nav.offsetHeight || 68;
@@ -366,9 +366,9 @@
         });
 
         // Active section highlighting via IntersectionObserver
-        const allNavLinks = nav.querySelectorAll('a[href^="#"]');
+        const allNavLinks = nav.querySelectorAll('a[href^="/#"]');
         const sectionIds = Array.from(allNavLinks).map(function (a) {
-          return a.getAttribute('href').replace('#', '');
+          return a.hash.slice(1);
         }).filter(Boolean);
 
         const sectionEls = sectionIds.map(function (id) {
@@ -384,7 +384,7 @@
               }
             });
             allNavLinks.forEach(function (link) {
-              const href = link.getAttribute('href').replace('#', '');
+              const href = link.hash.slice(1);
               if (href === current) {
                 link.classList.add('is-active');
               } else {
