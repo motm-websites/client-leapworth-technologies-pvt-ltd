@@ -1640,6 +1640,10 @@ oaiq("init",{
             msgEl.className = 'form-message success';
             msgEl.textContent = 'Thank you — your requirement has been received. Our application team will review it and contact you.';
             form.reset();
+            // OpenAI Pixel conversion: only on a server-confirmed lead; runs once per successful request
+            if (typeof window.oaiq === 'function') {
+              window.oaiq("measure", "lead_created", { type: "customer_action" });
+            }
           } else {
             var errMsg = (result.data && result.data.error) ? result.data.error : 'Something went wrong. Please try again or email us directly.';
             msgEl.className = 'form-message error';
