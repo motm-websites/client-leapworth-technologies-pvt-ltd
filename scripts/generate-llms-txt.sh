@@ -31,14 +31,20 @@ html_text() {
 
 list="$(mktemp)"
 count=0
+# The guides hub (scripts/build-guides-hub.js) comes first.
+if [ -f "$PAGES_DIR/index.html" ]; then
+  printf -- '- [VFFS & Packaging Machine Guides](%s): Every guide, grouped by topic.\n' "$DOMAIN/$PAGES_DIR/" >> "$list"
+fi
 shopt -s nullglob
 for file in "$PAGES_DIR"/*.html; do
   name="$(basename "$file")"
+  [ "$name" = "index.html" ] && continue
   if [ -f "$MANIFEST" ] && ! grep -qF "\"/$PAGES_DIR/$name\"" "$MANIFEST"; then continue; fi
   if ! grep -qi '<html' "$file" || ! grep -qi '<title>[^<]' "$file"; then continue; fi
   if grep -qiE '<meta[^>]+name="robots"[^>]+noindex' "$file"; then continue; fi
 
-  title="$(grep -o '<title>[^<]*</title>' "$file" | head -n 1 | sed -e 's/<title>//' -e 's#</title>##' | tr -d '\r' | html_text)"
+  title="$(grep -o '<title>[^<]*</title>' "$file" | head -n 1 | sed -e 's/<title>//' -e 's#</title>##' | tr -d '\r' | html_text \
+    | sed -E 's/[[:space:]]*\|[[:space:]]*(LPW Packaging Solutions|LPW)[[:space:]]*$//')"
   loc="$(grep -oiE '<link[^>]+rel="canonical"[^>]*>' "$file" | head -n 1 | sed -n 's/.*href="\([^"]*\)".*/\1/p' | tr -d '\r' || true)"
   [ -n "$loc" ] || loc="$DOMAIN/$PAGES_DIR/$name"
   desc="$(grep -oiE '<meta[^>]+name="description"[^>]*>' "$file" | head -n 1 | sed -n 's/.*content="\([^"]*\)".*/\1/p' | tr -d '\r' | html_text || true)"

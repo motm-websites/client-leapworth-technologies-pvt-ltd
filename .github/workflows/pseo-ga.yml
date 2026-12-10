@@ -1,58 +1,77 @@
-# Adds the Google Analytics tag and GEO/AEO metadata (Open Graph, Organization-linked
-# Article schema, breadcrumbs) to newly published PSEO pages that don't have them,
-# refreshes each page's Related Guides links, and commits them back so every
-# deployed PSEO page is tracked, described and linked from related pages.
-# Sitemap <lastmod> dates are unaffected (see the scripts below).
-name: PSEO Google Analytics
+# One ordered pipeline for published PSEO pages (replaces the separate pseo-sitemap.yml,
+# so the sitemap is always generated AFTER the steps that record dates and links):
+#   1. GA tag + dateModified for pages that lack them (an existing dateModified is never changed)
+#   2. GEO/AEO head metadata (Open Graph, Article/Breadcrumb JSON-LD)
+#   3. Related Guides links, incremental: a new page plus at most 3 existing pages change
+#   4. Guides hub pseo-pages/index.html (from index.json)
+#   5. pseo-sitemap.xml (<lastmod> = dateModified, else datePublished; never the git date)
+#   6. Guide list in llms.txt
+# Everything is committed back in one commit. Pushes made with GITHUB_TOKEN do not
+# trigger workflows, so the bot commit does not start this workflow again.
+name: PSEO publish pipeline
 
 on:
   push:
     branches: [main]
     paths:
-      - "pseo-pages/**.html"
+      - "pseo-pages/**"
       - "scripts/add-ga-to-pseo-pages.sh"
       - "scripts/add-seo-to-pseo-pages.sh"
       - "scripts/add-related-guides-to-pseo-pages.js"
-      - "pseo-pages/index.json"
+      - "scripts/build-guides-hub.js"
+      - "scripts/generate-pseo-sitemap.sh"
+      - "scripts/generate-llms-txt.sh"
+      - ".github/workflows/pseo-ga.yml"
   workflow_dispatch:
 
 permissions:
   contents: write
 
 concurrency:
-  group: pseo-ga
+  group: pseo-publish
   cancel-in-progress: false
 
 jobs:
-  add-tag:
+  publish:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-        with:
-          fetch-depth: 0 # full history, needed to keep each page's publish date
 
-      - name: Add GA tag to PSEO pages
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: 1. GA tag and dateModified
         run: bash scripts/add-ga-to-pseo-pages.sh
 
-      # Runs after the GA step, which records dateModified, so <lastmod> stays put.
-      - name: Add SEO metadata to PSEO pages
+      - name: 2. SEO metadata
         run: bash scripts/add-seo-to-pseo-pages.sh
 
-      # Also after the GA step, for the same reason. Rebuilds every page's Related
-      # Guides block, so new pages get links and relevant older pages link back.
-      - name: Add Related Guides links to PSEO pages
+      # A failure here must not stop the sitemap from being regenerated.
+      - name: 3. Related Guides links (incremental)
+        continue-on-error: true
         run: node scripts/add-related-guides-to-pseo-pages.js
+
+      - name: 4. Guides hub
+        continue-on-error: true
+        run: node scripts/build-guides-hub.js
+
+      - name: 5. pseo-sitemap.xml
+        run: bash scripts/generate-pseo-sitemap.sh
+
+      - name: 6. Guide list in llms.txt
+        run: bash scripts/generate-llms-txt.sh
 
       - name: Commit if changed
         run: |
-          if git diff --quiet -- pseo-pages; then
-            echo "All PSEO pages already have the GA tag, SEO metadata and Related Guides."
+          if git diff --quiet -- pseo-pages pseo-sitemap.xml llms.txt && [ -z "$(git ls-files --others --exclude-standard pseo-pages pseo-sitemap.xml)" ]; then
+            echo "PSEO pages, hub, sitemap and llms.txt are already up to date."
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add pseo-pages/*.html
-          git commit -m "chore: add GA tag, SEO metadata and related guides to PSEO pages"
+          git add pseo-pages/*.html pseo-sitemap.xml llms.txt
+          git commit -m "chore: PSEO pipeline - GA/dates, SEO metadata, related guides, hub, sitemap, llms.txt"
           # Retry in case another publish landed on main meanwhile.
           for i in 1 2 3; do
             git pull --rebase origin main && git push origin HEAD:main && exit 0

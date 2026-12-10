@@ -1,19 +1,29 @@
 #!/usr/bin/env node
-// Adds a "Related Guides" block (3-5 topic-relevant links) to every published PSEO page.
-// Run from anywhere: node scripts/add-related-guides-to-pseo-pages.js
+// Adds a "Related Guides" block (3-5 topic-relevant links) to published PSEO pages.
+//
+//   node scripts/add-related-guides-to-pseo-pages.js           incremental (default, used by the workflow)
+//   node scripts/add-related-guides-to-pseo-pages.js --full    rebuild every page's block
+//   node scripts/add-related-guides-to-pseo-pages.js --dry-run print the picks, write nothing
 //
 // Pages follow the same rules as scripts/generate-pseo-sitemap.sh: listed in
-// pseo-pages/index.json, a valid HTML page with a <title>, not "noindex".
+// pseo-pages/index.json, a valid HTML page with a <title>, not "noindex" (so the
+// forwarding pages of merged guides and the guides hub are never linked or edited).
 //
 // Relevance: shared topic tags (rules below) score their weight, shared distinctive
 // slug words score 1 each. Only pairs scoring >= MIN_SCORE are ever linked.
-// Each page links to its best MAX_BASE matches; then pages with fewer than 2
-// incoming links are added (up to MAX_LINKS) to relevant pages that do not link to
-// them yet. Pages that still lack relevant links are reported, never padded.
 //
-// Safe to run repeatedly: the block between the pseo-related markers is rebuilt,
-// files are written only when it changes, and nothing outside it is touched.
-// dateModified is not changed, so pseo-sitemap.xml <lastmod> stays the same.
+// Incremental mode (default) keeps existing blocks as they are, so publishing one new
+// page changes at most 1 + MAX_DONORS files:
+//   - pages without a block (new pages) get their best MAX_BASE matches;
+//   - each new page is then added to at most MAX_DONORS existing pages that find it
+//     relevant and still have room (< MAX_LINKS links);
+//   - a block that links to a page that is no longer published is rebuilt (this is the
+//     only case in which other existing pages change).
+// Full mode picks every page's best MAX_BASE matches, then gives pages with fewer than
+// MIN_INBOUND incoming links extra links from relevant pages (up to MAX_LINKS).
+//
+// Files are written only when their content changes, nothing outside the markers is
+// touched and dateModified is never changed, so pseo-sitemap.xml <lastmod> stays put.
 
 const fs = require("node:fs");
 const path = require("node:path");
@@ -28,7 +38,8 @@ const MIN_SCORE = 4; // one narrow topic, or a broad topic plus one more signal
 const MAX_BASE = 4;
 const MAX_LINKS = 5;
 const MIN_LINKS = 3;
-const MIN_INBOUND = 2;
+const MIN_INBOUND = 3;
+const MAX_DONORS = 3; // incremental mode: existing pages changed per new page
 
 // Topic tags, matched against "slug keyword title" (lowercase), with their weight.
 // Narrow topics (a product niche or one focused subject) weigh 4: sharing one is
@@ -38,25 +49,37 @@ const TOPICS = {
   dairy: [/milk/, 4],
   nutra: [/nutraceutical|nutrition/, 4],
   pharma: [/pharma/, 4],
-  snack: [/snack/, 4],
-  grain: [/grain|pulse|flour/, 4],
+  snack: [/snack|namkeen/, 4],
+  grain: [/grain|pulse|flour|rice/, 4],
   dryfruit: [/dry[- ]fruit/, 4],
   petfood: [/pet[- ]food/, 4],
-  vffsbasics: [/how does|working principle|hffs|^vffs packaging machines /, 4],
+  sugar: [/sugar/, 4],
+  tea: [/\btea\b/, 4],
+  liquid: [/liquid|viscous|paste|sauce/, 4],
+  piston: [/piston|flow ?meter/, 4],
+  motion: [/continuous|intermittent/, 4],
+  multilane: [/multi-?lane|multilane|sachet|stick pack/, 4],
+  sealing: [/\bseal(s|ing)?\b/, 4],
+  film: [/\bfilm\b|laminate/, 4],
+  vffsbasics: [/how does|working principle|what is a vffs|hffs|^vffs packaging machines /, 4],
   buyguide: [/^(how to choose|what to check before buying|[a-z ]*buying guide)/, 4], // slug only
-  pricing: [/price|cost|\broi\b|refurbished|budget/, 4],
-  operations: [/\boee\b|efficien|static|accuracy|seals? fail/, 4],
+  pricing: [/price|cost|\broi\b|refurbished|budget|cost of ownership/, 4],
+  operations: [/\boee\b|efficien|static|accuracy|seals? fail|sealing problems|troubleshoot/, 4],
   filling: [/filler|filling|weigher|dosing|auger/, 4],
   automation: [/automation|end of line|semi[- ]automatic|packaging line/, 4],
+  export: [/export/, 4],
   powder: [/powder|flour|auger/, 3],
-  food: [/\bfood\b|snack|dry[- ]fruit|grain|pulse|flour/, 3],
+  food: [/\bfood\b|snack|dry[- ]fruit|grain|pulse|flour|sugar|\btea\b/, 3],
   compare: [/\bvs\b|difference/, 3],
   buying: [/buying|choose|check before|\bbest\b|startup|small food|shortlist|select/, 3],
   pouch: [/pouch|sachet|side seal|premade/, 3],
   // Supplier pages only: not "how should manufacturers plan..." in a title.
   manufacturer: [/manufacturers? (in|and|&|for food)\b|supplier|exporter|^packaging machine manufacturer\b/, 3],
   maharashtra: [/pune|mumbai|maharashtra/, 3],
-  region: [/ahmedabad|rajkot|tamil nadu|andhra|gujarat/, 3],
+  bengal: [/kolkata|west bengal/, 3],
+  gujarat: [/gujarat|rajkot|ahmedabad|saurashtra/, 3],
+  south: [/tamil nadu|andhra/, 3],
+  region: [/kolkata|west bengal|ahmedabad|rajkot|gujarat|tamil nadu|andhra/, 3],
   india: [/manufacturers? in india|^packaging machine manufacturer\b/, 1],
 };
 // Generic words every page shares; they say nothing about the topic.
@@ -65,6 +88,7 @@ const STOP = new Set(
     "packaging packing package machine machines india indian manufacturer manufacturers supplier suppliers " +
     "vffs automatic solutions solution guide").split(" ")
 );
+const SUFFIX = /\s*\|\s*(LPW Packaging Solutions|LPW|Leapworth Technologies)\s*$/;
 
 const html = (s) =>
   s.replace(/&quot;/g, '"').replace(/&#0?39;/g, "'").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&amp;/g, "&");
@@ -75,7 +99,7 @@ function loadPages() {
   const keywords = new Map((manifest || []).map((e) => [e.path, e.keyword || ""]));
   const pages = [];
   for (const name of fs.readdirSync(path.join(ROOT, PAGES_DIR)).sort()) {
-    if (!name.endsWith(".html")) continue;
+    if (!name.endsWith(".html") || name === "index.html") continue;
     const url = `/${PAGES_DIR}/${name}`;
     if (manifest && !keywords.has(url)) continue; // draft / not published
     const file = path.join(ROOT, PAGES_DIR, name);
@@ -84,10 +108,14 @@ function loadPages() {
     if (!/<html/i.test(text) || !title) continue;
     if (/<meta[^>]+name="robots"[^>]+noindex/i.test(text)) continue;
     const slug = name.slice(0, -5);
-    const hay = `${slug.replace(/-/g, " ")} ${keywords.get(url) || ""} ${html(title)}`.toLowerCase();
+    const clean = html(title).replace(SUFFIX, "").trim();
+    const hay = `${slug.replace(/-/g, " ")} ${keywords.get(url) || ""} ${clean}`.toLowerCase();
+    const s = text.indexOf(START);
+    const existing = s === -1 ? null
+      : [...text.slice(s, text.indexOf(END, s)).matchAll(/href="([^"]+)"/g)].map((m) => m[1]);
     pages.push({
-      slug, url, file, text,
-      title: html(title).trim(),
+      slug, url, file, text, existing,
+      title: clean,
       topics: new Set(Object.keys(TOPICS).filter((t) => TOPICS[t][0].test(hay))),
       words: new Set(slug.split("-").filter((w) => !STOP.has(w))),
     });
@@ -102,7 +130,7 @@ function score(a, b) {
   return s;
 }
 
-function pickLinks(pages) {
+function rank(pages) {
   const scores = new Map();
   const ranked = new Map(); // slug -> relevant others, best first (ties: by slug)
   for (const a of pages) {
@@ -116,9 +144,11 @@ function pickLinks(pages) {
     list.sort((x, y) => scores.get(`${a.slug}|${y.slug}`) - scores.get(`${a.slug}|${x.slug}`) || (x.slug < y.slug ? -1 : 1));
     ranked.set(a.slug, list);
   }
-  const links = new Map(pages.map((p) => [p.slug, ranked.get(p.slug).slice(0, MAX_BASE)]));
+  return { scores, ranked };
+}
 
-  // Give under-linked pages incoming links from pages that find them relevant.
+function pickFull(pages, { scores, ranked }) {
+  const links = new Map(pages.map((p) => [p.slug, ranked.get(p.slug).slice(0, MAX_BASE)]));
   const inbound = (p) => pages.filter((q) => links.get(q.slug).includes(p)).length;
   for (const p of pages) {
     const donors = pages
@@ -129,7 +159,27 @@ function pickLinks(pages) {
       if (links.get(q.slug).length < MAX_LINKS) links.get(q.slug).push(p);
     }
   }
-  return { links, inbound };
+  return links;
+}
+
+function pickIncremental(pages, { scores, ranked }) {
+  const byUrl = new Map(pages.map((p) => [p.url, p]));
+  const links = new Map();
+  const fresh = [];
+  for (const p of pages) {
+    const kept = p.existing && p.existing.map((u) => byUrl.get(u));
+    if (kept && kept.length && kept.every(Boolean)) links.set(p.slug, kept);
+    else { links.set(p.slug, ranked.get(p.slug).slice(0, MAX_BASE)); if (!p.existing) fresh.push(p); }
+  }
+  // Each new page is linked from at most MAX_DONORS existing pages with room.
+  for (const p of fresh) {
+    const donors = pages
+      .filter((q) => q !== p && !fresh.includes(q) && ranked.get(q.slug).includes(p) && !links.get(q.slug).includes(p) && links.get(q.slug).length < MAX_LINKS)
+      .sort((x, y) => scores.get(`${y.slug}|${p.slug}`) - scores.get(`${x.slug}|${p.slug}`) || (x.slug < y.slug ? -1 : 1))
+      .slice(0, MAX_DONORS);
+    for (const q of donors) links.get(q.slug).push(p);
+  }
+  return links;
 }
 
 function block(targets, cr) {
@@ -163,9 +213,12 @@ function apply(page, targets) {
   return text.slice(0, lineStart) + block(targets, cr) + cr + "\n" + cr + "\n" + text.slice(lineStart);
 }
 
-const DRY = process.argv.includes("--dry-run"); // print the picks, write nothing
+const DRY = process.argv.includes("--dry-run");
+const FULL = process.argv.includes("--full");
 const pages = loadPages();
-const { links, inbound } = pickLinks(pages);
+const ranking = rank(pages);
+const links = FULL ? pickFull(pages, ranking) : pickIncremental(pages, ranking);
+const inbound = (p) => pages.filter((q) => links.get(q.slug).includes(p)).length;
 
 let updated = 0, added = 0;
 const report = [];
@@ -176,7 +229,7 @@ for (const p of pages) {
   assert.equal(new Set(targets).size, targets.length, `${p.slug} has duplicate links`);
   assert.ok(targets.length <= MAX_LINKS, `${p.slug} has ${targets.length} links`);
   if (targets.length < MIN_LINKS) report.push(`only ${targets.length} relevant outgoing link(s): ${p.slug}`);
-  if (inbound(p) < MIN_INBOUND) report.push(`only ${inbound(p)} relevant incoming link(s): ${p.slug}`);
+  if (inbound(p) < MIN_INBOUND - 1) report.push(`only ${inbound(p)} Related Guides link(s) in (plus the hub): ${p.slug}`);
   if (targets.length === 0) continue;
 
   const out = apply(p, targets);
@@ -194,4 +247,4 @@ for (const p of pages) {
   }
 }
 for (const line of report) console.warn(line);
-console.log(`Related Guides: ${pages.length} page(s), ${added} link(s) in total, ${updated} file(s) changed`);
+console.log(`Related Guides (${FULL ? "full" : "incremental"}): ${pages.length} page(s), ${added} link(s) in total, ${updated} file(s) changed`);

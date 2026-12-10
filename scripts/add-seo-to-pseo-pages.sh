@@ -33,6 +33,10 @@ json_text() {
 count=0
 shopt -s nullglob
 for file in pseo-pages/*.html; do
+  # The guides hub has its own head (scripts/build-guides-hub.js); forwarding pages of
+  # merged guides are noindex and must stay minimal.
+  [ "$(basename "$file")" = "index.html" ] && continue
+  if grep -qiE '<meta[^>]+name="robots"[^>]+noindex' "$file"; then continue; fi
   canon="$(grep -oiE '<link[^>]+rel="canonical"[^>]*>' "$file" | head -n 1 | sed -n 's/.*href="\([^"]*\)".*/\1/p' | tr -d '\r' || true)"
   title="$(grep -o '<title>[^<]*</title>' "$file" | head -n 1 | sed -e 's/<title>//' -e 's#</title>##' | tr -d '\r' || true)"
   desc="$(grep -oiE '<meta[^>]+name="description"[^>]*>' "$file" | head -n 1 | sed -n 's/.*content="\([^"]*\)".*/\1/p' | tr -d '\r' || true)"
