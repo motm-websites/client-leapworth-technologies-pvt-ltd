@@ -16,10 +16,10 @@ set -euo pipefail
 
 DOMAIN="${SITE_DOMAIN:-https://lpwtpl.com}"
 ORG_ID="$DOMAIN/#organization"
-ORG_NAME="Leapworth Technologies Pvt. Ltd."
+ORG_NAME="LPW Packaging Solutions"
 LOGO_URL="$DOMAIN/assets/leapworth-logo.jpg"
 OG_IMAGE="$DOMAIN/assets/Advanced-Packaging-Machinery-%26-Automation-Description.webp"
-OG_IMAGE_ALT="Leapworth VFFS packaging machine with Leapworth-branded pouches and sachets"
+OG_IMAGE_ALT="LPW VFFS packaging machine with branded pouches and sachets"
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$ROOT"
@@ -92,7 +92,7 @@ for file in pseo-pages/*.html; do
 
       if (!has_og && !og_done && tolower(line) ~ /<link[^>]+rel="canonical"/) {
         print "<meta property=\"og:type\" content=\"article\" />" cr
-        print "<meta property=\"og:site_name\" content=\"Leapworth Technologies\" />" cr
+        print "<meta property=\"og:site_name\" content=\"LPW Packaging Solutions\" />" cr
         print "<meta property=\"og:title\" content=\"" title "\" />" cr
         if (desc != "") print "<meta property=\"og:description\" content=\"" desc "\" />" cr
         print "<meta property=\"og:url\" content=\"" canon "\" />" cr

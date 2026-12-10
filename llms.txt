@@ -1,15 +1,16 @@
-# Leapworth Technologies Pvt. Ltd.
+# LPW Packaging Solutions
 
-> Leapworth Technologies Pvt. Ltd. is an ISO 9001:2015 certified manufacturer of VFFS (vertical form fill seal) packaging machines, based in Pune, Maharashtra, India. It engineers packaging systems for food, pharmaceutical and nutraceutical applications, combining intermittent-motion, continuous-motion and multi-lane VFFS machines with product-specific filling integration, automation and after-sales support.
+> LPW Packaging Solutions is a brand of Leapworth Technologies Pvt. Ltd. (https://leapworthtech.com/), an ISO 9001:2015 certified manufacturer of VFFS (vertical form fill seal) packaging machines in India. LPW configures packaging systems for food, spice, pharmaceutical and nutraceutical applications, combining intermittent-motion, continuous-motion and multi-lane VFFS machines with product-specific filling integration, automation and after-sales support.
 
-Leapworth takes an application-led approach: the machine, filling system, film, pouch format, sealing method and output are selected around the customer's product and production requirement, rather than from machine speed or price alone.
+LPW takes an application-led approach: the machine, filling system, film, pouch format, sealing method and output are selected around the customer's product and production requirement, rather than from machine speed or price alone.
 
 ## Company
 
-- Legal name: Leapworth Technologies Private Limited (Leapworth Technologies Pvt. Ltd.)
+- Brand: LPW Packaging Solutions (LPW)
+- Parent company: Leapworth Technologies Private Limited (Leapworth Technologies Pvt. Ltd.), https://leapworthtech.com/
 - Website: https://lpwtpl.com/
-- Location: Pune, Maharashtra 411041, India
 - Email: Uddhav@lpwtpl.com
+- Phone and WhatsApp: +91 91562 58527
 - Enquiries: https://lpwtpl.com/#contact-enquiry
 - Certification: ISO 9001:2015 Quality Management System, certificate no. 0926Q638226, certified by Toris Management Pvt. Ltd. Certified 26 September 2026, valid until 25 September 2029. Scope: manufacturer of packaging machines VFFS (vertical form fill & seal), multi line machines, stick pack machines.
 - Services: application consultation, engineering support, machine commissioning, operator training, technical support and after-sales service.
@@ -22,7 +23,7 @@ Maximum speeds are machine specifications. Actual output depends on the product,
 - VS-50 (medium-speed intermittent VFFS): servo-driven horizontal sealing with optional gusseting; bag width 75-250 mm; up to 70 bags/min; filling range 50-1000 g.
 - VS-90 (medium-to-high-speed VFFS): servo-driven film unwinding, web-assist system and multi-filler synchronization; bag width 75-250 mm; up to 90 bags/min; filling range 50-1000 g.
 - VS-CONTI-200 (continuous-motion VFFS): intelligent motion controller with networked servo drives for high-output manufacturing; bag width 75-250 mm; up to 130 bags/min; filling range 50-1000 g.
-- Multi-Line (multi-lane packaging): multiple-lane configurations for 4-side-seal pouches; bag width 40-120 mm; bag length 40-150 mm; filling range 10-50 g.
+- Multi-Line (multi-lane packaging): multiple-lane configurations for 4-side-seal pouches; bag width 40-100 mm; bag length 40-150 mm; filling range 10-50 g.
 
 ## Filling integration and options
 
@@ -41,7 +42,7 @@ Maximum speeds are machine specifications. Actual output depends on the product,
 
 ## Main site
 
-- [Leapworth Technologies home](https://lpwtpl.com/): VFFS packaging machines, configuration guidance, applications, machine selection, FAQ and enquiry form
+- [LPW Packaging Solutions home](https://lpwtpl.com/): VFFS packaging machines, configuration guidance, applications, machine selection, FAQ and enquiry form
 - [Machine platforms](https://lpwtpl.com/#packaging-platforms): VS-30, VS-50, VS-90, VS-CONTI-200 and Multi-Line specifications
 - [Applications](https://lpwtpl.com/#applications): industries and products served
 - [How a VFFS machine works](https://lpwtpl.com/#how-vffs-works): film feeding, pouch forming, dosing, sealing and cutting
