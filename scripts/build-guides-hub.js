@@ -68,7 +68,7 @@ function load() {
 
 function build(pages) {
   const tpl = pages[0].text.replace(/\r\n/g, "\n");
-  const mainStart = tpl.indexOf("<main");
+  const mainStart = tpl.indexOf("<main class=");
   const mainEnd = tpl.indexOf("</main>") + "</main>".length;
   let head = tpl.slice(0, tpl.indexOf("</head>"));
   const bodyStart = tpl.slice(tpl.indexOf("</head>"), mainStart);

@@ -331,6 +331,318 @@ a.pseo-floating-cta.pseo-floating-cta--right{left:auto !important;right:1.25rem 
 .pseo-hub .pseo-hub-list a{font-weight:600}
 .pseo-hub .pseo-hub-list p{margin:.2rem 0 0;font-size:.95rem;color:#4a5563}
 </style>
+</head>
+<body>
+<nav id="nav">
+  <style>
+    #nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 9000;
+      font-family: var(--font-body, 'Inter', system-ui, sans-serif);
+      background: var(--brand-bg, #ffffff);
+      border-bottom: 1px solid transparent;
+      transition: border-color 0.3s ease, box-shadow 0.3s ease, background 0.3s ease;
+    }
+
+    #nav.scrolled {
+      border-bottom-color: rgba(0,0,0,0.08);
+      box-shadow: 0 2px 20px rgba(0,0,0,0.06);
+      background: var(--brand-bg, #ffffff);
+    }
+
+    #nav .nav-inner {
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 0 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 68px;
+      gap: 1.5rem;
+    }
+
+    #nav .nav-wordmark {
+      font-family: var(--font-display, 'Manrope', system-ui, sans-serif);
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--brand-fg, #111111);
+      text-decoration: none;
+      letter-spacing: -0.02em;
+      white-space: nowrap;
+      flex-shrink: 0;
+      line-height: 1;
+    }
+
+    #nav .nav-wordmark span {
+      color: var(--brand-accent, #e67817);
+    }
+
+    #nav .nav-links-wrap {
+      display: flex;
+      align-items: center;
+      gap: 0;
+      flex: 1;
+      justify-content: flex-end;
+      overflow: hidden;
+    }
+
+    #nav .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 0;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    #nav .nav-links li {
+      position: relative;
+    }
+
+    #nav .nav-links a {
+      display: block;
+      padding: 0.4rem 0.7rem;
+      font-size: 0.78rem;
+      font-weight: 500;
+      color: var(--brand-fg, #111111);
+      text-decoration: none;
+      letter-spacing: 0.01em;
+      white-space: nowrap;
+      transition: color 0.2s ease;
+      opacity: 0.75;
+    }
+
+    #nav .nav-links a:hover {
+      color: var(--brand-accent, #e67817);
+      opacity: 1;
+    }
+
+    #nav .nav-links a.is-active {
+      color: var(--brand-accent, #e67817);
+      opacity: 1;
+    }
+
+    #nav .nav-cta {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.5rem 1.2rem;
+      background: var(--brand-accent, #e67817);
+      color: #ffffff;
+      font-family: var(--font-body, 'Inter', system-ui, sans-serif);
+      font-size: 0.8rem;
+      font-weight: 600;
+      text-decoration: none;
+      border-radius: 4px;
+      white-space: nowrap;
+      flex-shrink: 0;
+      letter-spacing: 0.02em;
+      transition: background 0.2s ease, transform 0.15s ease;
+      margin-left: 1rem;
+    }
+
+    #nav .nav-cta:hover {
+      background: var(--brand-accent-2, #0093dd);
+      transform: translateY(-1px);
+    }
+
+    #nav .nav-hamburger {
+      display: none;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      width: 40px;
+      height: 40px;
+      gap: 5px;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 0;
+      flex-shrink: 0;
+    }
+
+    #nav .nav-hamburger span {
+      display: block;
+      width: 22px;
+      height: 2px;
+      background: var(--brand-fg, #111111);
+      border-radius: 2px;
+      transition: transform 0.25s ease, opacity 0.25s ease;
+      transform-origin: center;
+    }
+
+    #nav.menu-open .nav-hamburger span:nth-child(1) {
+      transform: translateY(7px) rotate(45deg);
+    }
+
+    #nav.menu-open .nav-hamburger span:nth-child(2) {
+      opacity: 0;
+      transform: scaleX(0);
+    }
+
+    #nav.menu-open .nav-hamburger span:nth-child(3) {
+      transform: translateY(-7px) rotate(-45deg);
+    }
+
+    #nav .nav-mobile-panel {
+      display: none;
+      position: fixed;
+      top: 68px;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: var(--brand-bg, #ffffff);
+      overflow-y: auto;
+      padding: 1.5rem 2rem 3rem;
+      z-index: 8999;
+      transform: translateY(-8px);
+      opacity: 0;
+      pointer-events: none;
+      /* Hidden panel links must not be keyboard-focusable; visibility flips after the fade-out */
+      visibility: hidden;
+      transition: transform 0.28s ease, opacity 0.28s ease, visibility 0s linear 0.28s;
+    }
+
+    #nav.menu-open .nav-mobile-panel {
+      transform: translateY(0);
+      opacity: 1;
+      pointer-events: auto;
+      visibility: visible;
+      transition-delay: 0s;
+    }
+
+    #nav .nav-mobile-links {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+    }
+
+    #nav .nav-mobile-links li {
+      border-bottom: 1px solid rgba(0,0,0,0.06);
+    }
+
+    #nav .nav-mobile-links a {
+      display: block;
+      padding: 0.9rem 0;
+      font-size: 0.95rem;
+      font-weight: 500;
+      color: var(--brand-fg, #111111);
+      text-decoration: none;
+      transition: color 0.2s ease;
+      opacity: 0.8;
+    }
+
+    #nav .nav-mobile-links a:hover {
+      color: var(--brand-accent, #e67817);
+      opacity: 1;
+    }
+
+    #nav .nav-mobile-cta {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      padding: 0.85rem 1.2rem;
+      background: var(--brand-accent, #e67817);
+      color: #ffffff;
+      font-size: 0.9rem;
+      font-weight: 600;
+      text-decoration: none;
+      border-radius: 4px;
+      letter-spacing: 0.02em;
+      margin-top: 1.5rem;
+      transition: background 0.2s ease;
+    }
+
+    #nav .nav-mobile-cta:hover {
+      background: var(--brand-accent-2, #0093dd);
+    }
+
+    @media (max-width: 1200px) {
+      #nav .nav-links a {
+        padding: 0.4rem 0.5rem;
+        font-size: 0.73rem;
+      }
+    }
+
+    @media (max-width: 960px) {
+      #nav .nav-links-wrap {
+        display: none;
+      }
+
+      #nav .nav-cta {
+        display: none;
+      }
+
+      #nav .nav-hamburger {
+        display: flex;
+      }
+
+      #nav .nav-mobile-panel {
+        display: block;
+      }
+    }
+
+    @media (max-width: 480px) {
+      #nav .nav-inner {
+        padding: 0 1.25rem;
+      }
+
+      #nav .nav-wordmark {
+        font-size: 1rem;
+      }
+    }
+  </style>
+
+  <div class="nav-inner">
+    <a href="/" style="display:flex"><img class="nav-wordmark" src="assets/leapworth-logo-320.jpg" alt="Leapworth Logo" width="160" height="32"></a>
+    <!-- <a class="nav-wordmark" href="#">Leap<span>Worth</span></a> -->
+
+    <div class="nav-links-wrap">
+      <ul class="nav-links">
+        <li><a href="/#the-packaging-challenge">Challenges</a></li>
+        <li><a href="/#vffs-configuration">VFFS Configuration</a></li>
+        <li><a href="/#packaging-platforms">Platforms</a></li>
+        <li><a href="/#applications">Applications</a></li>
+        <li><a href="/#machine-selection">Machine Selection</a></li>
+        <!-- <li><a href="#engineering">Engineering</a></li> -->
+        <!-- <li><a href="#our-process">Process</a></li> -->
+        <li><a href="/#buying-factors">5 Factors</a></li>
+        <!-- <li><a href="#faq">FAQ</a></li> -->
+      </ul>
+      <a class="nav-cta" href="/#contact-enquiry">Request a Quote</a>
+    </div>
+
+    <button class="nav-hamburger" aria-label="Open menu" aria-expanded="false" aria-controls="nav-mobile-panel">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+  </div>
+
+  <div class="nav-mobile-panel" id="nav-mobile-panel" aria-hidden="true" inert="">
+    <ul class="nav-mobile-links">
+      <li><a href="/#the-packaging-challenge">Challenges</a></li>
+      <li><a href="/#vffs-configuration">VFFS Configuration</a></li>
+      <li><a href="/#packaging-platforms">Platforms</a></li>
+      <li><a href="/#applications">Applications</a></li>
+      <li><a href="/#machine-selection">Machine Selection</a></li>
+      <!-- <li><a href="#engineering">Engineering</a></li> -->
+      <!-- <li><a href="#our-process">Process</a></li> -->
+      <li><a href="/#buying-factors">5 Factors</a></li>
+      <!-- <li><a href="#faq">FAQ</a></li> -->
+    </ul>
+    <a class="nav-mobile-cta" href="/#contact-enquiry">Request a Quote</a>
+  </div>
+
+  
+</nav>
 <main class="pseo-generated-content prose pseo-hub">
   <div class="pseo-hero">
   <nav class="pseo-breadcrumb" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li aria-current="page">Guides</li></ol></nav>
