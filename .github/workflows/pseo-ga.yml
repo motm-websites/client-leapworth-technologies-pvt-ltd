@@ -1,7 +1,11 @@
 # One ordered pipeline for published PSEO pages (replaces the separate pseo-sitemap.yml,
 # so the sitemap is always generated AFTER the steps that record dates and links):
+#   0. Duplicate guard: a re-published forwarding slug, or a new page whose keyword
+#      matches an existing page, is removed from index.json (the existing page is kept)
 #   1. GA tag + dateModified for pages that lack them (an existing dateModified is never changed)
 #   2. GEO/AEO head metadata (Open Graph, Article/Breadcrumb JSON-LD)
+#   2b. Normalize pages to the current template (title suffix, breadcrumb, dates,
+#      CTA buttons, machine links, no address, one CTA and one conclusion). Idempotent.
 #   3. Related Guides links, incremental: a new page plus at most 3 existing pages change
 #   4. Guides hub pseo-pages/index.html (from index.json)
 #   5. pseo-sitemap.xml (<lastmod> = dateModified, else datePublished; never the git date)
@@ -15,6 +19,9 @@ on:
     branches: [main]
     paths:
       - "pseo-pages/**"
+      - "scripts/guard-pseo-duplicates.js"
+      - "scripts/normalize-pseo-pages.js"
+      - "scripts/pseo-forward-map.json"
       - "scripts/add-ga-to-pseo-pages.sh"
       - "scripts/add-seo-to-pseo-pages.sh"
       - "scripts/add-related-guides-to-pseo-pages.js"
@@ -36,16 +43,25 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0 # the guard restores forwarding pages from git history
 
       - uses: actions/setup-node@v4
         with:
           node-version: 20
+
+      - name: 0. Duplicate guard
+        run: node scripts/guard-pseo-duplicates.js
 
       - name: 1. GA tag and dateModified
         run: bash scripts/add-ga-to-pseo-pages.sh
 
       - name: 2. SEO metadata
         run: bash scripts/add-seo-to-pseo-pages.sh
+
+      - name: 2b. Normalize to the current page template
+        continue-on-error: true
+        run: node scripts/normalize-pseo-pages.js
 
       # A failure here must not stop the sitemap from being regenerated.
       - name: 3. Related Guides links (incremental)
@@ -70,8 +86,8 @@ jobs:
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add pseo-pages/*.html pseo-sitemap.xml llms.txt
-          git commit -m "chore: PSEO pipeline - GA/dates, SEO metadata, related guides, hub, sitemap, llms.txt"
+          git add pseo-pages/*.html pseo-pages/index.json pseo-sitemap.xml llms.txt
+          git commit -m "chore: PSEO pipeline - duplicate guard, GA/dates, SEO metadata, related guides, hub, sitemap, llms.txt"
           # Retry in case another publish landed on main meanwhile.
           for i in 1 2 3; do
             git pull --rebase origin main && git push origin HEAD:main && exit 0
