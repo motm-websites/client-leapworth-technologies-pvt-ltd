@@ -604,7 +604,9 @@
       d.querySelector('.lc-cta').addEventListener('click', close);
       // A click whose target is the dialog itself landed on the backdrop (the dialog has no padding).
       d.addEventListener('click', function (e) { if (e.target === d) close(); });
-      // Shown on every page view; pageshow also fires on Back/Forward restores from the bfcache.
+      // Not auto-opened on guide pages (/pseo-pages/): they already end with one CTA, and the popup duplicated it.
+      if (/^\/pseo-pages\//.test(location.pathname)) return;
+      // Shown on every other page view; pageshow also fires on Back/Forward restores from the bfcache.
       window.addEventListener('pageshow', function () { setTimeout(show, 2000); });
     })();
   </script>
