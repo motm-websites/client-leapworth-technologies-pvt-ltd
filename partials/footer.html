@@ -591,3 +591,25 @@
     })();
   </script>
 </dialog>
+
+<!-- Site-wide click tracking: GA4 events for WhatsApp and phone links on every page (delegated, so links added later are covered too). -->
+<script>
+  (function () {
+    window.dataLayer = window.dataLayer || [];
+    if (typeof window.gtag !== 'function') {
+      window.gtag = function () { window.dataLayer.push(arguments); };
+    }
+    document.addEventListener('click', function (e) {
+      var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+      if (!a) return;
+      var href = a.getAttribute('href') || '';
+      var name = null;
+      if (/^https?:\/\/(wa\.me|api\.whatsapp\.com)\//i.test(href)) name = 'whatsapp_click';
+      else if (/^tel:/i.test(href)) name = 'phone_click';
+      if (!name) return;
+      try {
+        window.gtag('event', name, { page_path: location.pathname, link_url: href });
+      } catch (err) {}
+    }, true);
+  })();
+</script>

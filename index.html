@@ -61,7 +61,7 @@
 
 oaiq("init",{
     pixelId:"H1kPzV1dgW3fJSyFWUYpKh",
-    debug:true
+    debug:false
 });
 </script>
 <!-- lpb-head:end -->
@@ -1474,6 +1474,11 @@ oaiq("init",{
                 <label for="cf-message">Your Packaging Challenge or Requirement <span aria-hidden="true" style="color:var(--brand-accent);">*</span></label>
                 <textarea id="cf-message" name="message" required placeholder="Describe your product, production environment, fill weights, machine features you're looking for..."></textarea>
               </div>
+              <!-- Honeypot: hidden from people, often filled by spam bots. A filled value means the enquiry is not sent. -->
+              <div aria-hidden="true" style="position:absolute;left:-10000px;top:auto;width:1px;height:1px;overflow:hidden;">
+                <label for="cf-website">Website</label>
+                <input type="text" id="cf-website" name="website" tabindex="-1" autocomplete="off">
+              </div>
               <button type="submit" class="btn btn-primary form-submit-btn">Get My Packaging Solution</button>
               <p class="form-note">✓ Free consultation • No obligation • Our engineering team will contact you within 24 hours with tailored recommendations</p>
               <div id="form-message" class="form-message" role="alert" aria-live="polite"></div>
@@ -1609,6 +1614,17 @@ oaiq("init",{
           return d[0] + ': ' + d[1];
         }).join('\n');
 
+        var SUCCESS_TEXT = 'Thank you — your requirement has been received. Our application team will review it and contact you.';
+
+        // Honeypot filled: treat as spam. Show the normal success message but send nothing.
+        var honeypot = document.getElementById('cf-website');
+        if (honeypot && honeypot.value) {
+          msgEl.className = 'form-message success';
+          msgEl.textContent = SUCCESS_TEXT;
+          form.reset();
+          return;
+        }
+
         var submitBtn = form.querySelector('button[type="submit"]');
         if (submitBtn) {
           submitBtn.disabled = true;
@@ -1618,8 +1634,13 @@ oaiq("init",{
         msgEl.className = 'form-message';
         msgEl.textContent = '';
 
+        // Give up after 15 seconds; the catch below then shows the email fallback message.
+        var controller = typeof AbortController === 'function' ? new AbortController() : null;
+        var timeoutId = controller ? setTimeout(function () { controller.abort(); }, 15000) : null;
+
         fetch('https://studio.forgegrowth.agency/api/leads', {
           method: 'POST',
+          signal: controller ? controller.signal : undefined,
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({
             projectId: PROJECT_ID,
@@ -1638,12 +1659,18 @@ oaiq("init",{
         .then(function(result) {
           if (result.ok) {
             msgEl.className = 'form-message success';
-            msgEl.textContent = 'Thank you — your requirement has been received. Our application team will review it and contact you.';
+            msgEl.textContent = SUCCESS_TEXT;
             form.reset();
             // OpenAI Pixel conversion: only on a server-confirmed lead; runs once per successful request
             if (typeof window.oaiq === 'function') {
               window.oaiq("measure", "lead_created", { type: "customer_action" });
             }
+            // GA4 conversion. gtag.js loads deferred, so queue through dataLayer if gtag is not defined yet.
+            window.dataLayer = window.dataLayer || [];
+            if (typeof window.gtag !== 'function') {
+              window.gtag = function () { window.dataLayer.push(arguments); };
+            }
+            window.gtag('event', 'generate_lead', { form_id: 'contact_enquiry', page_path: location.pathname });
           } else {
             var errMsg = (result.data && result.data.error) ? result.data.error : 'Something went wrong. Please try again or email us directly.';
             msgEl.className = 'form-message error';
@@ -1655,6 +1682,7 @@ oaiq("init",{
           msgEl.textContent = 'Unable to send. Please email us directly at Uddhav@lpwtpl.com.';
         })
         .finally(function() {
+          if (timeoutId) clearTimeout(timeoutId);
           if (submitBtn) {
             submitBtn.disabled = false;
             submitBtn.textContent = 'Get My Packaging Solution';
