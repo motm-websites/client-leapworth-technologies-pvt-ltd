@@ -1,0 +1,88 @@
+# PSEO tool rules for lpwtpl.com
+
+Rules for anyone (person or tool) publishing guide pages to `pseo-pages/`.
+This file is internal. `deploy/caddy-seo.conf` returns 404 for `/docs/*` once the
+server applies that config.
+
+## 1. Never overwrite, never bulk re-publish
+
+- Never bulk re-publish the guides. Never regenerate or overwrite an existing page.
+  Existing pages have been edited by hand (merged intents, internal links, dates).
+  A re-publish would undo that work.
+- To improve an existing page, edit it in place. Do not publish it again.
+
+## 2. Check `pseo-pages/index.json` first
+
+Before writing a new page, check the manifest:
+
+- **Same or near-same keyword already listed:** do not publish. Improve the existing page instead.
+- **Slug in `scripts/pseo-forward-map.json`:** do not publish. These 16 slugs were merged
+  into another guide and now only forward to it.
+
+The publish pipeline enforces this (`scripts/guard-pseo-duplicates.js`). A duplicate is
+removed from `index.json` and the sitemap, and a warning names both pages. The existing
+page is not changed.
+
+## 3. Pace and topics
+
+- Publish at most **1–2 pages a day**.
+- Pick topics with **Indian buyer intent**: a machine for a product, a price in India,
+  choosing or buying, a comparison a buyer makes, or a city or state.
+- Do **not** publish global informational topics, such as HFFS, end-of-line packaging
+  or OEE theory, unless the client confirms they want them.
+
+## 4. City and state pages
+
+- Write "VFFS packaging machine **supplier for** <place>", not "manufacturer in <place>".
+  The only exception is a place where the client is actually based.
+- Each page needs a regional section: the industries and products typical of that place.
+- Each page needs a **delivery, installation and service** section. Do not invent lead
+  times, distances, service engineers or local offices. Leave a
+  `<!-- TODO-CLIENT: ... -->` comment where a client fact is needed.
+
+## 5. Brand and contact
+
+- Every title ends with **"| LPW Packaging Solutions"**. Use "| LPW" when the full title
+  would be over 60 characters. `og:site_name` is "LPW Packaging Solutions".
+  LPW Packaging Solutions is a brand of Leapworth Technologies Pvt. Ltd.
+- **No address anywhere**: no street, no PIN code, no postal-address object in JSON-LD.
+- Phone and WhatsApp: +91 91562 58527 (`tel:+919156258527`, `https://wa.me/919156258527`).
+- Never invent facts: no customer names, prices, capacities, lead times, certifications
+  or addresses. Leave a `<!-- TODO-CLIENT: ... -->` comment instead.
+  These comments must never appear as visible text.
+
+## 6. Page structure (current template)
+
+Each page has, in this order:
+
+1. A breadcrumb (Home › Guides › page) and a BreadcrumbList in JSON-LD.
+2. An H1, then an "Updated: <date>" line. The Article JSON-LD carries `datePublished`
+   and `dateModified`.
+3. The body sections. On first mention, the machine models link to leapworthtech.com.
+4. **One** FAQ section, with FAQPage JSON-LD that matches the visible questions.
+5. **One** Conclusion.
+6. **One** CTA block with Request a quote, WhatsApp and Call buttons. Do not add extra
+   "Discuss your requirement" or "Contact us" sections.
+7. Links to **2–3 related existing guides**. The pipeline adds the "Related guides"
+   section. The tool must not add its own "Related pages" list.
+
+- The canonical is the page's own URL. Never use `noindex` on a published guide.
+- The pipeline runs `scripts/normalize-pseo-pages.js`, which fixes most of the items
+  above on new pages. It is a safety net. Publish pages that already follow the template.
+
+## 7. After publishing
+
+The **PSEO publish pipeline** GitHub Action runs these steps in order:
+
+1. Guard
+2. GA tag
+3. SEO metadata
+4. Normalize
+5. Related guides
+6. Guides hub
+7. Sitemap
+8. llms.txt
+
+Then it commits the result. The hub puts each new page in a category using the rules in
+`scripts/build-guides-hub.js`. If no rule matches, the page lands in "More guides" with a
+warning. In that case, add the slug to `OVERRIDES` in that script.
