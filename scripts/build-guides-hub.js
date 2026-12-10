@@ -42,6 +42,12 @@ const dec = (s) => s.replace(/&quot;/g, '"').replace(/&#0?39;/g, "'").replace(/&
 const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 const CTA = /\b(ask|request|tell us|share your|talk to|contact|get a quote|speak|let us know|browse)\b/i;
 
+// Hand-written summaries where the meta description does not make a good one-line summary.
+const SUMMARIES = {
+  "continuous-motion-vffs-vs-intermittent-motion-vffs-which-is-better":
+    "How continuous and intermittent motion VFFS machines differ in speed, seal control, changeovers and cost, and which suits your output.",
+};
+
 function summary(desc) {
   const sents = desc.match(/[^.!?]+[.!?]+/g) || [desc];
   while (sents.length > 1 && CTA.test(sents[sents.length - 1])) sents.pop();
@@ -61,7 +67,7 @@ function load() {
     const desc = dec((text.match(/<meta name="description" content="([^"]*)"/) || [])[1] || "");
     const slug = path.basename(e.path, ".html");
     const cat = CATEGORIES.find((c) => c[2].test(slug)) || MORE;
-    pages.push({ slug, url: e.path, text, title: dec(title).replace(SUFFIX, "").trim(), summary: summary(desc), cat: cat[0] });
+    pages.push({ slug, url: e.path, text, title: dec(title).replace(SUFFIX, "").trim(), summary: SUMMARIES[slug] || summary(desc), cat: cat[0] });
   }
   return pages;
 }
