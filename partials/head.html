@@ -40,11 +40,20 @@ oaiq("init",{
 });
 </script>
 <style>
-/* Guide pages: breadcrumb (Home > Guides > Page) on one line, and the "Updated" date line. */
-.pseo-generated-content .pseo-breadcrumb ol{display:flex;flex-wrap:wrap;align-items:center;gap:.25rem .4rem;list-style:none !important;margin:0 0 1rem !important;padding:0 !important;font-size:.9rem;line-height:1.4}
-.pseo-generated-content .pseo-breadcrumb li{margin:0 !important;padding:0;color:#555;font-size:.9rem}
-.pseo-generated-content .pseo-breadcrumb li::marker{content:none}
-.pseo-generated-content .pseo-breadcrumb li+li::before{content:"\203A";margin-right:.4rem;color:#999}
-.pseo-generated-content .pseo-breadcrumb a{color:inherit;text-decoration:underline;text-underline-offset:2px}
+/* Breadcrumb on the guides hub and every guide: one line above the H1, Home › Guides › page.
+   Separators are <span class="pseo-bc-sep" aria-hidden="true">›</span>; the current page is
+   plain text and is cut with an ellipsis when it does not fit (never wraps or scrolls). */
+.pseo-breadcrumb{margin:0 0 10px !important;padding:0 !important;border:0;background:none;font-family:Inter,system-ui,sans-serif;font-size:13.5px !important;line-height:1.5 !important;color:#6b7280}
+.pseo-breadcrumb ol{display:flex !important;flex-wrap:nowrap;align-items:center;min-width:0;list-style:none !important;margin:0 !important;padding:0 !important;white-space:nowrap}
+.pseo-breadcrumb li{display:flex;align-items:center;flex:none;min-width:0;list-style:none !important;margin:0 !important;padding:0 !important;font-size:inherit !important;line-height:inherit !important;color:inherit}
+.pseo-breadcrumb li::marker{content:none}
+.pseo-breadcrumb li:last-child{flex:0 1 auto}
+.pseo-breadcrumb a{color:#6b7280 !important;text-decoration:none !important;border-radius:2px;transition:color .15s ease}
+.pseo-breadcrumb a:hover,.pseo-breadcrumb a:focus-visible{color:#e67817 !important;text-decoration:underline !important;text-underline-offset:3px;opacity:1 !important}
+.pseo-breadcrumb a:focus-visible{outline:2px solid #e67817;outline-offset:2px}
+.pseo-breadcrumb .pseo-bc-sep{margin:0 8px;color:#9ca3af;font-size:1.05em;line-height:1}
+.pseo-breadcrumb .pseo-bc-current{display:block;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#374151}
+/* Guide pages: breadcrumb sits 16px below the fixed 69px site header. */
+.pseo-generated-content{padding-top:calc(69px + 16px) !important}
 .pseo-generated-content .pseo-updated{margin:.6rem 0 0 !important;font-size:.9rem !important;color:#666 !important}
 </style>

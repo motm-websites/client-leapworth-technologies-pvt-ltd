@@ -3,7 +3,8 @@
 // its own (older) template; this step fixes whatever is missing, page by page:
 //   1. <title> "<title> | LPW Packaging Solutions" (or "| LPW" when over 60 chars), old
 //      "| Leapworth Technologies" suffix removed; og:title in sync; og:site_name = LPW.
-//   2. Visible breadcrumb (Home > Guides > Page) + 3-level BreadcrumbList JSON-LD.
+//   2. Visible breadcrumb (Home › Guides › Page, markup from breadcrumbNav(); its CSS is
+//      shared, in partials/head.html) + 3-level BreadcrumbList JSON-LD.
 //   3. Visible "Updated: <date>" under the H1 (= dateModified, shown in IST) and Article
 //      JSON-LD with datePublished and dateModified.
 //   4. One main CTA block with "Request a quote", "WhatsApp us" and "Call us" buttons
@@ -57,6 +58,10 @@ const dec = (s) => s.replace(/&quot;/g, '"').replace(/&#0?39;/g, "'").replace(/&
 const escText = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 const escAttr = (s) => escText(s).replace(/"/g, "&quot;");
 const stripTags = (s) => s.replace(/<[^>]+>/g, "").replace(/\s+/g, " ").trim();
+// Guide breadcrumb markup (the hub uses the same structure, in scripts/build-guides-hub.js).
+const BC_SEP = `<span class="pseo-bc-sep" aria-hidden="true">›</span>`;
+const breadcrumbNav = (currentHtml) =>
+  `<nav class="pseo-breadcrumb" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li>${BC_SEP}<a href="/pseo-pages/">Guides</a></li><li>${BC_SEP}<span class="pseo-bc-current" aria-current="page">${currentHtml}</span></li></ol></nav>`;
 const brandTitle = (base) => { const full = `${base} | ${BRAND}`; return full.length <= 60 ? full : `${base} | LPW`; };
 const istDate = (iso) => new Date(Date.parse(iso) + 330 * 60000);
 const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
@@ -176,10 +181,16 @@ function normalize(html, slug, entry) {
     changes.push("WhatsApp / Call buttons added to CTA");
   }
 
-  // 2. visible breadcrumb
-  if (!main.includes('class="pseo-breadcrumb"')) {
-    main = main.replace(/^(<main[^>]*>)/, `$1${nl}  <nav class="pseo-breadcrumb" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/pseo-pages/">Guides</a></li><li aria-current="page">${escText(h1)}</li></ol></nav>`);
+  // 2. visible breadcrumb: exactly breadcrumbNav(); older markup is replaced. The current
+  //    page's text is kept from an existing breadcrumb, else taken from the H1.
+  const oldNav = main.match(/<nav class="pseo-breadcrumb"[^>]*>[\s\S]*?<\/nav>/);
+  if (!oldNav) {
+    main = main.replace(/^(<main[^>]*>)/, `$1${nl}  ${breadcrumbNav(escText(h1))}`);
     changes.push("breadcrumb added");
+  } else {
+    const cur = oldNav[0].match(/<span class="pseo-bc-current"[^>]*>([\s\S]*?)<\/span>/) || oldNav[0].match(/<li aria-current="page">([\s\S]*?)<\/li>/);
+    const want = breadcrumbNav(cur ? cur[1].trim() : escText(h1));
+    if (oldNav[0] !== want) { main = main.replace(oldNav[0], want); changes.push("breadcrumb markup updated"); }
   }
 
   // 6. visible address lines
