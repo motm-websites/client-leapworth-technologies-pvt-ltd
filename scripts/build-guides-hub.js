@@ -2,16 +2,18 @@
 // Builds the guides hub at pseo-pages/index.html (served as https://lpwtpl.com/pseo-pages/)
 // from pseo-pages/index.json. Run: node scripts/build-guides-hub.js [--dry-run]
 //
-// - Lists every published guide (in index.json, page exists, not noindex) exactly once.
-// - Category: OVERRIDES[slug] if set, else the first rule in RULES whose patterns match
-//   "slug + index.json keyword + page title" (lowercase, hyphens as spaces). Rules run in
-//   order: Regions, Comparisons, Prices, then the specific topics, with the broad
-//   "Machines" rule last. A page that matches nothing lands in "More guides" and the
-//   script prints a GitHub Actions warning naming it, so a rule or override can be added.
+// - One list of every published guide (in index.json, page exists, not noindex), newest
+//   first by datePublished (Article JSON-LD, else index.json publishedAt). One flat list.
+// - Every guide is a card in the HTML itself (no pagination, nothing rendered by JS), so
+//   search engines see every link. The search box only filters those cards; without JS it
+//   stays hidden and the full list shows.
+// - Card: title (the card's one link), one-line summary, "Updated <date>" (the guide's own
+//   visible Updated date), "Read guide →".
 // - Summary: SUMMARIES[slug] if set, else the page's meta description without questions
 //   or call-to-action sentences, cut to 25 words at a word boundary.
 // - Reuses the <head> styles and body chrome of an existing guide page, so the deploy
 //   stamps the same partials (head/header/footer) into the hub as into every guide.
+//   Breadcrumb CSS is shared, in partials/head.html.
 // - The hub is not listed in index.json; generate-pseo-sitemap.sh adds it.
 // - Writes the file only when its content changes.
 
@@ -22,67 +24,16 @@ const ROOT = path.resolve(__dirname, "..");
 const DIR = path.join(ROOT, "pseo-pages");
 const OUT = process.env.PSEO_HUB_OUT || path.join(DIR, "index.html"); // overridable for tests
 const MANIFEST = process.env.PSEO_MANIFEST || path.join(DIR, "index.json"); // overridable for tests
-const DRY = process.argv.includes("--dry-run"); // print categories, write nothing
+const DRY = process.argv.includes("--dry-run"); // print the list, write nothing
 const DOMAIN = "https://lpwtpl.com";
 const HUB_URL = `${DOMAIN}/pseo-pages/`;
 const TITLE = "VFFS & Packaging Machine Guides | LPW Packaging Solutions";
 const H1 = "VFFS &amp; Packaging Machine Guides";
 const DESC = "Practical guides to VFFS and packaging machines: prices, buying checklists, fillers, spices, powders, snacks, liquids and troubleshooting. Browse all guides.";
+const INTRO = "These guides from LPW Packaging Solutions explain how to choose, price, run and troubleshoot VFFS and pouch packaging machines. They cover machine basics, costs, fillers, products and regional supply, with the newest guides first.";
 const SUFFIX = /\s*\|\s*(LPW Packaging Solutions|LPW|Leapworth Technologies)\s*$/;
 const PHONE = "+919156258527", PHONE_SHOWN = "+91 91562 58527", WA = "919156258527";
-
-// Indian states, union territories and major industrial cities / regions.
-const REGIONS = [
-  "andhra pradesh", "arunachal pradesh", "assam", "bihar", "chhattisgarh", "goa", "gujarat", "haryana",
-  "himachal pradesh", "jharkhand", "karnataka", "kerala", "madhya pradesh", "maharashtra", "manipur",
-  "meghalaya", "mizoram", "nagaland", "odisha", "orissa", "punjab", "rajasthan", "sikkim", "tamil nadu",
-  "telangana", "tripura", "uttar pradesh", "uttarakhand", "west bengal", "delhi", "new delhi",
-  "jammu", "kashmir", "ladakh", "puducherry", "pondicherry", "chandigarh", "andaman", "lakshadweep",
-  "dadra", "daman", "diu",
-  "mumbai", "navi mumbai", "thane", "pune", "pimpri chinchwad", "nashik", "nagpur", "aurangabad",
-  "chhatrapati sambhajinagar", "kolhapur", "solapur", "satara", "sangli", "ahmednagar", "jalgaon",
-  "ahmedabad", "surat", "vadodara", "baroda", "rajkot", "bhavnagar", "jamnagar", "gandhinagar", "anand",
-  "morbi", "vapi", "ankleshwar", "saurashtra", "kutch", "bengaluru", "bangalore", "mysuru", "mysore",
-  "hubli", "belgaum", "belagavi", "mangaluru", "mangalore", "chennai", "coimbatore", "madurai", "tiruppur",
-  "salem", "erode", "trichy", "tiruchirappalli", "hosur", "hyderabad", "secunderabad", "warangal",
-  "visakhapatnam", "vizag", "vijayawada", "guntur", "nellore", "kochi", "cochin", "thiruvananthapuram",
-  "kozhikode", "thrissur", "kolkata", "howrah", "durgapur", "siliguri", "noida", "greater noida",
-  "gurugram", "gurgaon", "faridabad", "ghaziabad", "sonipat", "panipat", "kanpur", "lucknow", "agra",
-  "varanasi", "meerut", "aligarh", "jaipur", "jodhpur", "udaipur", "kota", "bhiwadi", "indore", "bhopal",
-  "jabalpur", "gwalior", "pithampur", "ludhiana", "amritsar", "jalandhar", "mohali", "patna",
-  "bhubaneswar", "cuttack", "raipur", "bhilai", "ranchi", "jamshedpur", "dehradun", "haridwar", "rudrapur",
-  "baddi", "guwahati", "silvassa",
-];
-const words = (list) => new RegExp(`\\b(${list.join("|")})\\b`);
-
-// Ordered: the first rule that matches wins. [id, heading, pattern]
-const RULES = [
-  ["regions", "Regions", words(REGIONS)],
-  ["comparisons", "Comparisons", /\b(vs|versus|difference|differences|compare|comparison)\b/],
-  ["prices", "Prices & costs", /\b(price|prices|cost|costs|roi|budget|quote|quotation)\b/],
-  ["efficiency", "Efficiency & troubleshooting", /\b(oee|efficiency|accuracy|seal|seals|static|problem|problems|fail|fails|failure|downtime|film|troubleshoot\w*)\b/],
-  ["spice", "Spice & masala", /\b(spice|spices|masala|chilli|chili|turmeric|pepper|cumin|haldi|jeera)\b/],
-  ["powder", "Powder, nutraceutical & pharma", /\b(powder|powders|nutraceutical|nutrition|protein|supplement|supplements|pharma|pharmaceutical|granule|granules)\b/],
-  ["liquids", "Liquids & fillers", /\b(liquid|liquids|viscous|piston|flow meter|flowmeter|auger|cup filler|filler|fillers|oil|paste)\b/],
-  ["food", "Food, snacks, grains, dry fruit, tea & sugar", /\b(food|snack|snacks|namkeen|grain|grains|pulse|pulses|rice|dry fruit|tea|sugar|jaggery|flour|atta)\b/],
-  ["buying", "Buying & checklists", /\b(buy|buying|choose|choosing|checklist|guide|select|selecting|before|startup|startups)\b/],
-  ["machines", "Machines & how they work", /\b(what is|how does|working|principle|parts|vffs machine|vffs machines|vffs packaging machine|vffs packaging machines|continuous|intermittent|multilane|multi lane|sachet|servo|pouch|automation|packing machine|packaging machine)\b/],
-];
-const MORE = ["more", "More guides"];
-// Hub display order of the categories (independent of the matching order above).
-const DISPLAY = ["machines", "prices", "buying", "spice", "powder", "food", "liquids", "comparisons", "efficiency", "regions", "more"];
-
-// Manual category choices: win over RULES. Use for pages the rules place badly.
-const OVERRIDES = {
-  "ffs-packaging-machine-price-in-india": "prices",          // title says "VFFS vs HFFS vs Sachet"
-  "powder-packing-machine-price-in-india": "prices",         // title compares machine types
-  "four-side-seal-pouch-machine": "machines",                // "seal" would make it troubleshooting
-  "tea-pouch-packing-machine": "food",                       // "Film" in its title
-  "vffs-packaging-machines": "machines",                     // "Fillers" in its title
-  "automatic-pouch-packing-machine": "machines",             // explains machine types first
-  "how-to-choose-the-best-food-packaging-machine": "buying", // a buying guide, not a food niche
-  "packaging-machine-manufacturer-and-supplier-for-startups-and-small-food-businesses-in-india": "buying",
-};
+const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
 
 // Hand-written summaries where the meta description does not make a good one-line summary.
 const SUMMARIES = {
@@ -99,6 +50,8 @@ const SUMMARIES = {
 const dec = (s) => s.replace(/&quot;/g, '"').replace(/&#0?39;/g, "'").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&amp;/g, "&");
 const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 const CTA = /\b(ask|request|tell us|share your|talk to|contact|get a quote|speak|let us know|browse)\b/i;
+// "2026-12-11" -> "11 December 2026" (long) or "11 Dec 2026" (short)
+const fmtDate = (ymd, short) => { const [y, m, d] = ymd.split("-").map(Number); const mo = MONTHS[m - 1]; return `${d} ${short ? mo.slice(0, 3) : mo} ${y}`; };
 
 // Meta description -> one-line summary of at most 25 words.
 function summary(desc) {
@@ -111,32 +64,116 @@ function summary(desc) {
   return w.slice(0, 25).join(" ").replace(/[,;:\-–—]+$/, "") + "…";
 }
 
-function categorise(slug, keyword, title) {
-  if (OVERRIDES[slug]) return OVERRIDES[slug];
-  const hay = `${slug} ${keyword} ${title}`.toLowerCase().replace(/[-_]+/g, " ").replace(/&/g, " and ");
-  const rule = RULES.find((r) => r[2].test(hay));
-  return rule ? rule[0] : MORE[0];
-}
-
 function load() {
   const manifest = JSON.parse(fs.readFileSync(MANIFEST, "utf8"));
   const pages = [], seen = new Set();
   for (const e of manifest) {
-    const slug = path.basename(e.path, ".html");
+    const slug = path.basename(e.path || `${e.slug}.html`, ".html");
     if (seen.has(slug)) { console.warn(`::warning::build-guides-hub: duplicate index.json entry ${slug} ignored`); continue; }
-    const file = path.join(ROOT, e.path.replace(/^\//, ""));
+    const file = path.join(DIR, `${slug}.html`);
     if (!fs.existsSync(file)) continue;
     const text = fs.readFileSync(file, "utf8");
-    if (/<meta[^>]+name="robots"[^>]+noindex/i.test(text)) continue;
+    if (/<meta[^>]+name="robots"[^>]+noindex/i.test(text) || /<main class="lpw-forward"/.test(text)) continue;
     const title = (text.match(/<title>([^<]+)<\/title>/) || [])[1];
     if (!title) continue;
     seen.add(slug);
     const desc = dec((text.match(/<meta name="description" content="([^"]*)"/) || [])[1] || "");
-    const clean = dec(title).replace(SUFFIX, "").trim();
-    pages.push({ slug, url: e.path, text, title: clean, summary: SUMMARIES[slug] || summary(desc), cat: categorise(slug, e.keyword || "", clean) });
+    const published = (text.match(/"datePublished":"([^"]+)"/) || [])[1] || e.publishedAt || "";
+    const modified = (text.match(/"dateModified":"([^"]+)"/) || [])[1] || published;
+    // The date the guide itself shows ("Updated: <time datetime=...>"), else dateModified's date.
+    const updated = (text.match(/class="pseo-updated">[^<]*<time datetime="(\d{4}-\d{2}-\d{2})"/) || [])[1] || modified.slice(0, 10);
+    pages.push({ slug, url: `/pseo-pages/${slug}.html`, text, title: dec(title).replace(SUFFIX, "").trim(),
+      summary: SUMMARIES[slug] || summary(desc), published, updated });
   }
+  // Newest first; ties by title so the order is stable.
+  pages.sort((a, b) => (Date.parse(b.published) || 0) - (Date.parse(a.published) || 0) || a.title.localeCompare(b.title));
   return pages;
 }
+
+const CSS = `<style>
+/* Guides hub (built by scripts/build-guides-hub.js). Breadcrumb CSS: partials/head.html. */
+.lpw-guides{display:block;background:#fff;color:#111;font-family:Inter,system-ui,sans-serif;font-size:16px;line-height:1.6}
+.lpw-guides *,.lpw-guides *::before,.lpw-guides *::after{box-sizing:border-box}
+.lpw-guides [hidden]{display:none !important}
+.lpw-guides-wrap{max-width:1200px;margin:0 auto;padding:0 24px}
+.lpw-guides-hero{padding:calc(69px + 16px) 0 48px;background:linear-gradient(180deg,#fdf3ea 0%,#fffaf5 100%);border-bottom:1px solid #f2e2d2}
+.lpw-guides-hero h1{margin:0 0 14px;font-family:Manrope,system-ui,sans-serif;font-weight:800;font-size:clamp(1.9rem,4.2vw,2.85rem);line-height:1.15;letter-spacing:-.02em;color:#111}
+.lpw-guides-intro{max-width:46rem;margin:0 0 12px;font-size:1.0625rem;line-height:1.7;color:#374151}
+.lpw-guides-meta{display:flex;align-items:center;flex-wrap:wrap;gap:6px 10px;margin:0 0 26px;font-size:.875rem;color:#6b7280}
+.lpw-guides-meta strong{font-weight:600;color:#374151}
+.lpw-guides-meta .lpw-dot{width:4px;height:4px;border-radius:50%;background:#e67817}
+.lpw-guides-search{position:relative;max-width:560px;margin:0}
+.lpw-guides-search svg{position:absolute;left:16px;top:50%;width:20px;height:20px;transform:translateY(-50%);color:#9ca3af;pointer-events:none}
+.lpw-guides-search input{display:block;width:100%;height:52px;margin:0;padding:0 16px 0 46px;border:1px solid #d1d5db;border-radius:12px;background:#fff;color:#111;font:inherit;font-size:1rem;box-shadow:0 1px 2px rgba(16,24,40,.05);-webkit-appearance:none;appearance:none;transition:border-color .15s ease,box-shadow .15s ease}
+.lpw-guides-search input::placeholder{color:#9ca3af}
+.lpw-guides-search input:focus{outline:none;border-color:#e67817;box-shadow:0 0 0 4px rgba(230,120,23,.18)}
+.lpw-guides-list{padding:40px 0 64px}
+.lpw-guides-grid{display:grid;grid-template-columns:1fr;gap:20px;margin:0;padding:0;list-style:none}
+@media (min-width:640px){.lpw-guides-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (min-width:1024px){.lpw-guides-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}}
+.lpw-guide-card{position:relative;display:flex;flex-direction:column;height:100%;margin:0;padding:22px 22px 20px;background:#fff;border:1px solid #e5e7eb;border-radius:12px;list-style:none;transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease}
+.lpw-guide-card:hover{transform:translateY(-3px);border-color:#f0c9a3;box-shadow:0 12px 28px rgba(17,24,39,.09)}
+.lpw-guide-card:focus-within{outline:3px solid #e67817;outline-offset:2px}
+.lpw-guide-title{margin:0 0 8px;font-family:Manrope,system-ui,sans-serif;font-weight:700;font-size:1.0625rem;line-height:1.4;color:#111;overflow-wrap:anywhere}
+.lpw-guide-title a{color:inherit;text-decoration:none}
+.lpw-guide-title a:focus{outline:none}
+.lpw-guide-title a::after{content:"";position:absolute;inset:0;border-radius:12px}
+.lpw-guide-card:hover .lpw-guide-title{color:#c96210}
+.lpw-guide-sum{margin:0 0 18px;font-size:.9375rem;line-height:1.6;color:#4b5563;overflow-wrap:anywhere}
+.lpw-guide-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:auto;font-size:.8125rem}
+.lpw-guide-date{color:#6b7280}
+.lpw-guide-more{color:#e67817;font-weight:600;white-space:nowrap;transition:transform .2s ease}
+.lpw-guide-card:hover .lpw-guide-more{transform:translateX(3px)}
+.lpw-guides-empty{margin:8px 0 0;padding:28px 20px;border:1px dashed #d1d5db;border-radius:12px;text-align:center;color:#4b5563}
+.lpw-sr{position:absolute !important;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.lpw-guides-cta{padding:56px 0;background:#fdf3ea;border-top:1px solid #f2e2d2;text-align:center}
+.lpw-guides-cta h2{margin:0 0 10px;font-family:Manrope,system-ui,sans-serif;font-weight:800;font-size:clamp(1.5rem,3vw,2rem);line-height:1.2;color:#111}
+.lpw-guides-cta p{max-width:40rem;margin:0 auto 24px;color:#374151}
+.lpw-guides-actions{display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
+.lpw-btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:12px 22px;border:1px solid transparent;border-radius:8px;font:600 .9375rem/1.2 Inter,system-ui,sans-serif;text-decoration:none !important;transition:background .15s ease,border-color .15s ease,color .15s ease}
+.lpw-btn:focus-visible{outline:3px solid #0093dd;outline-offset:2px}
+.lpw-btn--quote{background:#e67817;color:#fff !important}
+.lpw-btn--quote:hover{background:#c96210}
+.lpw-btn--wa{background:#1a7f45;color:#fff !important}
+.lpw-btn--wa:hover{background:#12643a}
+.lpw-btn--call{background:#fff;border-color:#1a2230;color:#1a2230 !important}
+.lpw-btn--call:hover{background:#1a2230;color:#fff !important}
+@media (max-width:639px){.lpw-guides-hero{padding-bottom:36px}.lpw-guides-list{padding:28px 0 48px}.lpw-guides-actions .lpw-btn{width:100%}}
+@media (prefers-reduced-motion:reduce){.lpw-guide-card,.lpw-guide-more{transition:none}.lpw-guide-card:hover{transform:none}}
+</style>`;
+
+// Live filter over the cards already in the HTML (title + summary, case-insensitive,
+// every word must match). Without JS the search form stays hidden.
+const SEARCH_JS = `<script>
+(function () {
+  var form = document.getElementById('lpw-guides-search');
+  if (!form) return;
+  var input = form.querySelector('input');
+  var cards = [].slice.call(document.querySelectorAll('.lpw-guide-card'));
+  var empty = document.getElementById('lpw-guides-empty');
+  var status = document.getElementById('lpw-guides-status');
+  var text = cards.map(function (c) {
+    return (c.querySelector('.lpw-guide-title').textContent + ' ' + c.querySelector('.lpw-guide-sum').textContent).toLowerCase();
+  });
+  form.hidden = false;
+  function run() {
+    var term = input.value.trim();
+    var words = term.toLowerCase().split(/\\s+/).filter(Boolean);
+    var shown = 0;
+    cards.forEach(function (c, i) {
+      var ok = words.every(function (w) { return text[i].indexOf(w) !== -1; });
+      c.hidden = !ok;
+      if (ok) shown++;
+    });
+    empty.hidden = shown > 0;
+    if (!shown) empty.textContent = 'No guides match \\u201c' + term + '\\u201d';
+    status.textContent = words.length ? shown + ' of ' + cards.length + ' guides shown' : '';
+  }
+  input.addEventListener('input', run);
+  form.addEventListener('submit', function (e) { e.preventDefault(); run(); });
+  if (input.value) run();
+})();
+</script>`;
 
 function build(pages) {
   const tpl = pages[0].text.replace(/\r\n/g, "\n");
@@ -152,16 +189,13 @@ function build(pages) {
     .replace(/<meta (name="description"|name="robots"|property="og:[^"]*"|name="twitter:[^"]*")[^>]*>\n?/g, "")
     .replace(/<link rel="canonical"[^>]*>\n?/g, "")
     .replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>\n?/g, "");
-  const names = Object.fromEntries([...RULES.map((r) => [r[0], r[1]]), MORE]);
-  const groups = DISPLAY
-    .map((id) => ({ id, name: names[id], items: pages.filter((p) => p.cat === id).sort((a, b) => a.title.localeCompare(b.title)) }))
-    .filter((g) => g.items.length);
 
+  const latest = pages.map((p) => p.updated).filter(Boolean).sort().pop();
   const ld = [
     { "@context": "https://schema.org", "@type": "CollectionPage", name: dec(H1), description: DESC, url: HUB_URL,
       publisher: { "@type": "Organization", name: "LPW Packaging Solutions", url: `${DOMAIN}/` },
-      mainEntity: { "@type": "ItemList", numberOfItems: pages.length,
-        itemListElement: groups.flatMap((g) => g.items).map((p, i) => ({ "@type": "ListItem", position: i + 1, url: DOMAIN + p.url, name: p.title })) } },
+      mainEntity: { "@type": "ItemList", itemListOrder: "https://schema.org/ItemListOrderDescending", numberOfItems: pages.length,
+        itemListElement: pages.map((p, i) => ({ "@type": "ListItem", position: i + 1, url: DOMAIN + p.url, name: p.title })) } },
     { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [
       { "@type": "ListItem", position: 1, name: "Home", item: `${DOMAIN}/` },
       { "@type": "ListItem", position: 2, name: "Guides", item: HUB_URL } ] },
@@ -180,57 +214,59 @@ function build(pages) {
   ].join("\n");
   head = head.replace(/(<meta name="viewport"[^>]*>\n)/, `$1${meta}\n`);
 
-  const css = `<style>
-.pseo-hub .pseo-hub-intro{max-width:46rem}
-.pseo-hub .pseo-hub-cats{display:flex;flex-wrap:wrap;gap:.5rem;list-style:none;padding:0;margin:1.25rem 0 2rem}
-.pseo-hub .pseo-hub-cats li{margin:0}
-.pseo-hub .pseo-hub-cats a{display:inline-block;padding:.35rem .8rem;border:1px solid #d7dde4;border-radius:999px;font-size:.9rem;text-decoration:none;line-height:1.4}
-.pseo-hub .pseo-hub-list{list-style:none;padding:0;margin:0 0 2.25rem;display:grid;gap:1rem}
-.pseo-hub .pseo-hub-list li{margin:0}
-.pseo-hub .pseo-hub-list a{font-weight:600;overflow-wrap:anywhere}
-.pseo-hub .pseo-hub-list p{margin:.2rem 0 0;font-size:.95rem;color:#4a5563;overflow-wrap:anywhere}
-.pseo-hub h2{scroll-margin-top:6rem}
-</style>`;
   const waText = encodeURIComponent("Hi, I'm enquiring about your packaging machine guides");
+  const sep = `<span class="pseo-bc-sep" aria-hidden="true">›</span>`;
   const main = [
-    `<main class="pseo-generated-content prose pseo-hub">`,
-    `  <div class="pseo-hero">`,
-    `  <nav class="pseo-breadcrumb" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li aria-current="page">Guides</li></ol></nav>`,
-    `    <h1>${H1}</h1>`,
-    `  </div>`,
-    `  <div class="pseo-hub-body">`,
-    `    <p class="pseo-hub-intro">These guides from LPW Packaging Solutions explain how to choose, price, run and troubleshoot VFFS and pouch packaging machines. They are grouped by topic, from machine basics and costs to products, fillers and regional supply, ${pages.length} guides in total. Pick a topic below to jump to it.</p>`,
-    `    <ul class="pseo-hub-cats">${groups.map((g) => `<li><a href="#${g.id}">${esc(g.name)}</a></li>`).join("")}</ul>`,
-    ...groups.map((g) => [
-      `    <section class="pseo-section" aria-labelledby="${g.id}">`,
-      `      <h2 id="${g.id}">${esc(g.name)}</h2>`,
-      `      <ul class="pseo-hub-list">`,
-      ...g.items.map((p) => `        <li><a href="${p.url}">${esc(p.title)}</a><p>${esc(p.summary)}</p></li>`),
-      `      </ul>`,
-      `    </section>`,
+    `<main class="lpw-guides">`,
+    `  <section class="lpw-guides-hero">`,
+    `    <div class="lpw-guides-wrap">`,
+    `      <nav class="pseo-breadcrumb" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li>${sep}<span class="pseo-bc-current" aria-current="page">Guides</span></li></ol></nav>`,
+    `      <h1>${H1}</h1>`,
+    `      <p class="lpw-guides-intro">${esc(INTRO)}</p>`,
+    `      <p class="lpw-guides-meta"><strong>${pages.length} guides</strong><span class="lpw-dot" aria-hidden="true"></span><span>Updated <time datetime="${latest}">${fmtDate(latest)}</time></span></p>`,
+    `      <form id="lpw-guides-search" class="lpw-guides-search" role="search" action="#" hidden>`,
+    `        <label class="lpw-sr" for="lpw-guides-q">Search guides</label>`,
+    `        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg>`,
+    `        <input id="lpw-guides-q" type="search" placeholder="Search guides…" autocomplete="off" spellcheck="false" aria-controls="lpw-guides-grid">`,
+    `      </form>`,
+    `    </div>`,
+    `  </section>`,
+    `  <section class="lpw-guides-list" aria-label="All guides">`,
+    `    <div class="lpw-guides-wrap">`,
+    `      <p id="lpw-guides-status" class="lpw-sr" aria-live="polite"></p>`,
+    `      <ul id="lpw-guides-grid" class="lpw-guides-grid">`,
+    ...pages.map((p) => [
+      `        <li class="lpw-guide-card">`,
+      `          <h2 class="lpw-guide-title"><a href="${p.url}">${esc(p.title)}</a></h2>`,
+      `          <p class="lpw-guide-sum">${esc(p.summary)}</p>`,
+      `          <p class="lpw-guide-foot"><span class="lpw-guide-date">Updated <time datetime="${p.updated}">${fmtDate(p.updated, true)}</time></span><span class="lpw-guide-more" aria-hidden="true">Read guide →</span></p>`,
+      `        </li>`,
     ].join("\n")),
-    `    <section class="pseo-cta">`,
-    `      <h2>Not sure which machine fits your product?</h2>`,
+    `      </ul>`,
+    `      <p id="lpw-guides-empty" class="lpw-guides-empty" hidden></p>`,
+    `    </div>`,
+    `  </section>`,
+    `  <section class="lpw-guides-cta" aria-labelledby="lpw-guides-cta-h">`,
+    `    <div class="lpw-guides-wrap">`,
+    `      <h2 id="lpw-guides-cta-h">Need help choosing the right machine?</h2>`,
     `      <p>Tell us your product, pack sizes and daily output, and we will suggest a VFFS configuration.</p>`,
-    `      <div class="pseo-cta-actions">`,
-    `        <a class="pseo-cta-button" href="/#contact-enquiry">Request a quote</a>`,
-    `        <a class="pseo-cta-button pseo-cta-button--wa" href="https://wa.me/${WA}?text=${waText}" target="_blank" rel="noopener">WhatsApp us</a>`,
-    `        <a class="pseo-cta-button pseo-cta-button--call" href="tel:${PHONE}">Call us: ${PHONE_SHOWN}</a>`,
+    `      <div class="lpw-guides-actions">`,
+    `        <a class="lpw-btn lpw-btn--quote" href="/#contact-enquiry">Request a quote</a>`,
+    `        <a class="lpw-btn lpw-btn--wa" href="https://wa.me/${WA}?text=${waText}" target="_blank" rel="noopener">WhatsApp us</a>`,
+    `        <a class="lpw-btn lpw-btn--call" href="tel:${PHONE}">Call ${PHONE_SHOWN}</a>`,
     `      </div>`,
-    `    </section>`,
-    `  </div>`,
+    `    </div>`,
+    `  </section>`,
+    SEARCH_JS,
     `</main>`,
   ].join("\n");
-  return head + css + "\n" + bodyStart + main + bodyEnd;
+  return head + CSS + "\n" + bodyStart + main + bodyEnd;
 }
 
 const pages = load();
 if (!pages.length) { console.error("build-guides-hub: no published guides found"); process.exit(1); }
-for (const p of pages.filter((p) => p.cat === MORE[0])) {
-  console.warn(`::warning::build-guides-hub: "${p.slug}" matched no category rule and is listed under "More guides". Add a rule or an OVERRIDES entry in scripts/build-guides-hub.js.`);
-}
 if (DRY) {
-  for (const p of pages) console.log(`${p.cat.padEnd(12)} ${p.slug}  |  ${p.summary}`);
+  for (const p of pages) console.log(`${p.published.slice(0, 10)}  ${p.slug}  |  ${p.summary}`);
   process.exit(0);
 }
 const out = build(pages);

@@ -83,6 +83,6 @@ The **PSEO publish pipeline** GitHub Action runs these steps in order:
 7. Sitemap
 8. llms.txt
 
-Then it commits the result. The hub puts each new page in a category using the rules in
-`scripts/build-guides-hub.js`. If no rule matches, the page lands in "More guides" with a
-warning. In that case, add the slug to `OVERRIDES` in that script.
+Then it commits the result. The guides hub (`/pseo-pages/`) is one list, newest first, so a
+new page appears at the top automatically. Its card summary comes from the page's meta
+description (cut to 25 words), so write a meta description that reads as one plain sentence.
