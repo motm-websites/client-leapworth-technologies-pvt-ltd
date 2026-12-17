@@ -13,7 +13,9 @@ server applies that config.
 
 ## 2. Check `pseo-pages/index.json` first
 
-Before writing a new page, check the manifest:
+Before writing a new page, open the guides hub (https://lpwtpl.com/pseo-pages/) and search it
+for your topic. If a guide already covers it, improve that guide instead. Then check the
+manifest:
 
 - **Same or near-same keyword already listed:** do not publish. Improve the existing page instead.
 - **Slug already listed:** do not publish. Every listed blog is a live page with its own
@@ -23,13 +25,21 @@ The publish pipeline checks this (`scripts/guard-pseo-duplicates.js`). It never 
 new blog and never turns a blog into a forwarding page. A new blog that repeats an existing
 keyword stays live, gets `<!-- DUPLICATE-KEYWORD: <other slug> -->` and a loud warning in
 the workflow log; a person must then give it its own topic or delete it. A slug published
-again keeps the page that was live before.
+again keeps the page that was live before. A new blog whose title or keyword shares 60% or more of its
+meaningful words with an existing blog (common words such as "packaging", "machine" and
+"India" are ignored) stays live but gets `<!-- DUPLICATE-TOPIC: <other slug> -->` and a
+loud warning. Treat both markers as a failed check: fix the page the same day.
 
 ## 3. Pace and topics
 
 - Publish at most **1–2 pages a day**.
+- **Primary keywords must be searches Indian buyers actually make**: a product plus a use,
+  industry or city ("masala pouch packing machine", "VFFS machine supplier in Pune"), a price
+  in India, or a supplier or manufacturer search. One primary keyword per page, never one
+  that another blog already uses.
 - Pick topics with **Indian buyer intent**: a machine for a product, a price in India,
   choosing or buying, a comparison a buyer makes, or a city or state.
+- No generic global topics (industry statistics, UK/US/global markets, textbook theory).
 - Do **not** publish global informational topics, such as HFFS, end-of-line packaging
   or OEE theory, unless the client confirms they want them.
 
@@ -44,6 +54,8 @@ again keeps the page that was live before.
 
 ## 5. Brand and contact
 
+- **Titles are at most 60 characters**, suffix included. The normalizer warns loudly when a
+  new blog's title is longer; it does not shorten it, so write a short title.
 - Every title ends with **"| LPW Packaging Solutions"**. Use "| LPW" when the full title
   would be over 60 characters. `og:site_name` is "LPW Packaging Solutions".
   LPW Packaging Solutions is a brand of Leapworth Technologies Pvt. Ltd.

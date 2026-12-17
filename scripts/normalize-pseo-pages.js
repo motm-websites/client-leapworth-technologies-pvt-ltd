@@ -261,6 +261,16 @@ const DRY = process.argv.includes("--dry-run");
 const only = process.argv.slice(2).filter((a) => !a.startsWith("--"));
 const manifest = JSON.parse(fs.readFileSync(MANIFEST, "utf8"));
 let changed = 0, checked = 0;
+// New blogs (not in index.json at the base commit: PSEO_BASE_REF, else HEAD~1) get a loud
+// warning when their title is over 60 characters. The title is never shortened here:
+// a person should write a shorter one.
+const baseSlugs = (() => {
+  const { execFileSync } = require("node:child_process");
+  for (const ref of [process.env.PSEO_BASE_REF, "HEAD~1"].filter((r) => r && !/^0+$/.test(r))) {
+    try { return new Set(JSON.parse(execFileSync("git", ["show", `${ref}:pseo-pages/index.json`], { cwd: ROOT, encoding: "utf8", maxBuffer: 1 << 26, stdio: ["ignore", "pipe", "ignore"] })).map((e) => e.slug)); } catch (_) { /* try next */ }
+  }
+  return null;
+})();
 for (const entry of manifest) {
   const slug = path.basename(entry.path, ".html");
   if (only.length && !only.includes(slug)) continue;
@@ -272,6 +282,13 @@ for (const entry of manifest) {
   checked++;
   const { out, changes, warn } = normalize(html, slug, entry);
   if (warn) console.warn(`::warning::normalize-pseo-pages: ${slug}: ${warn}`);
+  if (baseSlugs && !baseSlugs.has(slug)) {
+    const t = dec((out.match(/<title>([^<]*)<\/title>/) || [])[1] || "");
+    if (t.length > 60) {
+      console.warn(`\n${"=".repeat(78)}\n!!! TITLE TOO LONG: new blog "${slug}" has a ${t.length}-character title (max 60): "${t}"\n${"=".repeat(78)}`);
+      console.warn(`::warning title=TITLE TOO LONG::New blog "${slug}" has a ${t.length}-character title (max 60). Write a shorter title; it is not shortened automatically.`);
+    }
+  }
   if (out === html) continue;
   changed++;
   console.log(`${DRY ? "would normalize" : "normalized"}: ${slug} (${[...new Set(changes)].join("; ")})`);

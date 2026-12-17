@@ -63,6 +63,8 @@ jobs:
 
       - name: 2b. Normalize to the current page template
         continue-on-error: true
+        env:
+          PSEO_BASE_REF: ${{ github.event.before }}
         run: node scripts/normalize-pseo-pages.js
 
       # A failure here must not stop the sitemap from being regenerated.
