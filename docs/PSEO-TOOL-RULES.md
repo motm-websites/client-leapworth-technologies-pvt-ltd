@@ -46,7 +46,10 @@ page is not changed.
   would be over 60 characters. `og:site_name` is "LPW Packaging Solutions".
   LPW Packaging Solutions is a brand of Leapworth Technologies Pvt. Ltd.
 - **No address anywhere**: no street, no PIN code, no postal-address object in JSON-LD.
-- Phone and WhatsApp: +91 91562 58527 (`tel:+919156258527`, `https://wa.me/919156258527`).
+- **No phone number and no email address on any page**: no `tel:` or `mailto:` links,
+  no number or address in the text, and no `telephone` or `email` in JSON-LD. Visitors
+  contact LPW only through the enquiry form (`/#contact-enquiry`) and WhatsApp
+  (`https://wa.me/919156258527`).
 - Never invent facts: no customer names, prices, capacities, lead times, certifications
   or addresses. Leave a `<!-- TODO-CLIENT: ... -->` comment instead.
   These comments must never appear as visible text.
@@ -61,7 +64,7 @@ Each page has, in this order:
 3. The body sections. On first mention, the machine models link to leapworthtech.com.
 4. **One** FAQ section, with FAQPage JSON-LD that matches the visible questions.
 5. **One** Conclusion.
-6. **One** CTA block with Request a quote, WhatsApp and Call buttons. Do not add extra
+6. **One** CTA block with Request a quote and WhatsApp buttons (no Call button). Do not add extra
    "Discuss your requirement" or "Contact us" sections.
 7. Links to **2–3 related existing guides**. The pipeline adds the "Related guides"
    section. The tool must not add its own "Related pages" list.

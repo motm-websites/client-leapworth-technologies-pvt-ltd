@@ -7,8 +7,9 @@
 //      shared, in partials/head.html) + 3-level BreadcrumbList JSON-LD.
 //   3. Visible "Updated: <date>" under the H1 (= dateModified, shown in IST) and Article
 //      JSON-LD with datePublished and dateModified.
-//   4. One main CTA block with "Request a quote", "WhatsApp us" and "Call us" buttons
-//      (click tracking is site-wide, in partials/footer.html).
+//   4. One main CTA block with "Request a quote" and "WhatsApp us" buttons only: no phone
+//      number, no tel: link and no email on any page (an old "Call us" button is removed).
+//      WhatsApp click tracking is site-wide, in partials/footer.html.
 //   5. A link on the first mention of each machine (VS-30, VS-50, VS-90, VS-CONTI-200,
 //      Multi-Line) to its leapworthtech.com product page.
 //   6. No postal address (JSON-LD "address" objects removed, visible lines with the
@@ -41,7 +42,6 @@ const PIN = "4110" + "41";
 const ADDRESS_TYPE = "Postal" + "Address";
 const ORG_ID = `${DOMAIN}/#organization`;
 const LOGO = `${DOMAIN}/assets/leapworth-logo.jpg`;
-const PHONE_E164 = "+919156258527";
 const WA_NUMBER = "919156258527";
 const NOW = process.env.SEO_NOW || new Date().toISOString().replace(/\.\d+Z$/, "Z");
 const MACHINE_LINKS = [
@@ -72,7 +72,6 @@ const ctaActions = (title, nl) => [
   `      <div class="pseo-cta-actions">`,
   `        <a class="pseo-cta-button" href="/#contact-enquiry">Request a quote</a>`,
   `        <a class="pseo-cta-button pseo-cta-button--wa" href="${escAttr(waLink(title))}" target="_blank" rel="noopener">WhatsApp us</a>`,
-  `        <a class="pseo-cta-button pseo-cta-button--call" href="tel:${PHONE_E164}">Call us</a>`,
   `      </div>`,
 ].join(nl);
 const LD_RE = /<script type="application\/ld\+json">([\s\S]*?)<\/script>/g;
@@ -167,7 +166,7 @@ function normalize(html, slug, entry) {
   for (const extra of ctas.slice(0, -1)) { main = main.replace(extra, ""); changes.push("extra CTA block removed"); }
   for (const id of removedIds) main = main.replace(new RegExp(`<li><a href="[^"]*#${id.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}">[\\s\\S]*?<\\/a><\\/li>`), "");
 
-  // 4. CTA with quote / WhatsApp / call buttons
+  // 4. CTA with quote / WhatsApp buttons (no phone, no email)
   const cta = main.match(/<section class="pseo-cta">[\s\S]*?<\/section>/);
   if (!cta) {
     const block = [`    <section class="pseo-cta">`, `      <h2>Get a Configuration for Your Product</h2>`,
@@ -178,7 +177,13 @@ function normalize(html, slug, entry) {
   } else if (!cta[0].includes("pseo-cta-actions")) {
     const fixed = cta[0].replace(/\s*<a class="pseo-cta-button"[^>]*>[\s\S]*?<\/a>/g, "").replace(/\s*<\/section>$/, `${nl}${ctaActions(base, nl)}${nl}    </section>`);
     main = main.replace(cta[0], fixed);
-    changes.push("WhatsApp / Call buttons added to CTA");
+    changes.push("WhatsApp button added to CTA");
+  }
+  // No phone or email in the CTA: drop an old "Call us" (tel:) or mailto: button.
+  const cta2 = main.match(/<section class="pseo-cta">[\s\S]*?<\/section>/);
+  if (cta2 && /href="(?:tel|mailto):/.test(cta2[0])) {
+    main = main.replace(cta2[0], cta2[0].replace(/[ \t]*<a [^>]*href="(?:tel|mailto):[^"]*"[^>]*>[\s\S]*?<\/a>\r?\n?/g, ""));
+    changes.push("phone/email button removed from CTA");
   }
 
   // 2. visible breadcrumb: exactly breadcrumbNav(); older markup is replaced. The current

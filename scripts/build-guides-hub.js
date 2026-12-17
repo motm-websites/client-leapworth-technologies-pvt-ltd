@@ -32,7 +32,7 @@ const H1 = "VFFS &amp; Packaging Machine Guides";
 const DESC = "Practical guides to VFFS and packaging machines: prices, buying checklists, fillers, spices, powders, snacks, liquids and troubleshooting. Browse all guides.";
 const INTRO = "These guides from LPW Packaging Solutions explain how to choose, price, run and troubleshoot VFFS and pouch packaging machines. They cover machine basics, costs, fillers, products and regional supply, with the newest guides first.";
 const SUFFIX = /\s*\|\s*(LPW Packaging Solutions|LPW|Leapworth Technologies)\s*$/;
-const PHONE = "+919156258527", PHONE_SHOWN = "+91 91562 58527", WA = "919156258527";
+const WA = "919156258527"; // WhatsApp only: no phone number or email on any page
 const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
 
 // Hand-written summaries where the meta description does not make a good one-line summary.
@@ -136,8 +136,6 @@ const CSS = `<style>
 .lpw-btn--quote:hover{background:#c96210}
 .lpw-btn--wa{background:#1a7f45;color:#fff !important}
 .lpw-btn--wa:hover{background:#12643a}
-.lpw-btn--call{background:#fff;border-color:#1a2230;color:#1a2230 !important}
-.lpw-btn--call:hover{background:#1a2230;color:#fff !important}
 @media (max-width:639px){.lpw-guides-hero{padding-bottom:36px}.lpw-guides-list{padding:28px 0 48px}.lpw-guides-actions .lpw-btn{width:100%}}
 @media (prefers-reduced-motion:reduce){.lpw-guide-card,.lpw-guide-more{transition:none}.lpw-guide-card:hover{transform:none}}
 </style>`;
@@ -253,7 +251,6 @@ function build(pages) {
     `      <div class="lpw-guides-actions">`,
     `        <a class="lpw-btn lpw-btn--quote" href="/#contact-enquiry">Request a quote</a>`,
     `        <a class="lpw-btn lpw-btn--wa" href="https://wa.me/${WA}?text=${waText}" target="_blank" rel="noopener">WhatsApp us</a>`,
-    `        <a class="lpw-btn lpw-btn--call" href="tel:${PHONE}">Call ${PHONE_SHOWN}</a>`,
     `      </div>`,
     `    </div>`,
     `  </section>`,
