@@ -8,7 +8,7 @@
 #   2b. Normalize pages to the current template (title suffix, breadcrumb, dates,
 #      CTA buttons, machine links, no address, one CTA and one conclusion). Idempotent.
 #   3. Related Guides links, incremental: a new page plus at most 3 existing pages change
-#   4. Guides hub pseo-pages/index.html (from index.json)
+#   4. Guides hub pseo-pages/index.html (from index.json) and the homepage "Latest guides" block (6 newest)
 #   5. pseo-sitemap.xml (<lastmod> = dateModified, else datePublished; never the git date)
 #   6. Guide list in llms.txt
 # Everything is committed back in one commit. Pushes made with GITHUB_TOKEN do not
@@ -82,13 +82,13 @@ jobs:
 
       - name: Commit if changed
         run: |
-          if git diff --quiet -- pseo-pages pseo-sitemap.xml llms.txt && [ -z "$(git ls-files --others --exclude-standard pseo-pages pseo-sitemap.xml)" ]; then
-            echo "PSEO pages, hub, sitemap and llms.txt are already up to date."
+          if git diff --quiet -- pseo-pages pseo-sitemap.xml llms.txt index.html && [ -z "$(git ls-files --others --exclude-standard pseo-pages pseo-sitemap.xml)" ]; then
+            echo "PSEO pages, hub, homepage Latest guides, sitemap and llms.txt are already up to date."
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add pseo-pages/*.html pseo-pages/index.json pseo-sitemap.xml llms.txt
+          git add pseo-pages/*.html pseo-pages/index.json pseo-sitemap.xml llms.txt index.html
           git commit -m "chore: PSEO pipeline - duplicate guard, GA/dates, SEO metadata, related guides, hub, sitemap, llms.txt"
           # Retry in case another publish landed on main meanwhile.
           for i in 1 2 3; do

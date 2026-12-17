@@ -270,3 +270,36 @@ const out = build(pages);
 const prev = fs.existsSync(OUT) ? fs.readFileSync(OUT, "utf8") : "";
 if (out !== prev) { fs.writeFileSync(OUT, out); console.log(`build-guides-hub: wrote ${path.relative(ROOT, OUT)} (${pages.length} guides)`); }
 else console.log(`build-guides-hub: unchanged (${pages.length} guides)`);
+
+// "Latest guides" on the homepage, under the guides section (#packaging-guides): the 6
+// newest guides, newest first, written between the latest-guides markers in index.html.
+// Plain links in the HTML, so search engines find new guides from the homepage.
+const HOME = process.env.PSEO_HOME || path.join(ROOT, "index.html");
+const LATEST = 6;
+if (fs.existsSync(HOME)) {
+  const home = fs.readFileSync(HOME, "utf8");
+  const nl = home.includes("\r\n") ? "\r\n" : "\n";
+  const mark = /([ \t]*)<!-- latest-guides:start -->[\s\S]*?<!-- latest-guides:end -->/;
+  const m = home.match(mark);
+  if (!m) console.warn("::warning::build-guides-hub: no latest-guides markers in index.html");
+  else {
+    const ind = m[1];
+    const items = pages.slice(0, LATEST).map((p) => {
+      const ymd = p.published.slice(0, 10);
+      return `${ind}    <li><a href="${p.url}">${esc(p.title)}<time datetime="${ymd}">${fmtDate(ymd)}</time></a></li>`;
+    });
+    const block = [
+      `${ind}<!-- latest-guides:start -->`,
+      `${ind}<div class="guides-latest">`,
+      `${ind}  <h3>Latest guides</h3>`,
+      `${ind}  <ul class="guides-list">`,
+      ...items,
+      `${ind}  </ul>`,
+      `${ind}</div>`,
+      `${ind}<!-- latest-guides:end -->`,
+    ].join(nl);
+    const next = home.replace(mark, () => block);
+    if (next !== home) { fs.writeFileSync(HOME, next); console.log(`build-guides-hub: homepage Latest guides updated (${items.length})`); }
+    else console.log("build-guides-hub: homepage Latest guides unchanged");
+  }
+}
