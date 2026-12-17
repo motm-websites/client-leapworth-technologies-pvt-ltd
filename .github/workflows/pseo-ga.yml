@@ -1,7 +1,8 @@
 # One ordered pipeline for published PSEO pages (replaces the separate pseo-sitemap.yml,
 # so the sitemap is always generated AFTER the steps that record dates and links):
-#   0. Duplicate guard: a re-published forwarding slug, or a new page whose keyword
-#      matches an existing page, is removed from index.json (the existing page is kept)
+#   0. Duplicate guard: a re-published slug keeps the page that was live; a NEW blog that
+#      repeats an existing keyword or topic stays live but is marked and loudly warned
+#      about (DUPLICATE-KEYWORD / DUPLICATE-TOPIC). No forwarding pages are ever created.
 #   1. GA tag + dateModified for pages that lack them (an existing dateModified is never changed)
 #   2. GEO/AEO head metadata (Open Graph, Article/Breadcrumb JSON-LD)
 #   2b. Normalize pages to the current template (title suffix, breadcrumb, dates,
@@ -21,7 +22,6 @@ on:
       - "pseo-pages/**"
       - "scripts/guard-pseo-duplicates.js"
       - "scripts/normalize-pseo-pages.js"
-      - "scripts/pseo-forward-map.json"
       - "scripts/add-ga-to-pseo-pages.sh"
       - "scripts/add-seo-to-pseo-pages.sh"
       - "scripts/add-related-guides-to-pseo-pages.js"
@@ -44,13 +44,15 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          fetch-depth: 0 # the guard restores forwarding pages from git history
+          fetch-depth: 0 # the guard compares index.json with the commit before the push
 
       - uses: actions/setup-node@v4
         with:
           node-version: 20
 
       - name: 0. Duplicate guard
+        env:
+          PSEO_BASE_REF: ${{ github.event.before }}
         run: node scripts/guard-pseo-duplicates.js
 
       - name: 1. GA tag and dateModified

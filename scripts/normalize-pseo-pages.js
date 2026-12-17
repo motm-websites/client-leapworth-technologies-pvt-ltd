@@ -23,8 +23,8 @@
 // Usage: node scripts/normalize-pseo-pages.js [--dry-run] [slug ...]
 // Without slugs it checks every page listed in pseo-pages/index.json. Pages that already
 // meet the standard are left byte-for-byte unchanged, so running it twice changes nothing.
-// Never touched: forwarding pages of merged guides (scripts/pseo-forward-map.json, or
-// <main class="lpw-forward">), the hub, pages not listed in index.json.
+// Never touched: old forwarding pages (<main class="lpw-forward">), the hub, pages not
+// listed in index.json.
 // dateModified is never changed when it exists (it is only added when missing), so the
 // sitemap <lastmod> of a page does not move because of this step.
 
@@ -34,7 +34,6 @@ const path = require("node:path");
 const ROOT = path.resolve(__dirname, "..");
 const DIR = path.join(ROOT, "pseo-pages");
 const MANIFEST = process.env.PSEO_MANIFEST || path.join(DIR, "index.json");
-const FORWARD = JSON.parse(fs.readFileSync(path.join(__dirname, "pseo-forward-map.json"), "utf8"));
 const DOMAIN = "https://lpwtpl.com";
 const BRAND = "LPW Packaging Solutions";
 // Built from parts so this file never contains the old address data itself.
@@ -265,7 +264,7 @@ let changed = 0, checked = 0;
 for (const entry of manifest) {
   const slug = path.basename(entry.path, ".html");
   if (only.length && !only.includes(slug)) continue;
-  if (slug === "index" || FORWARD[slug]) continue;
+  if (slug === "index") continue;
   const file = path.join(DIR, slug + ".html");
   if (!fs.existsSync(file)) continue;
   const html = fs.readFileSync(file, "utf8");

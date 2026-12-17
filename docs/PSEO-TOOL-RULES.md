@@ -16,12 +16,14 @@ server applies that config.
 Before writing a new page, check the manifest:
 
 - **Same or near-same keyword already listed:** do not publish. Improve the existing page instead.
-- **Slug in `scripts/pseo-forward-map.json`:** do not publish. These 16 slugs were merged
-  into another guide and now only forward to it.
+- **Slug already listed:** do not publish. Every listed blog is a live page with its own
+  topic. Never publish over it.
 
-The publish pipeline enforces this (`scripts/guard-pseo-duplicates.js`). A duplicate is
-removed from `index.json` and the sitemap, and a warning names both pages. The existing
-page is not changed.
+The publish pipeline checks this (`scripts/guard-pseo-duplicates.js`). It never removes a
+new blog and never turns a blog into a forwarding page. A new blog that repeats an existing
+keyword stays live, gets `<!-- DUPLICATE-KEYWORD: <other slug> -->` and a loud warning in
+the workflow log; a person must then give it its own topic or delete it. A slug published
+again keeps the page that was live before.
 
 ## 3. Pace and topics
 
