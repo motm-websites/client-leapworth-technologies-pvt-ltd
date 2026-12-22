@@ -259,6 +259,11 @@ function normalize(html, slug, entry) {
   if (!cur) { h = h.replace(/(<h1[^>]*>[\s\S]*?<\/h1>)/, `$1${nl}    ${want}`); changes.push("Updated line added"); }
   else if (cur[0] !== want) { h = h.replace(cur[0], want); changes.push("Updated line synced to dateModified"); }
 
+  // No phone number or email anywhere on the page: the tool's page copy of the site
+  // header/footer still carries a mailto:/tel: contact item (the hub copies it too).
+  const noContact = h.replace(/[ \t]*<a\b[^>]*href="(?:tel|mailto):[^"]*"[^>]*>[\s\S]*?<\/a>\r?\n?/g, "");
+  if (noContact !== h) { h = noContact; changes.push("phone/email link removed from header/footer"); }
+
   if (new RegExp(String.raw`\b${PIN}\b`).test(h)) changes.push("WARNING: the old postcode is still present; check by hand");
   return { out: h, changes };
 }
