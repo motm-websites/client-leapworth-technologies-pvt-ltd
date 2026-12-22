@@ -7,12 +7,19 @@
 //     an existing URL again), the later entry is removed and the page that was live before
 //     this push is put back from git, so an existing blog is never overwritten silently.
 //  2. Same keyword. A NEW blog whose primary keyword equals an existing blog's keyword
-//     (lower-case, punctuation and extra spaces ignored) stays live but gets
+//     (after canon() below: "Milk powder packing machines supplier for Pune" equals
+//     "milk powder packaging machine manufacturer in Pune") stays live but gets
 //     <!-- DUPLICATE-KEYWORD: <other slug> --> in its <head> and a loud warning.
-//  3. Same topic. A NEW blog whose title or keyword shares >= 60% of its meaningful words
-//     (stop words and the site's generic words removed, simple plurals folded) with an
-//     existing blog's title or keyword gets <!-- DUPLICATE-TOPIC: <other slug> --> and a
-//     loud warning. Not blocked.
+//  3. Same topic. A NEW blog whose title or keyword shares >= 60% of the meaningful words
+//     of the SHORTER of the two (its own or an existing blog's title or keyword) gets
+//     <!-- DUPLICATE-TOPIC: <other slug> --> and a loud warning. Not blocked. Measuring
+//     against the shorter one catches a long new title that contains a short old one
+//     ("VFFS machine price for snacks and namkeen" vs "VFFS machine price in India").
+//     Both sides need at least 2 meaningful words.
+// Normalising (canon): lower-case; hyphens joined ("pre-made" = "premade"); other
+// punctuation is a space; simple plurals folded; manufacturer/supplier, machine(s),
+// packing/packaging and in/for each count as one word. Meaningful words then drop
+// stop words and the site's generic words (packaging, machine, manufacturer, India...).
 // A blog is NEW when its slug is not in index.json at the base commit: PSEO_BASE_REF (the
 // workflow passes the commit before the push), else HEAD~1. Markers are added once, so the
 // guard can run any number of times. A person should review every marked blog: change its
@@ -42,8 +49,12 @@ const STOP = new Set((
 
 const git = (args) => execFileSync("git", args, { cwd: ROOT, encoding: "utf8", maxBuffer: 1 << 26, stdio: ["ignore", "pipe", "ignore"] });
 const fileOf = (slug) => path.join(ROOT, PAGES_DIR, `${slug}.html`);
-const normKw = (k) => String(k || "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
-const words = (s) => new Set(normKw(s).split(" ").filter((w) => w && !STOP.has(w)).map((w) => (w.length > 3 && /[^s]s$/.test(w) ? w.slice(0, -1) : w)));
+const SAME = { manufacturer: "manufacturer", supplier: "manufacturer", machine: "machine", packing: "packaging", packaging: "packaging", for: "in", in: "in" };
+const fold = (w) => (w.length > 3 && /[^s]s$/.test(w) ? w.slice(0, -1) : w);
+const canonWords = (k) => String(k || "").toLowerCase().replace(/([a-z0-9])-(?=[a-z0-9])/g, "$1").replace(/[^a-z0-9]+/g, " ").trim()
+  .split(" ").filter(Boolean).map((w) => { const f = fold(w); return SAME[f] || SAME[w] || f; });
+const normKw = (k) => canonWords(k).join(" ");
+const words = (s) => new Set(canonWords(s).filter((w) => !STOP.has(w)));
 
 const summary = [];
 function loud(kind, msg) {
@@ -120,15 +131,16 @@ for (const n of fresh) {
     if (a.size < 2) continue;
     for (const o of others) for (const theirs of [o.title, o.keyword]) {
       const b = words(theirs);
+      if (b.size < 2) continue;
       let shared = 0;
       for (const w of a) if (b.has(w)) shared++;
-      const share = shared / a.size;
+      const share = shared / Math.min(a.size, b.size);
       if (share >= TOPIC_SHARE && (!best || share > best.share)) best = { o, share, mine, theirs };
     }
   }
   if (best) {
     if (addMarker(n.slug, `<!-- DUPLICATE-TOPIC: ${best.o.slug} -->`)) changed++;
-    loud("DUPLICATE TOPIC", `New blog "${n.slug}" ("${best.mine}") shares ${Math.round(best.share * 100)}% of its meaningful words with "${best.o.slug}" ("${best.theirs}"). It is live; check that the topics really differ, or change or delete it.`);
+    loud("DUPLICATE TOPIC", `New blog "${n.slug}" ("${best.mine}") shares ${Math.round(best.share * 100)}% of the meaningful words (of the shorter title/keyword) with "${best.o.slug}" ("${best.theirs}"). It is live; check that the topics really differ, or change or delete it.`);
   }
 }
 
