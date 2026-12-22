@@ -51,7 +51,10 @@ const MACHINE_LINKS = [
   ["Multi-Line", "https://leapworthtech.com/multiline-packaging-machine/", /\bMulti-?Line\b/i],
 ];
 const SUFFIX = /\s*[|\-–]\s*(LPW Packaging Solutions|LPW|Leapworth Technologies( Pvt\.? Ltd\.?)?|Leapworth)\s*$/i;
-const CTA_SECTION = /^(request|discuss|upgrade your packaging performance|why work with|work with|when to request|packaging evaluation and support|get in touch|contact us)\b/i;
+// Headings of body sections that are really a call to action. The tool uses several names for
+// them ("Request a packaging application evaluation", "Need a packaging configuration...",
+// "Upgrade your packaging performance", "How can LPW help ...?"); the page keeps one CTA block.
+const CTA_SECTION = /^(request|discuss|upgrade your packaging performance|why work with|work with|when to request|packaging evaluation and support|get in touch|contact us|need (a|an|help)\b|book a|talk to|speak (to|with)|get a (quote|free)|ready to|let'?s discuss|let us discuss|schedule a|connect with|how can (lpw|we)\b[^?]*\bhelp|why discuss)\b/i;
 
 const dec = (s) => s.replace(/&quot;/g, '"').replace(/&#0?39;/g, "'").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&amp;/g, "&");
 const escText = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
@@ -158,9 +161,13 @@ function normalize(html, slug, entry) {
   main = main.replace(/[ \t]*<section class="pseo-section"[^>]*>(?:(?!<\/section>)[\s\S])*?<h2(?:\s+id="([^"]*)")?[^>]*>([\s\S]*?)<\/h2>[\s\S]*?<\/section>\r?\n?/g, (m, id, head) => {
     const t = stripTags(dec(head));
     if (CTA_SECTION.test(t)) { changes.push(`CTA-style section removed: "${t}"`); if (id) removedIds.push(id); return ""; }
-    if (/^conclusion$/i.test(t) && ++conclusions > 1) { changes.push("duplicate conclusion removed"); if (id && id !== "conclusion") removedIds.push(id); return ""; }
+    if (/^(conclusion|final thoughts|in conclusion|summary|key takeaways)$/i.test(t) && ++conclusions > 1) { changes.push("duplicate conclusion removed"); if (id && id !== "conclusion") removedIds.push(id); return ""; }
     return m;
   });
+  // The tool's side-column CTA button and any inline CTA card are extra CTAs: the single
+  // CTA block at the end (quote + WhatsApp) stays.
+  main = main.replace(/[ \t]*<div class="pseo-aside-cta">[\s\S]*?<\/div>\r?\n?/g, () => { changes.push("side-column CTA removed"); return ""; });
+  main = main.replace(/[ \t]*<(div|aside|section) class="pseo-cta-(?:card|interactive)[^"]*"[^>]*>[\s\S]*?<\/\1>\r?\n?/g, () => { changes.push("inline CTA card removed"); return ""; });
   const ctas = main.match(/[ \t]*<section class="pseo-cta">[\s\S]*?<\/section>\r?\n?/g) || [];
   for (const extra of ctas.slice(0, -1)) { main = main.replace(extra, ""); changes.push("extra CTA block removed"); }
   for (const id of removedIds) main = main.replace(new RegExp(`<li><a href="[^"]*#${id.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}">[\\s\\S]*?<\\/a><\\/li>`), "");
