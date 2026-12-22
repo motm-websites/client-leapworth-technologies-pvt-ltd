@@ -13,6 +13,18 @@
 #   6. Guide list in llms.txt
 # Everything is committed back in one commit. Pushes made with GITHUB_TOKEN do not
 # trigger workflows, so the bot commit does not start this workflow again.
+#
+# Catch-up (added 2026-12-22): on 21 Dec nine tool publishes got no pipeline run at all, so
+# they stayed unprocessed. The scripts work on those pages; the runs simply never ran or
+# never finished. So now:
+#   - the pipeline also runs every 6 hours (and on demand); every step works on ALL pages
+#     and is idempotent, so a missed or failed push run is repaired by the next run;
+#   - "new blogs" (for the guard and the long-title warning) are counted since the LAST
+#     PIPELINE COMMIT (a bot "chore: PSEO pipeline" commit, or a manual commit whose message
+#     contains [pseo-processed]), not since the previous push, so every unprocessed publish
+#     is checked;
+#   - a failing step does not stop the hub, sitemap and llms.txt from being rebuilt, and a
+#     final check fails the run loudly if index.json, hub, sitemap and llms.txt disagree.
 name: PSEO publish pipeline
 
 on:
@@ -29,6 +41,8 @@ on:
       - "scripts/generate-pseo-sitemap.sh"
       - "scripts/generate-llms-txt.sh"
       - ".github/workflows/pseo-ga.yml"
+  schedule:
+    - cron: "17 */6 * * *" # catch-up run every 6 hours
   workflow_dispatch:
 
 permissions:
@@ -44,27 +58,34 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          fetch-depth: 0 # the guard compares index.json with the commit before the push
+          fetch-depth: 0 # the guard compares index.json with the last pipeline commit
+
+      - name: Base for "new blogs" = last pipeline commit
+        run: |
+          base=$(git log -1 --format=%H --grep="^chore: PSEO pipeline" --grep="\[pseo-processed\]" || true)
+          if [ -z "$base" ]; then base="${{ github.event.before }}"; fi
+          echo "PSEO_BASE_REF=$base" >> "$GITHUB_ENV"
+          echo "New blogs are counted since $base"
+          git log --oneline "$base"..HEAD -- pseo-pages/index.json | sed "s/^/  unprocessed publish: /" || true
 
       - uses: actions/setup-node@v4
         with:
           node-version: 20
 
       - name: 0. Duplicate guard
-        env:
-          PSEO_BASE_REF: ${{ github.event.before }}
+        continue-on-error: true
         run: node scripts/guard-pseo-duplicates.js
 
       - name: 1. GA tag and dateModified
+        continue-on-error: true
         run: bash scripts/add-ga-to-pseo-pages.sh
 
       - name: 2. SEO metadata
+        continue-on-error: true
         run: bash scripts/add-seo-to-pseo-pages.sh
 
       - name: 2b. Normalize to the current page template
         continue-on-error: true
-        env:
-          PSEO_BASE_REF: ${{ github.event.before }}
         run: node scripts/normalize-pseo-pages.js
 
       # A failure here must not stop the sitemap from being regenerated.
@@ -98,3 +119,18 @@ jobs:
             sleep 5
           done
           exit 1
+
+      # Makes a silent miss impossible: if any page in index.json is not in the hub,
+      # the sitemap or llms.txt, the run fails (red in Actions, e-mail to the repo owner).
+      - name: Verify counts (index.json = hub = sitemap = llms.txt)
+        if: always()
+        run: |
+          n=$(node -e 'console.log(require("./pseo-pages/index.json").length)')
+          hub=$(grep -c 'class="lpw-guide-card"' pseo-pages/index.html || true)
+          sm=$(grep -c '<loc>' pseo-sitemap.xml || true)
+          llms=$(grep -c '/pseo-pages/[^)]*\.html' llms.txt || true)
+          echo "index.json=$n hub=$hub sitemap=$sm (expect $((n+1))) llms.txt=$llms"
+          if [ "$hub" != "$n" ] || [ "$sm" != "$((n+1))" ] || [ "$llms" != "$n" ]; then
+            echo "::error title=PSEO pipeline incomplete::index.json has $n blogs but hub=$hub, sitemap=$sm (expected $((n+1))), llms.txt=$llms"
+            exit 1
+          fi
